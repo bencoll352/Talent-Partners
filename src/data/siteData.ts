@@ -113,6 +113,8 @@ export interface MandateCaseItem {
   id: string;
   code: string;
   title: string;
+  imageSrc: string;
+  imageAlt: string;
   summary: string;
   placedRoles: string[];
   verticalLabel: string;
@@ -124,6 +126,9 @@ export const MANDATE_TRACK_RECORD: MandateCaseItem[] = [
     id: 'modular-offsite-leadership',
     code: 'MANDATE-01 // MODULAR & OFFSITE',
     title: 'Board & Factory Leadership Search',
+    imageSrc: '/images/modular-hero-pavilion.jpg',
+    imageAlt:
+      'Completed glazed volumetric modular pavilion supported by placed Board, DfMA, and Factory leaders',
     summary:
       'Placing Managing Directors, Heads of DfMA, Plant Directors, and Commercial Leads for volumetric and panelised manufacturers scaling production capacity.',
     placedRoles: [
@@ -139,6 +144,9 @@ export const MANDATE_TRACK_RECORD: MandateCaseItem[] = [
     id: 'main-contracting-commercial',
     code: 'MANDATE-02 // MAIN CONTRACTING & BUILD',
     title: 'Commercial & Pre-Construction Teams',
+    imageSrc: '/images/modular-two-storey-hq.jpg',
+    imageAlt:
+      'Two-storey commercial headquarters project delivered with placed Commercial, QS, Estimating, and Bid leadership',
     summary:
       'Headhunting Commercial Directors, Senior Quantity Surveyors, Estimators, and Bid Leads for regional and national main contractors.',
     placedRoles: [
@@ -154,6 +162,9 @@ export const MANDATE_TRACK_RECORD: MandateCaseItem[] = [
     id: 'project-site-delivery',
     code: 'MANDATE-03 // PROJECT & SITE DELIVERY',
     title: 'Operations, Civils & MEP Leadership',
+    imageSrc: '/images/modular-turnkey-site.jpg',
+    imageAlt:
+      'Completed turnkey modular and civil site facility delivered by placed Project, Contracts, Site, and MEP managers',
     summary:
       'Appointing Project Directors, Contracts Managers, Site Managers, and Building Services Leads delivering complex schemes on time and margin.',
     placedRoles: [

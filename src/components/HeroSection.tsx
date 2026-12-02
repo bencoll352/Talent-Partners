@@ -70,11 +70,26 @@ export function HeroSection({
             </ul>
           </div>
 
-          {/* Right Column: Recruitment Mandate Command Card (Zero Building Photos) */}
+          {/* Right Column: Recruitment Mandate Command Card with Subtle Sector Header Strip */}
           <div className="lg:col-span-6">
             <div className="bg-[#062B49] text-white rounded-xl overflow-hidden border border-[#062B49] shadow-lg">
+              {/* Subtle Sector Photography Header Strip */}
+              <div className="relative h-32 w-full overflow-hidden">
+                <img
+                  src="/images/modular-hero-pavilion.jpg"
+                  alt="Completed modular pavilion representing the offsite construction sector Talent Partners recruits into"
+                  width={1024}
+                  height={764}
+                  className="w-full h-full object-cover object-center"
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-gradient-to-b from-[#041D32]/25 via-[#041D32]/65 to-[#041D32]"
+                />
+              </div>
+
               {/* Live Search & Recruitment Intelligence Header */}
-              <div className="px-6 py-4 bg-[#041D32] border-b border-white/10 flex items-center justify-between gap-3">
+              <div className="px-6 py-3.5 bg-[#041D32] border-b border-white/10 flex items-center justify-between gap-3">
                 <div className="flex items-center gap-2.5">
                   <Layers
                     className="w-4 h-4 text-[#009DA5] shrink-0"
