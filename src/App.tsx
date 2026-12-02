@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
-import { RolesSection } from './components/RolesSection';
-import { TrackRecordSection } from './components/TrackRecordSection';
 import { AboutSection } from './components/AboutSection';
+import { TrackRecordSection } from './components/TrackRecordSection';
+import { RolesSection } from './components/RolesSection';
 import {
   ProcessAndExpertise,
   type EstimatorConsultationPayload,
@@ -18,9 +18,9 @@ import { CandidateDrawer } from './components/CandidateDrawer';
 import { NAV_LINKS, type SpecialismId } from './data/siteData';
 
 export function App() {
-  const [activeSection, setActiveSection] = useState<string>('roles');
+  const [activeSection, setActiveSection] = useState<string>('about');
   const [activeSpecialism, setActiveSpecialism] =
-    useState<SpecialismId>('site-delivery');
+    useState<SpecialismId>('executive');
   const [clientModalOpen, setClientModalOpen] = useState(false);
   const [clientPrefill, setClientPrefill] =
     useState<ClientBriefPrefill | null>(null);
@@ -43,7 +43,7 @@ export function App() {
           }
         }
       },
-      { rootMargin: '-35% 0px -50% 0px', threshold: 0.01 }
+      { rootMargin: '-30% 0px -55% 0px', threshold: 0.01 }
     );
 
     sections.forEach((sec) => observer.observe(sec));
@@ -65,7 +65,7 @@ export function App() {
     payload: EstimatorConsultationPayload
   ) => {
     openClientBrief({
-      system: payload.system,
+      sector: payload.sector,
       urgency: payload.urgency,
       seniority: payload.seniority,
       searchModel: payload.searchModel,
@@ -93,6 +93,20 @@ export function App() {
           onOpenCandidateDrawer={openCandidateDrawer}
         />
 
+        <AboutSection
+          onCheckAvailability={() =>
+            openClientBrief({
+              enquiryType: 'Sector Exclusivity & Availability Enquiry',
+            })
+          }
+        />
+
+        <TrackRecordSection
+          onBriefSimilarSearch={(verticalLabel, sector) =>
+            openClientBrief({ vertical: verticalLabel, sector })
+          }
+        />
+
         <RolesSection
           activeTab={activeSpecialism}
           onSelectTab={setActiveSpecialism}
@@ -100,14 +114,6 @@ export function App() {
             openClientBrief({ vertical: verticalLabel, roleTitle })
           }
         />
-
-        <TrackRecordSection
-          onBriefTeam={(verticalLabel, system) =>
-            openClientBrief({ vertical: verticalLabel, system })
-          }
-        />
-
-        <AboutSection onOpenClientBrief={() => openClientBrief(null)} />
 
         <ProcessAndExpertise onLockConsultation={handleEstimatorConsultation} />
 

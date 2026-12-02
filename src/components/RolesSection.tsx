@@ -46,31 +46,35 @@ export function RolesSection({
 
   return (
     <section
-      id="roles"
+      id="specialisms"
       ref={ref}
-      className="py-16 sm:py-20 bg-[#F8F9FA] border-b border-[#E2E8F0]"
+      className="py-16 sm:py-20 bg-[#F8F9FA] border-b border-[#E2E8F0] scroll-mt-24"
     >
       <div
-        className={`max-w-6xl mx-auto px-6 reveal-base ${
+        className={`max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal-base ${
           isVisible ? 'reveal-visible' : ''
         }`}
       >
         {/* Header */}
-        <div className="max-w-2xl mb-8">
-          <h2 className="text-2xl sm:text-3xl font-semibold text-[#062B49]">
-            Every modular role we headhunt—from site to boardroom
+        <div className="max-w-3xl mb-8">
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#007A80] mb-2">
+            SECTORS &amp; SPECIALISMS
+          </p>
+          <h2 className="text-2xl sm:text-3xl font-bold text-[#062B49]">
+            Four Verticals Spanning Construction &amp; Offsite
           </h2>
-          <p className="mt-2 text-base text-[#475569]">
-            Select a practice area to inspect permanent and interim roles we
-            recruit across the offsite delivery lifecycle.
+          <p className="mt-2.5 text-base text-[#475569]">
+            Full-spectrum headhunting across Modular &amp; Offsite Manufacturing,
+            Main Contracting, Commercial, Residential, Civils, and MEP—permanent
+            and interim.
           </p>
         </div>
 
         {/* Clean 4-Tab Bar */}
         <div
           role="tablist"
-          aria-label="Modular recruitment practice areas"
-          className="flex flex-wrap gap-2 border-b border-[#E2E8F0] mb-6"
+          aria-label="Construction and Modular recruitment verticals"
+          className="grid sm:grid-cols-2 lg:grid-cols-4 gap-2.5 mb-6"
         >
           {SPECIALISM_TABS.map((tab, idx) => {
             const isSelected = tab.id === activeTab;
@@ -88,13 +92,22 @@ export function RolesSection({
                 tabIndex={isSelected ? 0 : -1}
                 onClick={() => onSelectTab(tab.id)}
                 onKeyDown={(e) => handleKeyDown(e, idx)}
-                className={`px-4 py-3 text-sm font-medium border-b-2 transition-colors cursor-pointer -mb-px ${
+                className={`text-left p-4 rounded-xl border transition-colors cursor-pointer ${
                   isSelected
-                    ? 'border-[#009DA5] text-[#062B49]'
-                    : 'border-transparent text-[#64748B] hover:text-[#062B49]'
+                    ? 'bg-[#062B49] border-[#062B49] text-white'
+                    : 'bg-white border-[#E2E8F0] text-[#062B49] hover:border-[#009DA5]'
                 }`}
               >
-                {tab.label}
+                <span
+                  className={`text-[11px] font-mono font-semibold block mb-1 ${
+                    isSelected ? 'text-[#38C6CE]' : 'text-[#7A828A]'
+                  }`}
+                >
+                  {tab.code}
+                </span>
+                <span className="font-heading text-sm font-bold leading-snug block">
+                  {tab.label}
+                </span>
               </button>
             );
           })}
@@ -114,9 +127,9 @@ export function RolesSection({
             <button
               type="button"
               onClick={() => onBriefRole(currentVertical.label, '')}
-              className="text-sm font-medium text-[#007A80] hover:text-[#062B49] transition-colors shrink-0 cursor-pointer text-left"
+              className="text-sm font-semibold text-[#007A80] hover:text-[#062B49] transition-colors shrink-0 cursor-pointer text-left"
             >
-              Brief this team →
+              Brief this vertical →
             </button>
           </div>
 
@@ -127,11 +140,9 @@ export function RolesSection({
                 className="bg-white p-6 flex flex-col justify-between gap-4"
               >
                 <div className="space-y-1.5">
-                  <div className="flex items-baseline justify-between gap-3">
-                    <h3 className="font-heading text-base font-semibold text-[#062B49]">
-                      {role.title}
-                    </h3>
-                  </div>
+                  <h3 className="font-heading text-base font-bold text-[#062B49]">
+                    {role.title}
+                  </h3>
                   <p className="text-sm text-[#475569] leading-relaxed">
                     {role.scope}
                   </p>
@@ -146,9 +157,9 @@ export function RolesSection({
                     onClick={() =>
                       onBriefRole(currentVertical.label, role.title)
                     }
-                    className="text-xs font-medium text-[#007A80] hover:text-[#062B49] transition-colors cursor-pointer shrink-0"
+                    className="text-xs font-semibold text-[#007A80] hover:text-[#062B49] transition-colors cursor-pointer shrink-0"
                   >
-                    Brief role
+                    Brief role →
                   </button>
                 </div>
               </div>
@@ -156,9 +167,9 @@ export function RolesSection({
           </div>
         </div>
 
-        {/* Quiet Strip of Additional Covered Roles */}
+        {/* Additional Covered Roles Strip */}
         <div className="mt-6 flex flex-wrap items-center gap-2 text-xs text-[#64748B]">
-          <span className="font-medium text-[#062B49] mr-1">
+          <span className="font-semibold text-[#062B49] mr-1">
             Also covered:
           </span>
           {ADDITIONAL_ROLES.map((item) => (

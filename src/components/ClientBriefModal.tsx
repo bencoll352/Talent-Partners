@@ -3,14 +3,15 @@ import type { FormEvent } from 'react';
 import { CheckCircle2, X } from 'lucide-react';
 import {
   SPECIALISM_TABS,
-  type ConstructionSystemOption,
+  type SectorOption,
   type UrgencyOption,
 } from '../data/siteData';
 
 export interface ClientBriefPrefill {
+  enquiryType?: string;
   vertical?: string;
   roleTitle?: string;
-  system?: ConstructionSystemOption;
+  sector?: SectorOption;
   urgency?: UrgencyOption;
   seniority?: string;
   searchModel?: string;
@@ -22,16 +23,16 @@ interface ClientBriefModalProps {
   onClose: () => void;
 }
 
-const SYSTEM_CHOICES: ConstructionSystemOption[] = [
-  'Volumetric Steel',
-  'CLT & Timber',
-  'Panelised LGS',
-  'MEP Pods',
+const SECTOR_CHOICES: SectorOption[] = [
+  'Modular & Volumetric Offsite',
+  'Main Contracting (Commercial / Residential)',
+  'Civil Engineering & Infrastructure',
+  'MEP & Building Services',
 ];
 
 const URGENCY_CHOICES: UrgencyOption[] = [
   'Project Mobilisation',
-  'Factory Scale-Up',
+  'Factory & Regional Scale-Up',
   'Confidential Replacement',
 ];
 
@@ -45,9 +46,11 @@ export function ClientBriefModal({
   const [organisation, setOrganisation] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
+  const [enquiryLabel, setEnquiryLabel] = useState('Confidential client brief');
   const [vertical, setVertical] = useState(SPECIALISM_TABS[0].label);
-  const [system, setSystem] =
-    useState<ConstructionSystemOption>('Volumetric Steel');
+  const [sector, setSector] = useState<SectorOption>(
+    'Modular & Volumetric Offsite'
+  );
   const [urgency, setUrgency] = useState<UrgencyOption>('Project Mobilisation');
   const [ndaRequired, setNdaRequired] = useState(true);
   const [summary, setSummary] = useState('');
@@ -58,11 +61,19 @@ export function ClientBriefModal({
     if (!isOpen) return;
     setSubmittedRef(null);
     setErrors({});
+    setEnquiryLabel(prefill?.enquiryType ?? 'Confidential client brief');
     if (prefill?.vertical) setVertical(prefill.vertical);
-    if (prefill?.system) setSystem(prefill.system);
+    if (prefill?.sector) setSector(prefill.sector);
     if (prefill?.urgency) setUrgency(prefill.urgency);
-    if (prefill?.roleTitle || prefill?.seniority || prefill?.searchModel) {
+
+    if (
+      prefill?.enquiryType ||
+      prefill?.roleTitle ||
+      prefill?.seniority ||
+      prefill?.searchModel
+    ) {
       const parts = [
+        prefill.enquiryType ? `Enquiry Type: ${prefill.enquiryType}` : null,
         prefill.roleTitle ? `Target Role: ${prefill.roleTitle}` : null,
         prefill.seniority ? `Role Tier: ${prefill.seniority}` : null,
         prefill.searchModel ? `Search Model: ${prefill.searchModel}` : null,
@@ -93,7 +104,7 @@ export function ClientBriefModal({
     }
     if (!summary.trim() || summary.trim().length < 12) {
       next.summary =
-        'Please outline the target role, location, or project scope.';
+        'Please outline the target role, sub-sector, or search scope.';
     }
     setErrors(next);
     return Object.keys(next).length === 0;
@@ -133,14 +144,17 @@ export function ClientBriefModal({
         {/* Header */}
         <div className="px-6 py-5 border-b border-[#E2E8F0] flex items-start justify-between gap-4">
           <div>
-            <p className="text-xs font-medium text-[#007A80]">
-              Confidential client brief
+            <p className="text-xs font-semibold text-[#007A80]">
+              {enquiryLabel}
             </p>
             <h2
               id="client-brief-title"
-              className="font-heading font-semibold text-xl text-[#062B49] mt-0.5"
+              className="font-heading font-bold text-xl text-[#062B49] mt-0.5"
             >
-              Submit a search brief
+              {prefill?.enquiryType ===
+              'Sector Exclusivity & Availability Enquiry'
+                ? 'Check Sector Exclusivity & Availability'
+                : 'Submit a Search Brief'}
             </h2>
           </div>
 
@@ -164,15 +178,15 @@ export function ClientBriefModal({
                 aria-hidden="true"
               />
               <div>
-                <p className="text-xs font-medium text-[#007A80]">
+                <p className="text-xs font-semibold text-[#007A80]">
                   Brief logged · 4-hour partner response
                 </p>
-                <h3 className="font-heading font-semibold text-lg text-[#062B49] mt-1">
-                  Thank you, {name}. Your brief is confirmed.
+                <h3 className="font-heading font-bold text-lg text-[#062B49] mt-1">
+                  Thank you, {name}. Your enquiry is confirmed.
                 </h3>
                 <p className="text-sm text-[#475569] mt-1">
-                  A specialist partner will contact you directly to calibrate
-                  your shortlist targets.
+                  A specialist partner will review sub-sector exclusivity and
+                  contact you directly to calibrate your search targets.
                 </p>
               </div>
             </div>
@@ -180,7 +194,7 @@ export function ClientBriefModal({
             <div className="grid sm:grid-cols-2 gap-4 bg-white border border-[#E2E8F0] p-5 rounded-xl text-sm">
               <div>
                 <span className="text-xs text-[#64748B] block">Reference</span>
-                <span className="font-medium text-[#062B49] tabular-nums">
+                <span className="font-semibold text-[#062B49] tabular-nums">
                   {submittedRef}
                 </span>
               </div>
@@ -188,22 +202,20 @@ export function ClientBriefModal({
                 <span className="text-xs text-[#64748B] block">
                   Organisation
                 </span>
-                <span className="font-medium text-[#062B49]">
+                <span className="font-semibold text-[#062B49]">
                   {organisation}
                 </span>
               </div>
               <div>
-                <span className="text-xs text-[#64748B] block">
-                  Practice area
-                </span>
-                <span className="font-medium text-[#062B49]">{vertical}</span>
+                <span className="text-xs text-[#64748B] block">Vertical</span>
+                <span className="font-semibold text-[#062B49]">{vertical}</span>
               </div>
               <div>
                 <span className="text-xs text-[#64748B] block">
-                  System &amp; urgency
+                  Sector &amp; Urgency
                 </span>
-                <span className="font-medium text-[#062B49]">
-                  {system} ({urgency})
+                <span className="font-semibold text-[#062B49]">
+                  {sector} ({urgency})
                 </span>
               </div>
             </div>
@@ -277,7 +289,7 @@ export function ClientBriefModal({
                   type="text"
                   value={organisation}
                   onChange={(e) => setOrganisation(e.target.value)}
-                  placeholder="Apex Volumetric Systems"
+                  placeholder="Company name"
                   className="w-full px-3.5 py-2.5 text-sm border border-[#E2E8F0] focus:border-[#009DA5] focus:outline-none rounded-lg"
                 />
                 {errors.organisation && (
@@ -314,7 +326,7 @@ export function ClientBriefModal({
                   htmlFor="brief-vertical"
                   className="block text-xs font-medium text-[#062B49] mb-1.5"
                 >
-                  Practice area
+                  Practice vertical
                 </label>
                 <select
                   id="brief-vertical"
@@ -332,20 +344,18 @@ export function ClientBriefModal({
 
               <div>
                 <label
-                  htmlFor="brief-system"
+                  htmlFor="brief-sector"
                   className="block text-xs font-medium text-[#062B49] mb-1.5"
                 >
-                  Modular system
+                  Sector / Build System
                 </label>
                 <select
-                  id="brief-system"
-                  value={system}
-                  onChange={(e) =>
-                    setSystem(e.target.value as ConstructionSystemOption)
-                  }
+                  id="brief-sector"
+                  value={sector}
+                  onChange={(e) => setSector(e.target.value as SectorOption)}
                   className="w-full px-3 py-2.5 text-sm border border-[#E2E8F0] bg-white focus:border-[#009DA5] focus:outline-none rounded-lg"
                 >
-                  {SYSTEM_CHOICES.map((s) => (
+                  {SECTOR_CHOICES.map((s) => (
                     <option key={s} value={s}>
                       {s}
                     </option>
@@ -404,7 +414,7 @@ export function ClientBriefModal({
                 rows={3}
                 value={summary}
                 onChange={(e) => setSummary(e.target.value)}
-                placeholder="Outline target role, permanent or interim, site or factory location, and any clearance or certification needs"
+                placeholder="Outline target role, permanent or interim, location, and any sector exclusivity or clearance requirements"
                 className="w-full px-3.5 py-2.5 text-sm border border-[#E2E8F0] focus:border-[#009DA5] focus:outline-none rounded-lg"
               />
               {errors.summary && (
@@ -420,7 +430,8 @@ export function ClientBriefModal({
                 className="mt-0.5 h-4 w-4 accent-[#009DA5]"
               />
               <span className="text-xs text-[#475569] leading-relaxed">
-                Keep company identity confidential prior to bilateral NDA
+                Keep company identity confidential prior to bilateral NDA and
+                exclusivity check
               </span>
             </label>
 
@@ -438,9 +449,9 @@ export function ClientBriefModal({
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2.5 bg-[#009DA5] hover:bg-[#007A80] text-white text-sm font-medium rounded-lg transition-colors cursor-pointer"
+                  className="px-5 py-2.5 bg-[#009DA5] hover:bg-[#007A80] text-white text-sm font-semibold rounded-lg transition-colors cursor-pointer"
                 >
-                  Submit search brief
+                  Submit Search Brief
                 </button>
               </div>
             </div>

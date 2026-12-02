@@ -1,19 +1,18 @@
 # Talent Partners — Get Ready: Get Set
 
-Corporate website for **Talent Partners**, a specialist executive search and technical headhunting firm dedicated exclusively to **Modular Building, Volumetric Offsite Construction, and Modern Methods of Construction (MMC)**.
+Corporate website for **Talent Partners**, a specialist executive search and technical headhunting consultancy across **Modular & Offsite Construction** and the wider **Construction, Commercial, Residential, Civils, and MEP** sectors.
 
 - **Live Site:** https://talent-partners-mmc.web.app
 - **Stack:** React 19, TypeScript, Tailwind CSS v4, Vite, Lucide React
 - **Hosting:** Firebase Hosting (`talent-partners-mmc`)
 
-## Key Sections & Features
-- **Hero & Modular Sector Blueprint Card:** Dual-track entry for Hiring Leaders and Senior Talent paired with live placement benchmarks and featured volumetric build showcase.
-- **The Modular Advantage:** Architectural comparison contrasting generalist construction hiring against factory-floor lean fluency, DfMA rigor, and BOPAS/NHBC commercial de-risking.
-- **Offsite Delivery Showcase:** Interactive 3-column showcase with uncropped full-image lightbox inspection and vertical deep-links.
-- **Specialisms & Role Matrix:** Keyboard-accessible 4-vertical explorer covering Executive & C-Suite, DfMA & Engineering, Manufacturing & Factory Ops, and Site Delivery & Turnkey Projects.
-- **4-Stage Search Methodology:** Interactive assembly sequence (*Get Ready*, *Get Set*, *Technical & Cultural Vetting*, *Mobilisation & Retention*).
-- **Modular Hiring Scope & Time-to-Hire Estimator:** Real-time search model and shortlist timeline calculator with pre-filled brief integration.
-- **Confidential Conversion Flows:** Validated *Commission a Search* modal and *Confidential Talent Registration* slide-over drawer.
+## Core Architecture
+- **Header & Footer:** Prominent **Talent Partners** (*Get Ready: Get Set*) logo with navigation across `About Us`, `Sectors & Specialisms`, `Exclusivity`, `Search Process`, and `Scope Estimator`.
+- **Hero & Mandate Command Card:** Direct positioning as modular and construction headhunters with live audited retention, shortlist, and exclusivity metrics.
+- **About Us & Exclusivity Principles:** Partner-led narrative plus featured **Principle 01 — Exclusivity** (*One Organisation Per Sector. No Exceptions.*) with `CHECK SECTOR AVAILABILITY →`, alongside Principles 02 and 03.
+- **Recent Mandates & Track Record:** 3-column summary of representative board, factory, commercial, pre-construction, civils, and MEP mandates.
+- **4-Vertical Specialisms Matrix:** Executive & Board Leadership; Commercial, Pre-Construction & Design; Modular, Offsite & Manufacturing Ops; Site Operations, Civils & MEP Delivery.
+- **Why Generalist Recruiters Fail, Search Process & Scope Estimator:** 4-stage *Get Ready: Get Set* process and live search-model/timeline estimator across Modular Offsite, Main Contracting, Civil Engineering, and MEP.
 
 ## Development & Deployment
 

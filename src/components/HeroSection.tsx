@@ -1,4 +1,5 @@
-import { HERO_RECENT_MANDATES, HERO_STATS } from '../data/siteData';
+import { ArrowRight, CheckCircle2, Layers } from 'lucide-react';
+import { HERO_BENCHMARKS, HERO_BULLETS } from '../data/siteData';
 
 interface HeroSectionProps {
   onOpenClientBrief: () => void;
@@ -11,24 +12,26 @@ export function HeroSection({
 }: HeroSectionProps) {
   return (
     <section id="top" className="bg-white border-b border-[#E2E8F0]">
-      <div className="max-w-6xl mx-auto px-6 py-16 sm:py-20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-18 lg:py-20">
         <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          {/* Left Column: Specialist Headhunting Authority */}
+          {/* Left Column: Modular & Construction Headhunting Authority */}
           <div className="lg:col-span-6 space-y-6">
-            <p className="text-sm font-medium text-[#007A80]">
-              Specialist modular recruitment &amp; headhunting
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#007A80]">
+              MODULAR, OFFSITE &amp; CONSTRUCTION HEADHUNTING
             </p>
 
-            <h1 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold text-[#062B49] leading-[1.12]">
-              Headhunting the leaders and site teams behind modular
-              construction
+            <h1 className="text-3xl sm:text-4xl lg:text-[2.85rem] font-bold text-[#062B49] leading-[1.1]">
+              Precision Headhunting for Modular &amp; Construction Leaders.
             </h1>
 
-            <p className="text-base text-[#475569] leading-relaxed">
-              Get Ready: Get Set. We are specialist headhunters who have worked
-              inside modular construction. From Modular Site Managers,
-              Installation Managers, Planners, and QSs to Plant Directors and
-              C-Suite, we recruit proven offsite talent—permanent and interim.
+            <p className="text-base sm:text-lg text-[#475569] leading-relaxed">
+              <span className="font-semibold text-[#062B49]">
+                Get Ready: Get Set.
+              </span>{' '}
+              From volumetric offsite manufacturing to main contracting,
+              residential, commercial, and infrastructure delivery—we headhunt
+              the executive, commercial, and technical talent that builds your
+              order book.
             </p>
 
             {/* Primary & Secondary Actions */}
@@ -36,92 +39,85 @@ export function HeroSection({
               <button
                 type="button"
                 onClick={onOpenClientBrief}
-                className="px-5 py-3 text-sm font-medium text-white bg-[#009DA5] hover:bg-[#007A80] rounded-lg transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-[#009DA5] hover:bg-[#007A80] rounded-lg transition-colors cursor-pointer"
               >
-                Brief a search
+                <span>Submit a Brief</span>
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </button>
               <button
                 type="button"
                 onClick={onOpenCandidateDrawer}
-                className="px-5 py-3 text-sm font-medium text-[#062B49] bg-white border border-[#CBD5E1] hover:border-[#062B49] rounded-lg transition-colors cursor-pointer"
+                className="px-5 py-3 text-sm font-semibold text-[#062B49] bg-white border border-[#CBD5E1] hover:border-[#062B49] rounded-lg transition-colors cursor-pointer"
               >
-                Register confidentially
+                Join Talent Network
               </button>
             </div>
 
-            {/* Quiet Hairline Stat Strip */}
-            <div className="pt-6 border-t border-[#E2E8F0] grid grid-cols-3 gap-4">
-              {HERO_STATS.map((stat) => (
-                <div key={stat.label}>
-                  <p className="font-heading text-xl sm:text-2xl font-semibold text-[#062B49] tabular-nums">
-                    {stat.value}
-                  </p>
-                  <p className="text-xs text-[#64748B] mt-0.5">{stat.label}</p>
-                </div>
+            {/* Sector Coverage & Exclusivity Guarantee Bullets */}
+            <ul className="pt-5 border-t border-[#E2E8F0] space-y-2.5">
+              {HERO_BULLETS.map((bullet) => (
+                <li
+                  key={bullet}
+                  className="flex items-start gap-2.5 text-sm font-medium text-[#334155]"
+                >
+                  <CheckCircle2
+                    className="w-4 h-4 text-[#009DA5] shrink-0 mt-0.5"
+                    aria-hidden="true"
+                  />
+                  <span>{bullet}</span>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
 
-          {/* Right Column: Institutional Headhunting Mandate Dossier Card */}
+          {/* Right Column: Recruitment Mandate Command Card (Zero Building Photos) */}
           <div className="lg:col-span-6">
-            <div className="bg-[#062B49] text-white rounded-xl overflow-hidden border border-[#E2E8F0]">
-              {/* Subtle Sector Header Image Strip Blending into Navy */}
-              <div className="relative h-32 w-full overflow-hidden">
-                <img
-                  src="/images/modular-hero-pavilion.jpg"
-                  alt="Completed modular pavilion representing the offsite construction sector Talent Partners recruits into"
-                  width={1024}
-                  height={764}
-                  className="w-full h-full object-cover object-center"
-                />
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-b from-[#062B49]/25 via-[#062B49]/65 to-[#062B49]"
-                />
+            <div className="bg-[#062B49] text-white rounded-xl overflow-hidden border border-[#062B49] shadow-lg">
+              {/* Live Search & Recruitment Intelligence Header */}
+              <div className="px-6 py-4 bg-[#041D32] border-b border-white/10 flex items-center justify-between gap-3">
+                <div className="flex items-center gap-2.5">
+                  <Layers
+                    className="w-4 h-4 text-[#009DA5] shrink-0"
+                    aria-hidden="true"
+                  />
+                  <span className="text-xs font-mono font-semibold uppercase tracking-[0.12em] text-[#E2E8F0]">
+                    MANDATE TRACKER // EXECUTIVE &amp; TECHNICAL SEARCH
+                  </span>
+                </div>
               </div>
 
-              {/* Card Header */}
-              <div className="px-6 pt-2 pb-4 border-b border-white/10 flex items-baseline justify-between gap-4">
-                <h2 className="font-heading text-base font-semibold text-white">
-                  Recent headhunting mandates
-                </h2>
-                <span className="text-xs text-[#CBD5E1]">
-                  Permanent &amp; interim
-                </span>
-              </div>
-
-              {/* Clean 4-Row Hairline Mandate List */}
-              <div className="divide-y divide-white/10">
-                {HERO_RECENT_MANDATES.map((item) => (
+              {/* 3 Audited Headhunting Benchmark Cards */}
+              <div className="p-5 sm:p-6 space-y-3.5">
+                {HERO_BENCHMARKS.map((item) => (
                   <div
-                    key={item.roles}
-                    className="px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5"
+                    key={item.title}
+                    className="p-4 sm:p-5 bg-[#041D32]/75 border border-white/12 rounded-lg"
                   >
-                    <div>
-                      <p className="text-sm font-medium text-white">
-                        {item.roles}
-                      </p>
-                      <p className="text-xs text-[#CBD5E1] mt-0.5">
-                        {item.context}
-                      </p>
+                    <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 sm:gap-4">
+                      <span className="font-heading text-2xl sm:text-3xl font-bold text-white tabular-nums">
+                        {item.value}
+                      </span>
+                      <span className="text-sm font-semibold text-[#38C6CE]">
+                        {item.title}
+                      </span>
                     </div>
-                    <span className="text-xs font-medium text-[#38C6CE] tabular-nums shrink-0">
-                      {item.outcome}
-                    </span>
+                    <p className="text-xs sm:text-sm text-[#CBD5E1] mt-1.5 leading-relaxed">
+                      {item.detail}
+                    </p>
                   </div>
                 ))}
               </div>
 
-              {/* Card Footer */}
-              <div className="px-6 py-4 bg-[#041D32] border-t border-white/10 flex items-center justify-between">
+              {/* Command Card Footer */}
+              <div className="px-6 py-4 bg-[#041D32] border-t border-white/10 flex flex-wrap items-center justify-between gap-2">
                 <a
-                  href="#roles"
-                  className="text-xs font-medium text-[#CBD5E1] hover:text-white transition-colors"
+                  href="#estimator"
+                  className="text-xs font-semibold text-[#38C6CE] hover:text-white transition-colors"
                 >
-                  Explore all 24+ roles we recruit →
+                  Calibrate your search scope &amp; timeline →
                 </a>
-                <span className="text-xs text-[#94A3B8]">
-                  Get Ready: Get Set
+                <span className="text-xs font-mono text-[#94A3B8]">
+                  GET READY : GET SET
                 </span>
               </div>
             </div>

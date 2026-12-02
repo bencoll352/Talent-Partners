@@ -1,11 +1,12 @@
-import { ABOUT_PILLARS, COMPANY_VALUES } from '../data/siteData';
+import { ArrowRight, Shield } from 'lucide-react';
+import { ABOUT_PILLARS, SEARCH_PRINCIPLES } from '../data/siteData';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 
 interface AboutSectionProps {
-  onOpenClientBrief: () => void;
+  onCheckAvailability: () => void;
 }
 
-export function AboutSection({ onOpenClientBrief }: AboutSectionProps) {
+export function AboutSection({ onCheckAvailability }: AboutSectionProps) {
   const { ref, isVisible } = useScrollReveal<HTMLElement>();
 
   return (
@@ -15,83 +16,104 @@ export function AboutSection({ onOpenClientBrief }: AboutSectionProps) {
       className="py-16 sm:py-20 bg-[#F8F9FA] border-b border-[#E2E8F0]"
     >
       <div
-        className={`max-w-6xl mx-auto px-6 space-y-12 reveal-base ${
+        className={`max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 reveal-base ${
           isVisible ? 'reveal-visible' : ''
         }`}
       >
-        {/* Top 12-Column Asymmetric Split: Who We Are */}
+        {/* Top Narrative: About Talent Partners */}
         <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-          <div className="lg:col-span-5 pl-4 border-l-2 border-[#009DA5] space-y-2">
-            <p className="text-sm font-medium text-[#007A80]">
-              About Talent Partners
+          <div className="lg:col-span-5 space-y-3">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#007A80]">
+              ABOUT TALENT PARTNERS
             </p>
-            <h2 className="text-2xl sm:text-3xl font-semibold text-[#062B49] leading-tight">
-              Modular specialists who have worked inside the industry
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#062B49] leading-tight">
+              Built by Construction &amp; Recruitment Specialists—Not
+              High-Street CV Brokers.
             </h2>
           </div>
 
-          <div className="lg:col-span-7 space-y-5">
+          <div className="lg:col-span-7 space-y-6">
             <p className="text-base text-[#334155] leading-relaxed">
-              We are headhunters first—combining direct search discipline with
-              firsthand experience working inside modular construction. Most
-              recruiters treat offsite like general contracting with a different
-              job title. We know firsthand what happens on a factory assembly
-              line, at a design-freeze meeting, and under the crane hook on
-              site.
-            </p>
-            <p className="text-sm sm:text-base text-[#475569] leading-relaxed">
-              Because we have lived the commercial and operational pressures of
-              volumetric and panelised delivery, we assess candidates on what
-              actually holds up in practice: line throughput, SMSTS and
-              BPSS/SC site leadership, realistic Asta/P6 planning, and BOPAS or
-              NHBC Accepts compliance.
+              Talent Partners is a partner-led executive search and technical
+              recruitment consultancy dedicated to the built environment.
+              Whether a client is scaling a precision offsite manufacturing
+              facility or delivering major traditional construction, civils, or
+              residential schemes, we combine deep sector fluency with proactive
+              headhunting to reach high-performing leaders who are never active
+              on job boards.
             </p>
 
-            {/* 3-Item Hairline Credibility Strip */}
-            <div className="pt-4 border-t border-[#E2E8F0] grid sm:grid-cols-3 gap-6">
+            {/* 3 Concise About Us Pillars */}
+            <div className="grid sm:grid-cols-3 gap-4 pt-2">
               {ABOUT_PILLARS.map((pillar) => (
-                <div key={pillar.title}>
-                  <p className="text-sm font-semibold text-[#062B49]">
+                <div
+                  key={pillar.title}
+                  className="bg-white border border-[#E2E8F0] p-4 rounded-xl"
+                >
+                  <h3 className="font-heading text-sm font-bold text-[#062B49]">
                     {pillar.title}
-                  </p>
-                  <p className="text-xs text-[#64748B] mt-1 leading-relaxed">
+                  </h3>
+                  <p className="text-xs text-[#475569] mt-1.5 leading-relaxed">
                     {pillar.detail}
                   </p>
                 </div>
               ))}
             </div>
-
-            <div className="pt-1">
-              <button
-                type="button"
-                onClick={onOpenClientBrief}
-                className="text-sm font-medium text-[#007A80] hover:text-[#062B49] transition-colors cursor-pointer"
-              >
-                Speak with a specialist partner →
-              </button>
-            </div>
           </div>
         </div>
 
-        {/* Bottom Panel: Our Values */}
-        <div className="bg-white border border-[#E2E8F0] rounded-xl overflow-hidden">
-          <div className="px-6 py-5 border-b border-[#E2E8F0] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <h3 className="font-heading text-lg font-semibold text-[#062B49]">
-              Our values
-            </h3>
-            <p className="text-xs text-[#64748B]">
-              The standards behind Get Ready: Get Set
-            </p>
+        {/* Featured Exclusivity Callout Block (#exclusivity) */}
+        <div id="exclusivity" className="scroll-mt-28 space-y-5">
+          <div className="bg-[#062B49] text-white border border-[#062B49] border-l-4 border-l-[#009DA5] rounded-xl p-6 sm:p-8 lg:p-10 shadow-md">
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+              <div className="flex items-start gap-4 sm:gap-5 max-w-3xl">
+                <div className="w-12 h-12 bg-[#009DA5]/15 border border-[#009DA5]/40 rounded-lg flex items-center justify-center shrink-0">
+                  <Shield className="w-6 h-6 text-[#009DA5]" aria-hidden="true" />
+                </div>
+
+                <div className="space-y-2.5">
+                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#009DA5]">
+                    PRINCIPLE 01 — EXCLUSIVITY
+                  </p>
+                  <h3 className="font-heading text-2xl sm:text-3xl font-bold text-white leading-snug">
+                    One Organisation Per Sector. No Exceptions.
+                  </h3>
+                  <p className="text-sm sm:text-base text-slate-200 leading-relaxed">
+                    We partner exclusively with one organisation per sub-sector
+                    at any time. Your off-limits list is never a grey area, your
+                    competitor intelligence stays strictly confidential, and our
+                    research team never splits focus between rival bids or
+                    delivery programmes.
+                  </p>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onClick={onCheckAvailability}
+                className="inline-flex items-center justify-center gap-2 px-6 py-4 bg-[#009DA5] hover:bg-[#007A80] text-white text-xs font-semibold uppercase tracking-wider rounded-lg transition-colors cursor-pointer shrink-0"
+              >
+                <span>CHECK SECTOR AVAILABILITY</span>
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </button>
+            </div>
           </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:gap-px bg-[#E2E8F0]">
-            {COMPANY_VALUES.map((val) => (
-              <div key={val.title} className="bg-white p-6 space-y-2">
-                <h4 className="font-heading text-sm font-semibold text-[#062B49]">
-                  {val.title}
+          {/* Two Matching Compact Principle Badges */}
+          <div className="grid md:grid-cols-2 gap-5">
+            {SEARCH_PRINCIPLES.map((principle) => (
+              <div
+                key={principle.eyebrow}
+                className="bg-white border border-[#E2E8F0] border-l-4 border-l-[#009DA5] rounded-xl p-6 space-y-2"
+              >
+                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#007A80]">
+                  {principle.eyebrow}
+                </p>
+                <h4 className="font-heading text-lg font-bold text-[#062B49]">
+                  {principle.title}
                 </h4>
                 <p className="text-sm text-[#475569] leading-relaxed">
-                  {val.description}
+                  {principle.description}
                 </p>
               </div>
             ))}

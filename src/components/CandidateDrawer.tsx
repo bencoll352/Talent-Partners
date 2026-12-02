@@ -1,27 +1,24 @@
 import { useEffect, useState } from 'react';
 import type { ChangeEvent, FormEvent } from 'react';
 import { CheckCircle2, FileText, Upload, X } from 'lucide-react';
-import {
-  SPECIALISM_TABS,
-  type ConstructionSystemOption,
-} from '../data/siteData';
+import { SPECIALISM_TABS, type SectorOption } from '../data/siteData';
 
 interface CandidateDrawerProps {
   isOpen: boolean;
   onClose: () => void;
 }
 
-const SYSTEM_TAGS: ConstructionSystemOption[] = [
-  'Volumetric Steel',
-  'CLT & Timber',
-  'Panelised LGS',
-  'MEP Pods',
+const SECTOR_TAGS: SectorOption[] = [
+  'Modular & Volumetric Offsite',
+  'Main Contracting (Commercial / Residential)',
+  'Civil Engineering & Infrastructure',
+  'MEP & Building Services',
 ];
 
 const POSTURES = [
   'Passively open (confidential mandates only)',
   'Open to permanent or interim moves',
-  'Actively looking for next modular role',
+  'Actively looking for next leadership or technical role',
 ];
 
 export function CandidateDrawer({ isOpen, onClose }: CandidateDrawerProps) {
@@ -30,9 +27,9 @@ export function CandidateDrawer({ isOpen, onClose }: CandidateDrawerProps) {
   const [email, setEmail] = useState('');
   const [linkedinUrl, setLinkedinUrl] = useState('');
   const [specialism, setSpecialism] = useState(SPECIALISM_TABS[0].label);
-  const [selectedSystems, setSelectedSystems] = useState<
-    ConstructionSystemOption[]
-  >(['Volumetric Steel']);
+  const [selectedSectors, setSelectedSectors] = useState<SectorOption[]>([
+    'Modular & Volumetric Offsite',
+  ]);
   const [posture, setPosture] = useState(POSTURES[0]);
   const [cvFileName, setCvFileName] = useState<string | null>(null);
   const [cvFileSize, setCvFileSize] = useState<string | null>(null);
@@ -53,9 +50,9 @@ export function CandidateDrawer({ isOpen, onClose }: CandidateDrawerProps) {
 
   if (!isOpen) return null;
 
-  const toggleSystem = (sys: ConstructionSystemOption) => {
-    setSelectedSystems((prev) =>
-      prev.includes(sys) ? prev.filter((item) => item !== sys) : [...prev, sys]
+  const toggleSector = (sec: SectorOption) => {
+    setSelectedSectors((prev) =>
+      prev.includes(sec) ? prev.filter((item) => item !== sec) : [...prev, sec]
     );
   };
 
@@ -75,8 +72,8 @@ export function CandidateDrawer({ isOpen, onClose }: CandidateDrawerProps) {
     if (!email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
       next.email = 'Please provide a valid email address.';
     }
-    if (selectedSystems.length === 0) {
-      next.systems = 'Select at least one modular construction system.';
+    if (selectedSectors.length === 0) {
+      next.sectors = 'Select at least one construction or offsite sector.';
     }
     if (!gdprConsent) {
       next.gdprConsent =
@@ -122,14 +119,14 @@ export function CandidateDrawer({ isOpen, onClose }: CandidateDrawerProps) {
           {/* Header */}
           <div className="px-6 py-5 border-b border-[#E2E8F0] flex items-start justify-between gap-4 sticky top-0 bg-white z-10">
             <div>
-              <p className="text-xs font-medium text-[#007A80]">
+              <p className="text-xs font-semibold text-[#007A80]">
                 Confidential talent network
               </p>
               <h2
                 id="candidate-drawer-title"
-                className="font-heading font-semibold text-xl text-[#062B49] mt-0.5"
+                className="font-heading font-bold text-xl text-[#062B49] mt-0.5"
               >
-                Register confidentially
+                Join Talent Network
               </h2>
             </div>
 
@@ -152,10 +149,10 @@ export function CandidateDrawer({ isOpen, onClose }: CandidateDrawerProps) {
                   aria-hidden="true"
                 />
                 <div>
-                  <p className="text-xs font-medium text-[#007A80]">
+                  <p className="text-xs font-semibold text-[#007A80]">
                     Profile locked
                   </p>
-                  <h3 className="font-heading font-semibold text-lg text-[#062B49] mt-1">
+                  <h3 className="font-heading font-bold text-lg text-[#062B49] mt-1">
                     Registered, {fullName}.
                   </h3>
                   <p className="text-sm text-[#475569] mt-1">
@@ -168,18 +165,20 @@ export function CandidateDrawer({ isOpen, onClose }: CandidateDrawerProps) {
               <div className="p-5 border border-[#E2E8F0] rounded-xl space-y-3 text-sm">
                 <div className="flex justify-between gap-2 pb-2 border-b border-[#E2E8F0]">
                   <span className="text-xs text-[#64748B]">Profile ID</span>
-                  <span className="font-medium text-[#062B49] tabular-nums">
+                  <span className="font-semibold text-[#062B49] tabular-nums">
                     {profileRef}
                   </span>
                 </div>
                 <div className="flex justify-between gap-2 pb-2 border-b border-[#E2E8F0]">
-                  <span className="text-xs text-[#64748B]">Practice area</span>
-                  <span className="font-medium text-[#062B49]">{specialism}</span>
+                  <span className="text-xs text-[#64748B]">Vertical</span>
+                  <span className="font-semibold text-[#062B49]">
+                    {specialism}
+                  </span>
                 </div>
                 <div className="flex justify-between gap-2">
-                  <span className="text-xs text-[#64748B]">Systems</span>
-                  <span className="font-medium text-[#062B49] text-right">
-                    {selectedSystems.join(', ')}
+                  <span className="text-xs text-[#64748B]">Sectors</span>
+                  <span className="font-semibold text-[#062B49] text-right">
+                    {selectedSectors.join(', ')}
                   </span>
                 </div>
               </div>
@@ -235,7 +234,7 @@ export function CandidateDrawer({ isOpen, onClose }: CandidateDrawerProps) {
                   type="text"
                   value={currentRole}
                   onChange={(e) => setCurrentRole(e.target.value)}
-                  placeholder="Modular Site Manager, PM, Design Manager, QS, or Plant Director"
+                  placeholder="Commercial Director, Senior QS, Contracts Manager, or Plant Director"
                   className="w-full px-3.5 py-2.5 text-sm border border-[#E2E8F0] focus:border-[#009DA5] focus:outline-none rounded-lg"
                 />
                 {errors.currentRole && (
@@ -289,7 +288,7 @@ export function CandidateDrawer({ isOpen, onClose }: CandidateDrawerProps) {
                   htmlFor="cand-specialism"
                   className="block text-xs font-medium text-[#062B49] mb-1.5"
                 >
-                  Primary practice area
+                  Primary specialism
                 </label>
                 <select
                   id="cand-specialism"
@@ -307,30 +306,30 @@ export function CandidateDrawer({ isOpen, onClose }: CandidateDrawerProps) {
 
               <div>
                 <span className="block text-xs font-medium text-[#062B49] mb-2">
-                  Modular system experience *
+                  Sector experience *
                 </span>
-                <div className="grid grid-cols-2 gap-2">
-                  {SYSTEM_TAGS.map((sys) => {
-                    const active = selectedSystems.includes(sys);
+                <div className="grid sm:grid-cols-2 gap-2">
+                  {SECTOR_TAGS.map((sec) => {
+                    const active = selectedSectors.includes(sec);
                     return (
                       <button
-                        key={sys}
+                        key={sec}
                         type="button"
                         aria-pressed={active}
-                        onClick={() => toggleSystem(sys)}
+                        onClick={() => toggleSector(sec)}
                         className={`px-3 py-2 text-xs font-medium border rounded-lg text-left transition-colors cursor-pointer ${
                           active
                             ? 'bg-[#062B49] border-[#062B49] text-white'
                             : 'bg-white border-[#E2E8F0] text-[#062B49] hover:border-[#009DA5]'
                         }`}
                       >
-                        {sys}
+                        {sec}
                       </button>
                     );
                   })}
                 </div>
-                {errors.systems && (
-                  <p className="text-xs text-red-700 mt-1">{errors.systems}</p>
+                {errors.sectors && (
+                  <p className="text-xs text-red-700 mt-1">{errors.sectors}</p>
                 )}
               </div>
 
@@ -403,7 +402,8 @@ export function CandidateDrawer({ isOpen, onClose }: CandidateDrawerProps) {
                   />
                   <span className="text-xs text-[#475569] leading-relaxed">
                     I consent to Talent Partners holding my details securely
-                    under UK GDPR for confidential modular search mandates *
+                    under UK GDPR for confidential executive &amp; technical
+                    mandates *
                   </span>
                 </label>
                 {errors.gdprConsent && (
@@ -425,7 +425,7 @@ export function CandidateDrawer({ isOpen, onClose }: CandidateDrawerProps) {
                   type="submit"
                   className="px-5 py-2.5 bg-[#062B49] hover:bg-[#041D32] text-white text-sm font-medium rounded-lg transition-colors cursor-pointer"
                 >
-                  Lock confidential profile
+                  Lock Confidential Profile
                 </button>
               </div>
             </form>

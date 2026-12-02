@@ -17,9 +17,9 @@ export function Navbar({
 
   return (
     <header className="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-sm border-b border-[#E2E8F0]">
-      <div className="max-w-6xl mx-auto px-6">
-        <div className="flex items-center justify-between h-18 gap-6">
-          {/* Official Brand Logo */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between h-18 lg:h-22 gap-4">
+          {/* Official Brand Logo — enlarged for crisp prominence */}
           <a
             href="#top"
             className="flex items-center shrink-0 py-1"
@@ -30,14 +30,14 @@ export function Navbar({
               alt="Talent Partners — Get Ready: Get Set"
               width={1024}
               height={380}
-              className="h-9 sm:h-10 w-auto object-contain"
+              className="h-12 sm:h-14 xl:h-16 w-auto object-contain"
             />
           </a>
 
-          {/* Center Quiet Links */}
+          {/* Center Navigation Links */}
           <nav
             aria-label="Primary navigation"
-            className="hidden md:flex items-center gap-6"
+            className="hidden xl:flex items-center gap-6"
           >
             {NAV_LINKS.map((link) => {
               const isActive = activeSection === link.id;
@@ -45,9 +45,9 @@ export function Navbar({
                 <a
                   key={link.id}
                   href={link.href}
-                  className={`relative py-2 text-sm font-medium transition-colors ${
+                  className={`relative py-2 text-sm font-medium whitespace-nowrap transition-colors ${
                     isActive
-                      ? 'text-[#062B49]'
+                      ? 'text-[#062B49] font-semibold'
                       : 'text-[#475569] hover:text-[#062B49]'
                   }`}
                 >
@@ -62,32 +62,34 @@ export function Navbar({
             })}
           </nav>
 
-          {/* Right: Quiet text link + 1 Primary button */}
-          <div className="hidden md:flex items-center gap-5 shrink-0">
+          {/* Right Action Buttons */}
+          <div className="hidden md:flex items-center gap-3 shrink-0">
             <button
               type="button"
               onClick={onOpenCandidateDrawer}
-              className="text-sm font-medium text-[#475569] hover:text-[#062B49] transition-colors cursor-pointer"
+              className="px-3.5 py-2.5 text-sm font-medium text-[#062B49] border border-[#CBD5E1] hover:border-[#062B49] rounded-lg whitespace-nowrap transition-colors cursor-pointer"
             >
-              Join talent network
+              Join Talent Network
             </button>
             <button
               type="button"
               onClick={onOpenClientBrief}
-              className="px-4 py-2.5 text-sm font-medium text-white bg-[#009DA5] hover:bg-[#007A80] rounded-lg transition-colors cursor-pointer"
+              className="px-4 py-2.5 text-sm font-semibold text-white bg-[#009DA5] hover:bg-[#007A80] rounded-lg whitespace-nowrap transition-colors cursor-pointer"
             >
-              Submit a brief
+              Submit a Brief
             </button>
           </div>
 
-          {/* Mobile Menu Toggle */}
+          {/* Mobile / Compact Laptop Menu Toggle */}
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="md:hidden inline-flex items-center justify-center p-2 border border-[#E2E8F0] text-[#062B49] rounded-lg cursor-pointer"
+            className="xl:hidden inline-flex items-center justify-center p-2 border border-[#E2E8F0] text-[#062B49] rounded-lg cursor-pointer"
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-panel"
-            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-label={
+              mobileOpen ? 'Close navigation menu' : 'Open navigation menu'
+            }
           >
             {mobileOpen ? (
               <X className="w-5 h-5" strokeWidth={1.5} />
@@ -98,11 +100,11 @@ export function Navbar({
         </div>
       </div>
 
-      {/* Mobile Navigation Drawer */}
+      {/* Mobile / Compact Laptop Navigation Drawer */}
       {mobileOpen && (
         <div
           id="mobile-nav-panel"
-          className="md:hidden border-t border-[#E2E8F0] bg-white px-6 py-4 space-y-4"
+          className="xl:hidden border-t border-[#E2E8F0] bg-white px-4 sm:px-6 py-4 space-y-4"
         >
           <nav aria-label="Mobile navigation" className="grid gap-1">
             {NAV_LINKS.map((link) => (
@@ -110,23 +112,23 @@ export function Navbar({
                 key={link.id}
                 href={link.href}
                 onClick={() => setMobileOpen(false)}
-                className="py-2 text-sm font-medium text-[#062B49]"
+                className="py-2 text-sm font-medium text-[#062B49] hover:text-[#007A80]"
               >
                 {link.label}
               </a>
             ))}
           </nav>
 
-          <div className="pt-3 border-t border-[#E2E8F0] flex flex-col gap-2">
+          <div className="pt-3 border-t border-[#E2E8F0] flex flex-col sm:flex-row gap-2.5">
             <button
               type="button"
               onClick={() => {
                 setMobileOpen(false);
                 onOpenClientBrief();
               }}
-              className="w-full py-2.5 text-sm font-medium text-white bg-[#009DA5] hover:bg-[#007A80] rounded-lg cursor-pointer"
+              className="flex-1 py-2.5 px-4 text-sm font-semibold text-white bg-[#009DA5] hover:bg-[#007A80] rounded-lg cursor-pointer"
             >
-              Submit a brief
+              Submit a Brief
             </button>
             <button
               type="button"
@@ -134,9 +136,9 @@ export function Navbar({
                 setMobileOpen(false);
                 onOpenCandidateDrawer();
               }}
-              className="w-full py-2.5 text-sm font-medium text-[#062B49] border border-[#E2E8F0] rounded-lg cursor-pointer"
+              className="flex-1 py-2.5 px-4 text-sm font-medium text-[#062B49] border border-[#CBD5E1] rounded-lg cursor-pointer"
             >
-              Join talent network
+              Join Talent Network
             </button>
           </div>
         </div>

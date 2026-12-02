@@ -15,15 +15,15 @@ export function Footer({
 
   return (
     <footer className="bg-[#062B49] text-white">
-      <div className="max-w-6xl mx-auto px-6 py-14 sm:py-16">
-        {/* Quiet Top Conversion Row */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+        {/* Top Conversion Row */}
         <div className="pb-10 mb-10 border-b border-white/10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div>
-            <h2 className="font-heading text-xl sm:text-2xl font-semibold text-white">
-              Need a modular specialist on site or in the plant?
+            <h2 className="font-heading text-xl sm:text-2xl font-bold text-white">
+              Need an exclusive search partner across Modular or Construction?
             </h2>
             <p className="text-sm text-[#CBD5E1] mt-1">
-              Permanent retained mandates and rapid interim mobilisation across
+              Partner-led retained search and rapid interim mobilisation across
               the UK and Europe.
             </p>
           </div>
@@ -32,16 +32,16 @@ export function Footer({
             <button
               type="button"
               onClick={onOpenClientBrief}
-              className="px-5 py-2.5 bg-[#009DA5] hover:bg-[#007A80] text-white text-sm font-medium rounded-lg transition-colors cursor-pointer"
+              className="px-5 py-2.5 bg-[#009DA5] hover:bg-[#007A80] text-white text-sm font-semibold rounded-lg transition-colors cursor-pointer"
             >
-              Submit a brief
+              Submit a Brief
             </button>
             <button
               type="button"
               onClick={onOpenCandidateDrawer}
               className="text-sm font-medium text-[#CBD5E1] hover:text-white transition-colors cursor-pointer"
             >
-              Register confidentially
+              Join Talent Network
             </button>
           </div>
         </div>
@@ -49,19 +49,21 @@ export function Footer({
         {/* Clean 3-Column Footer */}
         <div className="grid md:grid-cols-12 gap-10 pb-10 border-b border-white/10">
           <div className="md:col-span-5 space-y-4">
-            <div className="inline-block bg-white px-3.5 py-2 rounded-md">
+            {/* Scaled-up Footer Logo inside Clean White Container */}
+            <div className="inline-block bg-white px-4 py-2.5 rounded-md">
               <img
                 src="/images/talent-partners-logo.png"
                 alt="Talent Partners — Get Ready: Get Set"
                 width={1024}
                 height={380}
-                className="h-9 w-auto object-contain"
+                className="h-12 w-auto object-contain"
               />
             </div>
 
             <p className="text-sm text-[#CBD5E1] leading-relaxed max-w-sm">
-              Specialist recruitment and executive search dedicated exclusively
-              to modular building, volumetric offsite construction, and MMC.
+              Specialist executive search and technical headhunting across
+              Modular &amp; Offsite Construction, Main Contracting, Commercial,
+              Residential, Civils, and MEP.
             </p>
           </div>
 
@@ -141,7 +143,7 @@ export function Footer({
             <div className="flex items-start justify-between gap-4 border-b border-[#E2E8F0] pb-3">
               <h3
                 id="gdpr-modal-title"
-                className="font-heading font-semibold text-lg text-[#062B49]"
+                className="font-heading font-bold text-lg text-[#062B49]"
               >
                 GDPR &amp; confidentiality assurance
               </h3>
@@ -158,8 +160,8 @@ export function Footer({
             <div className="space-y-3 text-sm text-[#475569] leading-relaxed">
               <p>
                 <strong className="text-[#062B49]">Client briefs:</strong> All
-                search specifications, factory capacity disclosures, and
-                replacement mandates are held under strict bilateral NDA.
+                search specifications, exclusivity agreements, and replacement
+                mandates are held under strict bilateral NDA.
               </p>
               <p>
                 <strong className="text-[#062B49]">Candidate profiles:</strong>{' '}
