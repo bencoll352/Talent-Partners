@@ -1,21 +1,21 @@
 import { useEffect, useState } from 'react';
 import { X } from 'lucide-react';
 import {
-  PROJECT_SHOWCASE,
+  MANDATE_TRACK_RECORD,
   type ConstructionSystemOption,
-  type ProjectShowcaseItem,
+  type MandateCaseItem,
 } from '../data/siteData';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 
-interface ProjectsShowcaseProps {
-  onBriefProject: (
+interface TrackRecordSectionProps {
+  onBriefTeam: (
     verticalLabel: string,
     system: ConstructionSystemOption
   ) => void;
 }
 
-export function ProjectsShowcase({ onBriefProject }: ProjectsShowcaseProps) {
-  const [selectedItem, setSelectedItem] = useState<ProjectShowcaseItem | null>(
+export function TrackRecordSection({ onBriefTeam }: TrackRecordSectionProps) {
+  const [selectedItem, setSelectedItem] = useState<MandateCaseItem | null>(
     null
   );
   const { ref, isVisible } = useScrollReveal<HTMLElement>();
@@ -31,7 +31,7 @@ export function ProjectsShowcase({ onBriefProject }: ProjectsShowcaseProps) {
 
   return (
     <section
-      id="builds"
+      id="track-record"
       ref={ref}
       className="py-16 sm:py-20 bg-white border-b border-[#E2E8F0]"
     >
@@ -42,54 +42,82 @@ export function ProjectsShowcase({ onBriefProject }: ProjectsShowcaseProps) {
       >
         <div className="max-w-2xl mb-10">
           <h2 className="text-2xl sm:text-3xl font-semibold text-[#062B49]">
-            Built by the teams we place
+            Real mandates. Real teams placed
           </h2>
           <p className="mt-2 text-base text-[#475569]">
-            Real factory-to-site projects delivered by the Design Managers,
-            Site Managers, Installation leads, and Directors we recruit.
+            How we staff live modular schemes from factory design freeze through
+            site installation and handover.
           </p>
         </div>
 
-        {/* Clean 3-Column Photo Grid — zero overlaid text or stickers */}
+        {/* 3-Column Mandate Case Grid */}
         <div className="grid md:grid-cols-3 gap-6">
-          {PROJECT_SHOWCASE.map((item) => (
-            <article key={item.id} className="flex flex-col space-y-3">
-              <button
-                type="button"
-                onClick={() => setSelectedItem(item)}
-                className="block w-full overflow-hidden rounded-xl border border-[#E2E8F0] hover:border-[#009DA5] transition-colors bg-[#F8F9FA] cursor-pointer text-left"
-                aria-label={`Inspect ${item.title}`}
-              >
-                <img
-                  src={item.imageSrc}
-                  alt={item.imageAlt}
-                  className="w-full aspect-[16/10] object-cover object-center"
-                />
-              </button>
+          {MANDATE_TRACK_RECORD.map((item) => (
+            <article
+              key={item.id}
+              className="bg-white border border-[#E2E8F0] rounded-xl overflow-hidden flex flex-col justify-between"
+            >
+              <div>
+                <button
+                  type="button"
+                  onClick={() => setSelectedItem(item)}
+                  className="block w-full h-44 overflow-hidden border-b border-[#E2E8F0] bg-[#F8F9FA] cursor-pointer text-left"
+                  aria-label={`Inspect ${item.title} mandate project`}
+                >
+                  <img
+                    src={item.imageSrc}
+                    alt={item.imageAlt}
+                    className="w-full h-full object-cover object-center"
+                  />
+                </button>
 
-              <div className="space-y-1.5">
-                <h3 className="font-heading text-base font-semibold text-[#062B49]">
-                  {item.title}
-                </h3>
-                <p className="text-sm text-[#475569] leading-relaxed">
-                  {item.summary}
-                </p>
-                <p className="text-xs text-[#64748B] pt-1">
-                  {item.placedRoles.join(' · ')}
-                </p>
+                <div className="p-6 space-y-3">
+                  <h3 className="font-heading text-base font-semibold text-[#062B49]">
+                    {item.title}
+                  </h3>
+                  <p className="text-sm text-[#475569] leading-relaxed">
+                    {item.outcome}
+                  </p>
+                </div>
+              </div>
+
+              <div className="px-6 pb-6 pt-4 border-t border-[#E2E8F0] space-y-4">
+                <div>
+                  <p className="text-xs text-[#64748B] mb-2">Roles placed</p>
+                  <div className="flex flex-wrap gap-1.5">
+                    {item.placedRoles.map((role) => (
+                      <span
+                        key={role}
+                        className="px-2.5 py-1 bg-[#F8F9FA] border border-[#E2E8F0] text-xs text-[#062B49] rounded-md"
+                      >
+                        {role}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() =>
+                    onBriefTeam(item.verticalLabel, item.briefSystem)
+                  }
+                  className="text-xs font-medium text-[#007A80] hover:text-[#062B49] transition-colors cursor-pointer"
+                >
+                  Brief a similar team →
+                </button>
               </div>
             </article>
           ))}
         </div>
       </div>
 
-      {/* Clean Uncropped Lightbox Modal */}
+      {/* Uncropped Preview Lightbox */}
       {selectedItem && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#041D32]/80 backdrop-blur-xs overflow-y-auto"
           role="dialog"
           aria-modal="true"
-          aria-labelledby="showcase-lightbox-title"
+          aria-labelledby="mandate-lightbox-title"
           onClick={() => setSelectedItem(null)}
         >
           <div
@@ -99,7 +127,7 @@ export function ProjectsShowcase({ onBriefProject }: ProjectsShowcaseProps) {
             <div className="px-6 py-4 border-b border-[#E2E8F0] flex items-center justify-between gap-4">
               <div>
                 <h3
-                  id="showcase-lightbox-title"
+                  id="mandate-lightbox-title"
                   className="font-heading text-lg font-semibold text-[#062B49]"
                 >
                   {selectedItem.title}
@@ -112,7 +140,7 @@ export function ProjectsShowcase({ onBriefProject }: ProjectsShowcaseProps) {
                 type="button"
                 onClick={() => setSelectedItem(null)}
                 className="p-2 border border-[#E2E8F0] text-[#062B49] hover:border-[#009DA5] rounded-lg cursor-pointer"
-                aria-label="Close build preview"
+                aria-label="Close mandate preview"
               >
                 <X className="w-4 h-4" strokeWidth={1.5} />
               </button>
@@ -128,9 +156,9 @@ export function ProjectsShowcase({ onBriefProject }: ProjectsShowcaseProps) {
 
             <div className="p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="space-y-1">
-                <p className="text-sm text-[#475569]">{selectedItem.summary}</p>
+                <p className="text-sm text-[#475569]">{selectedItem.outcome}</p>
                 <p className="text-xs text-[#64748B]">
-                  Key roles: {selectedItem.placedRoles.join(' · ')}
+                  Roles placed: {selectedItem.placedRoles.join(' · ')}
                 </p>
               </div>
               <button
@@ -138,11 +166,11 @@ export function ProjectsShowcase({ onBriefProject }: ProjectsShowcaseProps) {
                 onClick={() => {
                   const item = selectedItem;
                   setSelectedItem(null);
-                  onBriefProject(item.verticalLabel, item.briefSystem);
+                  onBriefTeam(item.verticalLabel, item.briefSystem);
                 }}
                 className="px-4 py-2.5 bg-[#009DA5] hover:bg-[#007A80] text-white text-sm font-medium rounded-lg transition-colors cursor-pointer shrink-0"
               >
-                Brief similar role
+                Brief a similar team
               </button>
             </div>
           </div>

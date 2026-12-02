@@ -32,11 +32,12 @@ export function AboutSection({ onOpenClientBrief }: AboutSectionProps) {
 
           <div className="lg:col-span-7 space-y-5">
             <p className="text-base text-[#334155] leading-relaxed">
-              Most recruiters treat modular construction like general
-              contracting with a different job title. We do not. Our partners
-              have worked directly inside offsite and modular construction—so we
-              know firsthand what happens on a factory assembly line, at a
-              design-freeze meeting, and under the crane hook on site.
+              We are headhunters first—combining direct search discipline with
+              firsthand experience working inside modular construction. Most
+              recruiters treat offsite like general contracting with a different
+              job title. We know firsthand what happens on a factory assembly
+              line, at a design-freeze meeting, and under the crane hook on
+              site.
             </p>
             <p className="text-sm sm:text-base text-[#475569] leading-relaxed">
               Because we have lived the commercial and operational pressures of

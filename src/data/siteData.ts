@@ -29,10 +29,39 @@ export interface NavLinkItem {
 
 export const NAV_LINKS: NavLinkItem[] = [
   { label: 'Roles', href: '#roles', id: 'roles' },
-  { label: 'Builds', href: '#builds', id: 'builds' },
+  { label: 'Track Record', href: '#track-record', id: 'track-record' },
   { label: 'About', href: '#about', id: 'about' },
-  { label: 'Process', href: '#process', id: 'process' },
+  { label: 'How We Search', href: '#process', id: 'process' },
   { label: 'Questions', href: '#faq', id: 'faq' },
+];
+
+export interface HeroMandateItem {
+  roles: string;
+  context: string;
+  outcome: string;
+}
+
+export const HERO_RECENT_MANDATES: HeroMandateItem[] = [
+  {
+    roles: 'Modular Site Manager & Installation Manager',
+    context: 'Turnkey commercial rollout · Interim',
+    outcome: 'Placed in 6 days',
+  },
+  {
+    roles: 'Security-Cleared Site Manager (SC) & PM',
+    context: 'Defence & custodial estate · Permanent',
+    outcome: 'Placed in 11 days',
+  },
+  {
+    roles: 'Design Manager, Planner & Senior QS',
+    context: 'Category 1 volumetric · Retained',
+    outcome: 'Placed in 14 days',
+  },
+  {
+    roles: 'Plant Director & Head of DfMA',
+    context: 'Multi-line factory scale-up · Executive',
+    outcome: 'Placed in 16 days',
+  },
 ];
 
 export interface HeroStat {
@@ -254,56 +283,66 @@ export const ADDITIONAL_ROLES: AdditionalRoleChip[] = [
   { title: 'Operations Director', verticalLabel: 'Commercial, Contracts & Executive' },
 ];
 
-export interface ProjectShowcaseItem {
+export interface MandateCaseItem {
   id: string;
   title: string;
   specLabel: string;
   imageSrc: string;
   imageAlt: string;
-  summary: string;
+  outcome: string;
   placedRoles: string[];
   verticalLabel: string;
   briefSystem: ConstructionSystemOption;
 }
 
-export const PROJECT_SHOWCASE: ProjectShowcaseItem[] = [
+export const MANDATE_TRACK_RECORD: MandateCaseItem[] = [
   {
-    id: 'architectural-pavilion',
-    title: 'Architectural Volumetric Pavilion',
-    specLabel: 'Category 1 volumetric · Factory-fitted glazing and timber cladding',
+    id: 'dfma-factory-leadership',
+    title: 'Design, DfMA & Factory Leadership',
+    specLabel: 'Category 1 volumetric · Glazed architectural platform',
     imageSrc: '/images/modular-hero-pavilion.jpg',
     imageAlt:
-      'Finished single-storey volumetric modular building with anthracite fascia, full-height glazing, and vertical timber cladding',
-    summary:
-      'Factory-finished architectural unit combining unitised structural glazing, standing-seam cladding, and vertical timber rainscreen.',
+      'Completed glazed volumetric modular pavilion supported by placed Design, DfMA, and Factory leaders',
+    outcome:
+      'Assembled the technical and factory leadership team to lock RIBA Stage 3–4 design freeze and weekly output for a glazed volumetric platform.',
     placedRoles: ['Design Manager', 'Head of DfMA', 'Plant & Factory Director'],
     verticalLabel: 'Design, DfMA & Planning',
     briefSystem: 'Volumetric Steel',
   },
   {
-    id: 'multi-storey-hq',
-    title: 'Two-Storey Modular Operations HQ',
+    id: 'multi-storey-delivery-team',
+    title: 'Multi-Storey Delivery, M&E & Commercial Team',
     specLabel: 'Stacked 3D steel modules · Integrated MEP plant',
     imageSrc: '/images/modular-two-storey-hq.jpg',
     imageAlt:
-      'Two-storey stacked modular commercial operations building with grey cladding, green fascia, and integrated HVAC plant',
-    summary:
-      'Stacked volumetric commercial headquarters delivered with factory-integrated MEP plant, acoustic compartmentation, and rapid cranage.',
-    placedRoles: ['Project Manager (PM)', 'Modular Site Manager', 'M&E Manager'],
+      'Two-storey stacked modular commercial headquarters delivered by placed PM, Site, M&E, and QS teams',
+    outcome:
+      'Mobilised a permanent and interim delivery team to install, stitch, and commission a stacked two-storey commercial HQ.',
+    placedRoles: [
+      'Project Manager (PM)',
+      'Senior Site Manager',
+      'M&E Manager',
+      'Quantity Surveyor (QS)',
+    ],
     verticalLabel: 'Site Delivery & M&E',
     briefSystem: 'Volumetric Steel',
   },
   {
-    id: 'turnkey-welfare',
-    title: 'Turnkey Commercial & Welfare Deployment',
-    specLabel: 'Rapid site installation · DDA access ramp integration',
+    id: 'rapid-site-logistics-team',
+    title: 'Rapid Site Installation & Logistics Mobilisation',
+    specLabel: 'Rapid site installation · Live turnkey handover',
     imageSrc: '/images/modular-turnkey-site.jpg',
     imageAlt:
-      'Completed single-storey dark olive modular building installed on concrete slab with yellow DDA-compliant access ramp',
-    summary:
-      'Single-storey modular building landed onto prepared groundworks with pre-commissioned utilities and compliant DDA ramp.',
-    placedRoles: ['Installation & Crane Manager', 'Logistics Manager', 'QA/QC Manager'],
-    verticalLabel: 'Factory, Production & Logistics',
+      'Completed turnkey modular site deployment delivered by placed Site, Installation, Logistics, and Contracts managers',
+    outcome:
+      'Delivered SMSTS and CPCS-qualified site and installation managers within 7 days for live turnkey commercial handovers.',
+    placedRoles: [
+      'Modular Site Manager',
+      'Installation Manager',
+      'Logistics Manager',
+      'Contracts Manager',
+    ],
+    verticalLabel: 'Site Delivery & M&E',
     briefSystem: 'Volumetric Steel',
   },
 ];

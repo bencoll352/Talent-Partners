@@ -58,7 +58,7 @@ export function RolesSection({
         {/* Header */}
         <div className="max-w-2xl mb-8">
           <h2 className="text-2xl sm:text-3xl font-semibold text-[#062B49]">
-            Every role from site installation to the boardroom
+            Every modular role we headhunt—from site to boardroom
           </h2>
           <p className="mt-2 text-base text-[#475569]">
             Select a practice area to inspect permanent and interim roles we

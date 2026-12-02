@@ -73,7 +73,7 @@ export function ProcessAndExpertise({
         <div className="bg-[#062B49] text-white rounded-xl overflow-hidden">
           <div className="p-6 sm:p-8 border-b border-white/10">
             <h2 className="text-2xl sm:text-3xl font-semibold text-white">
-              Why modular leaders choose a specialist
+              Why hiring managers use a specialist modular headhunter
             </h2>
             <p className="mt-2 text-sm sm:text-base text-[#CBD5E1] max-w-2xl">
               Offsite manufacturing runs on factory throughput, early design

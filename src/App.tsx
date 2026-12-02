@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { RolesSection } from './components/RolesSection';
-import { ProjectsShowcase } from './components/ProjectsShowcase';
+import { TrackRecordSection } from './components/TrackRecordSection';
 import { AboutSection } from './components/AboutSection';
 import {
   ProcessAndExpertise,
@@ -101,8 +101,8 @@ export function App() {
           }
         />
 
-        <ProjectsShowcase
-          onBriefProject={(verticalLabel, system) =>
+        <TrackRecordSection
+          onBriefTeam={(verticalLabel, system) =>
             openClientBrief({ vertical: verticalLabel, system })
           }
         />
