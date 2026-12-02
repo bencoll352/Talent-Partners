@@ -5,7 +5,6 @@
   --color-navy-deep: #041D32;
   --color-teal: #009DA5;
   --color-teal-dark: #007A80;
-  --color-teal-light: #38C6CE;
   --color-slate-arch: #7A828A;
   --color-canvas: #F8F9FA;
   --color-surface: #FFFFFF;
@@ -20,17 +19,16 @@
     scroll-behavior: smooth;
     font-family: var(--font-body);
     color: #062B49;
-    background-color: #F8F9FA;
+    background-color: #FFFFFF;
   }
 
   h1,
   h2,
   h3,
-  h4,
-  h5,
-  h6 {
+  h4 {
     font-family: var(--font-heading);
-    letter-spacing: -0.025em;
+    font-weight: 600;
+    letter-spacing: -0.02em;
   }
 
   :focus-visible {
@@ -39,60 +37,16 @@
   }
 }
 
-/* Architectural CAD Blueprint Grids */
-.bg-blueprint-light {
-  background-color: #F8F9FA;
-  background-image:
-    linear-gradient(to right, rgba(226, 232, 240, 0.72) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(226, 232, 240, 0.72) 1px, transparent 1px);
-  background-size: 48px 48px;
-}
-
-.bg-blueprint-white {
-  background-color: #FFFFFF;
-  background-image:
-    linear-gradient(to right, rgba(226, 232, 240, 0.45) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(226, 232, 240, 0.45) 1px, transparent 1px);
-  background-size: 48px 48px;
-}
-
-.bg-blueprint-dark {
-  background-color: #062B49;
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
-  background-size: 48px 48px;
-}
-
-/* Eyebrow typography inspired by "Get Ready: Get Set" */
-.eyebrow-label {
-  font-family: var(--font-body);
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  font-weight: 600;
-  font-size: 0.75rem;
-  line-height: 1.2;
-}
-
-/* Modular snap-into-place transitions */
-.modular-snap {
-  transition:
-    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 220ms ease;
-}
-
-.modular-snap:hover {
-  transform: translateY(-2px);
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
 
 .reveal-base {
   opacity: 0;
-  transform: translateY(14px);
+  transform: translateY(8px);
   transition:
-    opacity 460ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 460ms cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 380ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .reveal-visible {
@@ -105,14 +59,9 @@
     scroll-behavior: auto;
   }
 
-  .modular-snap,
   .reveal-base {
     transition: none;
     transform: none;
     opacity: 1;
-  }
-
-  .modular-snap:hover {
-    transform: none;
   }
 }

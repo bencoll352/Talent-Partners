@@ -1,13 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { ChangeEvent, FormEvent } from 'react';
-import {
-  CheckCircle2,
-  FileText,
-  Lock,
-  ShieldCheck,
-  Upload,
-  X,
-} from 'lucide-react';
+import { CheckCircle2, FileText, Upload, X } from 'lucide-react';
 import {
   SPECIALISM_TABS,
   type ConstructionSystemOption,
@@ -26,9 +19,9 @@ const SYSTEM_TAGS: ConstructionSystemOption[] = [
 ];
 
 const POSTURES = [
-  'Passively Open (Confidential C-Suite / Director Only)',
-  'Selective Mandate Review (3–6 Month Horizon)',
-  'Actively Exploring Next Leadership Challenge',
+  'Passively open (confidential mandates only)',
+  'Open to permanent or interim moves',
+  'Actively looking for next modular role',
 ];
 
 export function CandidateDrawer({ isOpen, onClose }: CandidateDrawerProps) {
@@ -80,10 +73,10 @@ export function CandidateDrawer({ isOpen, onClose }: CandidateDrawerProps) {
     if (!currentRole.trim())
       next.currentRole = 'Please enter your current role title.';
     if (!email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
-      next.email = 'Please provide a valid personal or executive email.';
+      next.email = 'Please provide a valid email address.';
     }
     if (selectedSystems.length === 0) {
-      next.systems = 'Select at least one offsite or MMC construction system.';
+      next.systems = 'Select at least one modular construction system.';
     }
     if (!gdprConsent) {
       next.gdprConsent =
@@ -122,89 +115,71 @@ export function CandidateDrawer({ isOpen, onClose }: CandidateDrawerProps) {
       onClick={onClose}
     >
       <div
-        className="w-full max-w-xl bg-white h-full overflow-y-auto border-l-4 border-[#009DA5] shadow-2xl flex flex-col justify-between"
+        className="w-full max-w-xl bg-white h-full overflow-y-auto border-l border-[#E2E8F0] shadow-2xl flex flex-col justify-between"
         onClick={(e) => e.stopPropagation()}
       >
         <div>
-          {/* Drawer Header */}
-          <div className="px-6 py-5 bg-[#062B49] text-white flex items-start justify-between gap-4 sticky top-0 z-10">
+          {/* Header */}
+          <div className="px-6 py-5 border-b border-[#E2E8F0] flex items-start justify-between gap-4 sticky top-0 bg-white z-10">
             <div>
-              <div className="flex items-center gap-2 text-[#38C6CE] mb-1">
-                <Lock className="w-3.5 h-3.5" aria-hidden="true" />
-                <span className="eyebrow-label">
-                  CONFIDENTIAL TALENT NETWORK
-                </span>
-              </div>
+              <p className="text-xs font-medium text-[#007A80]">
+                Confidential talent network
+              </p>
               <h2
                 id="candidate-drawer-title"
-                className="font-heading font-extrabold text-xl text-white"
+                className="font-heading font-semibold text-xl text-[#062B49] mt-0.5"
               >
-                Register Confidentially for Passive Opportunities
+                Register confidentially
               </h2>
             </div>
 
             <button
               type="button"
               onClick={onClose}
-              className="p-2 border border-white/20 text-white hover:border-[#009DA5] rounded-[2px] cursor-pointer"
-              aria-label="Close Confidential Talent Registration drawer"
+              className="p-2 border border-[#E2E8F0] text-[#062B49] hover:border-[#009DA5] rounded-lg cursor-pointer"
+              aria-label="Close registration drawer"
             >
-              <X className="w-4 h-4" />
+              <X className="w-4 h-4" strokeWidth={1.5} />
             </button>
           </div>
 
           {profileRef ? (
             <div className="p-6 sm:p-8 space-y-6">
-              <div className="p-5 bg-[#F8F9FA] border-l-4 border-[#009DA5] rounded-r-[2px] flex items-start gap-4">
+              <div className="p-5 bg-[#F8F9FA] border border-[#E2E8F0] rounded-xl flex items-start gap-4">
                 <CheckCircle2
-                  className="w-6 h-6 text-[#009DA5] shrink-0 mt-0.5"
+                  className="w-5 h-5 text-[#009DA5] shrink-0 mt-0.5"
+                  strokeWidth={1.5}
                   aria-hidden="true"
                 />
                 <div>
-                  <p className="eyebrow-label text-[#007A80] mb-1">
-                    Confidential Profile Locked
+                  <p className="text-xs font-medium text-[#007A80]">
+                    Profile locked
                   </p>
-                  <h3 className="font-heading font-bold text-xl text-[#062B49]">
-                    Welcome to the Talent Partners Network, {fullName}.
+                  <h3 className="font-heading font-semibold text-lg text-[#062B49] mt-1">
+                    Registered, {fullName}.
                   </h3>
                   <p className="text-sm text-[#475569] mt-1">
-                    Your details are stored in our partner-only encrypted
-                    directory. We will contact you privately only when an
-                    aligned off-market mandate matches your criteria.
+                    Your details are stored privately and will never be shared
+                    with any employer without your explicit consent.
                   </p>
                 </div>
               </div>
 
-              <div className="p-5 border border-[#E2E8F0] rounded-[2px] space-y-3 text-sm">
+              <div className="p-5 border border-[#E2E8F0] rounded-xl space-y-3 text-sm">
                 <div className="flex justify-between gap-2 pb-2 border-b border-[#E2E8F0]">
-                  <span className="text-[#7A828A] font-mono text-xs">
-                    PROFILE ID
-                  </span>
-                  <span className="font-mono font-bold text-[#062B49]">
+                  <span className="text-xs text-[#64748B]">Profile ID</span>
+                  <span className="font-medium text-[#062B49] tabular-nums">
                     {profileRef}
                   </span>
                 </div>
                 <div className="flex justify-between gap-2 pb-2 border-b border-[#E2E8F0]">
-                  <span className="text-[#7A828A] font-mono text-xs">
-                    PRIMARY VERTICAL
-                  </span>
-                  <span className="font-semibold text-[#062B49]">
-                    {specialism}
-                  </span>
+                  <span className="text-xs text-[#64748B]">Practice area</span>
+                  <span className="font-medium text-[#062B49]">{specialism}</span>
                 </div>
-                <div className="flex justify-between gap-2 pb-2 border-b border-[#E2E8F0]">
-                  <span className="text-[#7A828A] font-mono text-xs">
-                    SYSTEM EXPERTISE
-                  </span>
-                  <span className="font-semibold text-[#062B49] text-right">
+                <div className="flex justify-between gap-2">
+                  <span className="text-xs text-[#64748B]">Systems</span>
+                  <span className="font-medium text-[#062B49] text-right">
                     {selectedSystems.join(', ')}
-                  </span>
-                </div>
-                <div className="flex items-center gap-2 text-xs text-[#007A80] font-semibold pt-1">
-                  <ShieldCheck className="w-4 h-4 shrink-0" aria-hidden="true" />
-                  <span>
-                    Zero-Forwarding Guarantee: Profile never shared without your
-                    explicit written sign-off.
                   </span>
                 </div>
               </div>
@@ -212,9 +187,9 @@ export function CandidateDrawer({ isOpen, onClose }: CandidateDrawerProps) {
               <button
                 type="button"
                 onClick={handleCloseDone}
-                className="w-full py-3 bg-[#062B49] hover:bg-[#041D32] text-white text-sm font-semibold rounded-[2px] cursor-pointer"
+                className="w-full py-2.5 bg-[#062B49] hover:bg-[#041D32] text-white text-sm font-medium rounded-lg cursor-pointer"
               >
-                Close Drawer
+                Done
               </button>
             </div>
           ) : (
@@ -223,32 +198,25 @@ export function CandidateDrawer({ isOpen, onClose }: CandidateDrawerProps) {
               noValidate
               className="p-6 sm:p-7 space-y-5"
             >
-              <div className="p-3.5 bg-[#F8F9FA] border border-[#E2E8F0] rounded-[2px] flex items-start gap-2.5 text-xs text-[#334155]">
-                <ShieldCheck
-                  className="w-4 h-4 text-[#007A80] shrink-0 mt-0.5"
-                  aria-hidden="true"
-                />
-                <span>
-                  <strong>Zero-Forwarding Guarantee:</strong> Your CV and
-                  identity remain strictly confidential and are never submitted
-                  to any employer without prior discussion and approval.
-                </span>
-              </div>
+              <p className="text-xs text-[#475569] p-3.5 bg-[#F8F9FA] border border-[#E2E8F0] rounded-lg leading-relaxed">
+                Zero-forwarding guarantee: your CV and details are never
+                submitted to any employer without prior discussion and approval.
+              </p>
 
               <div>
                 <label
                   htmlFor="cand-name"
-                  className="block text-xs font-bold uppercase tracking-[0.1em] text-[#062B49] mb-1.5"
+                  className="block text-xs font-medium text-[#062B49] mb-1.5"
                 >
-                  Full Name *
+                  Full name *
                 </label>
                 <input
                   id="cand-name"
                   type="text"
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
-                  placeholder="e.g. Sarah Mercer"
-                  className="w-full px-3.5 py-2.5 text-sm border border-[#E2E8F0] focus:border-[#009DA5] focus:outline-none rounded-[2px]"
+                  placeholder="Sarah Mercer"
+                  className="w-full px-3.5 py-2.5 text-sm border border-[#E2E8F0] focus:border-[#009DA5] focus:outline-none rounded-lg"
                 />
                 {errors.fullName && (
                   <p className="text-xs text-red-700 mt-1">{errors.fullName}</p>
@@ -258,17 +226,17 @@ export function CandidateDrawer({ isOpen, onClose }: CandidateDrawerProps) {
               <div>
                 <label
                   htmlFor="cand-role"
-                  className="block text-xs font-bold uppercase tracking-[0.1em] text-[#062B49] mb-1.5"
+                  className="block text-xs font-medium text-[#062B49] mb-1.5"
                 >
-                  Current Role / Title *
+                  Current role or title *
                 </label>
                 <input
                   id="cand-role"
                   type="text"
                   value={currentRole}
                   onChange={(e) => setCurrentRole(e.target.value)}
-                  placeholder="e.g. Modular Site Manager, PM, Design Manager, QS, or Plant Director"
-                  className="w-full px-3.5 py-2.5 text-sm border border-[#E2E8F0] focus:border-[#009DA5] focus:outline-none rounded-[2px]"
+                  placeholder="Modular Site Manager, PM, Design Manager, QS, or Plant Director"
+                  className="w-full px-3.5 py-2.5 text-sm border border-[#E2E8F0] focus:border-[#009DA5] focus:outline-none rounded-lg"
                 />
                 {errors.currentRole && (
                   <p className="text-xs text-red-700 mt-1">
@@ -281,9 +249,9 @@ export function CandidateDrawer({ isOpen, onClose }: CandidateDrawerProps) {
                 <div>
                   <label
                     htmlFor="cand-email"
-                    className="block text-xs font-bold uppercase tracking-[0.1em] text-[#062B49] mb-1.5"
+                    className="block text-xs font-medium text-[#062B49] mb-1.5"
                   >
-                    Private Email *
+                    Private email *
                   </label>
                   <input
                     id="cand-email"
@@ -291,7 +259,7 @@ export function CandidateDrawer({ isOpen, onClose }: CandidateDrawerProps) {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="name@domain.com"
-                    className="w-full px-3.5 py-2.5 text-sm border border-[#E2E8F0] focus:border-[#009DA5] focus:outline-none rounded-[2px]"
+                    className="w-full px-3.5 py-2.5 text-sm border border-[#E2E8F0] focus:border-[#009DA5] focus:outline-none rounded-lg"
                   />
                   {errors.email && (
                     <p className="text-xs text-red-700 mt-1">{errors.email}</p>
@@ -301,7 +269,7 @@ export function CandidateDrawer({ isOpen, onClose }: CandidateDrawerProps) {
                 <div>
                   <label
                     htmlFor="cand-linkedin"
-                    className="block text-xs font-bold uppercase tracking-[0.1em] text-[#062B49] mb-1.5"
+                    className="block text-xs font-medium text-[#062B49] mb-1.5"
                   >
                     LinkedIn URL
                   </label>
@@ -311,7 +279,7 @@ export function CandidateDrawer({ isOpen, onClose }: CandidateDrawerProps) {
                     value={linkedinUrl}
                     onChange={(e) => setLinkedinUrl(e.target.value)}
                     placeholder="https://linkedin.com/in/..."
-                    className="w-full px-3.5 py-2.5 text-sm border border-[#E2E8F0] focus:border-[#009DA5] focus:outline-none rounded-[2px]"
+                    className="w-full px-3.5 py-2.5 text-sm border border-[#E2E8F0] focus:border-[#009DA5] focus:outline-none rounded-lg"
                   />
                 </div>
               </div>
@@ -319,15 +287,15 @@ export function CandidateDrawer({ isOpen, onClose }: CandidateDrawerProps) {
               <div>
                 <label
                   htmlFor="cand-specialism"
-                  className="block text-xs font-bold uppercase tracking-[0.1em] text-[#062B49] mb-1.5"
+                  className="block text-xs font-medium text-[#062B49] mb-1.5"
                 >
-                  Primary Specialism
+                  Primary practice area
                 </label>
                 <select
                   id="cand-specialism"
                   value={specialism}
                   onChange={(e) => setSpecialism(e.target.value)}
-                  className="w-full px-3.5 py-2.5 text-sm border border-[#E2E8F0] bg-white focus:border-[#009DA5] focus:outline-none rounded-[2px]"
+                  className="w-full px-3.5 py-2.5 text-sm border border-[#E2E8F0] bg-white focus:border-[#009DA5] focus:outline-none rounded-lg"
                 >
                   {SPECIALISM_TABS.map((t) => (
                     <option key={t.id} value={t.label}>
@@ -338,8 +306,8 @@ export function CandidateDrawer({ isOpen, onClose }: CandidateDrawerProps) {
               </div>
 
               <div>
-                <span className="block text-xs font-bold uppercase tracking-[0.1em] text-[#062B49] mb-2">
-                  Offsite System Experience *
+                <span className="block text-xs font-medium text-[#062B49] mb-2">
+                  Modular system experience *
                 </span>
                 <div className="grid grid-cols-2 gap-2">
                   {SYSTEM_TAGS.map((sys) => {
@@ -350,7 +318,7 @@ export function CandidateDrawer({ isOpen, onClose }: CandidateDrawerProps) {
                         type="button"
                         aria-pressed={active}
                         onClick={() => toggleSystem(sys)}
-                        className={`px-3 py-2 text-xs font-semibold border rounded-[2px] text-left transition-colors cursor-pointer ${
+                        className={`px-3 py-2 text-xs font-medium border rounded-lg text-left transition-colors cursor-pointer ${
                           active
                             ? 'bg-[#062B49] border-[#062B49] text-white'
                             : 'bg-white border-[#E2E8F0] text-[#062B49] hover:border-[#009DA5]'
@@ -369,15 +337,15 @@ export function CandidateDrawer({ isOpen, onClose }: CandidateDrawerProps) {
               <div>
                 <label
                   htmlFor="cand-posture"
-                  className="block text-xs font-bold uppercase tracking-[0.1em] text-[#062B49] mb-1.5"
+                  className="block text-xs font-medium text-[#062B49] mb-1.5"
                 >
-                  Career Move Posture
+                  Availability
                 </label>
                 <select
                   id="cand-posture"
                   value={posture}
                   onChange={(e) => setPosture(e.target.value)}
-                  className="w-full px-3.5 py-2.5 text-sm border border-[#E2E8F0] bg-white focus:border-[#009DA5] focus:outline-none rounded-[2px]"
+                  className="w-full px-3.5 py-2.5 text-sm border border-[#E2E8F0] bg-white focus:border-[#009DA5] focus:outline-none rounded-lg"
                 >
                   {POSTURES.map((p) => (
                     <option key={p} value={p}>
@@ -387,31 +355,33 @@ export function CandidateDrawer({ isOpen, onClose }: CandidateDrawerProps) {
                 </select>
               </div>
 
-              {/* CV Upload Input */}
+              {/* CV Upload */}
               <div>
-                <span className="block text-xs font-bold uppercase tracking-[0.1em] text-[#062B49] mb-1.5">
-                  Executive CV / Dossier (PDF or DOCX — Optional)
+                <span className="block text-xs font-medium text-[#062B49] mb-1.5">
+                  CV (PDF or Word — optional)
                 </span>
-                <label className="flex items-center justify-between gap-3 px-4 py-3 border border-dashed border-[#7A828A] hover:border-[#009DA5] bg-[#F8F9FA] rounded-[2px] cursor-pointer">
+                <label className="flex items-center justify-between gap-3 px-4 py-3 border border-dashed border-[#CBD5E1] hover:border-[#009DA5] bg-[#F8F9FA] rounded-lg cursor-pointer">
                   <div className="flex items-center gap-2.5 min-w-0">
                     {cvFileName ? (
                       <FileText
                         className="w-4 h-4 text-[#009DA5] shrink-0"
+                        strokeWidth={1.5}
                         aria-hidden="true"
                       />
                     ) : (
                       <Upload
                         className="w-4 h-4 text-[#062B49] shrink-0"
+                        strokeWidth={1.5}
                         aria-hidden="true"
                       />
                     )}
                     <span className="text-xs font-medium text-[#062B49] truncate">
                       {cvFileName
                         ? `${cvFileName} (${cvFileSize})`
-                        : 'Select PDF or Word CV file'}
+                        : 'Select PDF or Word file'}
                     </span>
                   </div>
-                  <span className="text-[11px] font-semibold uppercase tracking-wider text-[#007A80] shrink-0">
+                  <span className="text-xs font-medium text-[#007A80] shrink-0">
                     {cvFileName ? 'Replace' : 'Browse'}
                   </span>
                   <input
@@ -431,9 +401,9 @@ export function CandidateDrawer({ isOpen, onClose }: CandidateDrawerProps) {
                     onChange={(e) => setGdprConsent(e.target.checked)}
                     className="mt-0.5 h-4 w-4 accent-[#009DA5]"
                   />
-                  <span className="text-xs text-[#334155] leading-relaxed">
-                    I consent to Talent Partners securely holding my details
-                    under UK GDPR for discreet executive search mandates. *
+                  <span className="text-xs text-[#475569] leading-relaxed">
+                    I consent to Talent Partners holding my details securely
+                    under UK GDPR for confidential modular search mandates *
                   </span>
                 </label>
                 {errors.gdprConsent && (
@@ -447,15 +417,15 @@ export function CandidateDrawer({ isOpen, onClose }: CandidateDrawerProps) {
                 <button
                   type="button"
                   onClick={onClose}
-                  className="px-4 py-2.5 text-sm font-semibold text-[#475569] hover:text-[#062B49] cursor-pointer"
+                  className="px-4 py-2 text-sm font-medium text-[#475569] hover:text-[#062B49] cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-6 py-3 bg-[#062B49] hover:bg-[#041D32] text-white text-sm font-semibold rounded-[2px] transition-colors cursor-pointer"
+                  className="px-5 py-2.5 bg-[#062B49] hover:bg-[#041D32] text-white text-sm font-medium rounded-lg transition-colors cursor-pointer"
                 >
-                  Lock Confidential Profile
+                  Lock confidential profile
                 </button>
               </div>
             </form>

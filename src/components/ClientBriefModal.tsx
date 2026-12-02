@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { FormEvent } from 'react';
-import { CheckCircle2, Lock, ShieldCheck, X } from 'lucide-react';
+import { CheckCircle2, X } from 'lucide-react';
 import {
   SPECIALISM_TABS,
   type ConstructionSystemOption,
@@ -30,9 +30,9 @@ const SYSTEM_CHOICES: ConstructionSystemOption[] = [
 ];
 
 const URGENCY_CHOICES: UrgencyOption[] = [
-  'Confidential Replacement',
-  'Factory Scale-Up',
   'Project Mobilisation',
+  'Factory Scale-Up',
+  'Confidential Replacement',
 ];
 
 export function ClientBriefModal({
@@ -48,7 +48,7 @@ export function ClientBriefModal({
   const [vertical, setVertical] = useState(SPECIALISM_TABS[0].label);
   const [system, setSystem] =
     useState<ConstructionSystemOption>('Volumetric Steel');
-  const [urgency, setUrgency] = useState<UrgencyOption>('Factory Scale-Up');
+  const [urgency, setUrgency] = useState<UrgencyOption>('Project Mobilisation');
   const [ndaRequired, setNdaRequired] = useState(true);
   const [summary, setSummary] = useState('');
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -64,8 +64,8 @@ export function ClientBriefModal({
     if (prefill?.roleTitle || prefill?.seniority || prefill?.searchModel) {
       const parts = [
         prefill.roleTitle ? `Target Role: ${prefill.roleTitle}` : null,
-        prefill.seniority ? `Target Seniority: ${prefill.seniority}` : null,
-        prefill.searchModel ? `Recommended Model: ${prefill.searchModel}` : null,
+        prefill.seniority ? `Role Tier: ${prefill.seniority}` : null,
+        prefill.searchModel ? `Search Model: ${prefill.searchModel}` : null,
       ].filter(Boolean);
       setSummary(parts.join(' | ') + '\n');
     }
@@ -85,7 +85,7 @@ export function ClientBriefModal({
   const validate = () => {
     const next: Record<string, string> = {};
     if (!name.trim()) next.name = 'Please enter your full name.';
-    if (!roleTitle.trim()) next.roleTitle = 'Please enter your title or role.';
+    if (!roleTitle.trim()) next.roleTitle = 'Please enter your role or title.';
     if (!organisation.trim())
       next.organisation = 'Please enter your organisation name.';
     if (!email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
@@ -93,7 +93,7 @@ export function ClientBriefModal({
     }
     if (!summary.trim() || summary.trim().length < 12) {
       next.summary =
-        'Please outline the target mandate, facility location, or hiring objective.';
+        'Please outline the target role, location, or project scope.';
     }
     setErrors(next);
     return Object.keys(next).length === 0;
@@ -127,96 +127,83 @@ export function ClientBriefModal({
       onClick={onClose}
     >
       <div
-        className="w-full max-w-2xl bg-white border-t-4 border-[#009DA5] shadow-2xl rounded-[2px] my-8 overflow-hidden"
+        className="w-full max-w-2xl bg-white border border-[#E2E8F0] shadow-2xl rounded-xl my-8 overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Modal Header */}
-        <div className="px-6 py-5 bg-[#062B49] text-white flex items-start justify-between gap-4">
+        {/* Header */}
+        <div className="px-6 py-5 border-b border-[#E2E8F0] flex items-start justify-between gap-4">
           <div>
-            <div className="flex items-center gap-2 text-[#38C6CE] mb-1">
-              <Lock className="w-3.5 h-3.5" aria-hidden="true" />
-              <span className="eyebrow-label">
-                CONFIDENTIAL CLIENT COMMISSION
-              </span>
-            </div>
+            <p className="text-xs font-medium text-[#007A80]">
+              Confidential client brief
+            </p>
             <h2
               id="client-brief-title"
-              className="font-heading font-extrabold text-xl sm:text-2xl text-white"
+              className="font-heading font-semibold text-xl text-[#062B49] mt-0.5"
             >
-              Commission a Retained or Executive Search
+              Submit a search brief
             </h2>
           </div>
 
           <button
             type="button"
             onClick={onClose}
-            className="p-2 border border-white/20 text-white hover:border-[#009DA5] rounded-[2px] cursor-pointer"
-            aria-label="Close Commission a Search modal"
+            className="p-2 border border-[#E2E8F0] text-[#062B49] hover:border-[#009DA5] rounded-lg cursor-pointer"
+            aria-label="Close search brief modal"
           >
-            <X className="w-4 h-4" />
+            <X className="w-4 h-4" strokeWidth={1.5} />
           </button>
         </div>
 
         {/* Body */}
         {submittedRef ? (
           <div className="p-6 sm:p-8 space-y-6">
-            <div className="p-5 bg-[#F8F9FA] border-l-4 border-[#009DA5] rounded-r-[2px] flex items-start gap-4">
+            <div className="p-5 bg-[#F8F9FA] border border-[#E2E8F0] rounded-xl flex items-start gap-4">
               <CheckCircle2
-                className="w-6 h-6 text-[#009DA5] shrink-0 mt-0.5"
+                className="w-5 h-5 text-[#009DA5] shrink-0 mt-0.5"
+                strokeWidth={1.5}
                 aria-hidden="true"
               />
               <div>
-                <p className="eyebrow-label text-[#007A80] mb-1">
-                  Mandate Brief Logged // 4-Hour Partner Response SLA
+                <p className="text-xs font-medium text-[#007A80]">
+                  Brief logged · 4-hour partner response
                 </p>
-                <h3 className="font-heading font-bold text-xl text-[#062B49]">
-                  Thank you, {name}. Your search brief is locked.
+                <h3 className="font-heading font-semibold text-lg text-[#062B49] mt-1">
+                  Thank you, {name}. Your brief is confirmed.
                 </h3>
                 <p className="text-sm text-[#475569] mt-1">
-                  A Managing Partner from our Offsite &amp; MMC Practice will
-                  reach out directly to calibrate Stage 01 (Blueprint &amp;
-                  Brief Calibration).
+                  A specialist partner will contact you directly to calibrate
+                  your shortlist targets.
                 </p>
               </div>
             </div>
 
-            <div className="grid sm:grid-cols-2 gap-4 bg-white border border-[#E2E8F0] p-5 rounded-[2px] text-sm">
+            <div className="grid sm:grid-cols-2 gap-4 bg-white border border-[#E2E8F0] p-5 rounded-xl text-sm">
               <div>
-                <span className="text-xs font-mono text-[#7A828A] block">
-                  MANDATE REFERENCE
-                </span>
-                <span className="font-mono font-bold text-[#062B49]">
+                <span className="text-xs text-[#64748B] block">Reference</span>
+                <span className="font-medium text-[#062B49] tabular-nums">
                   {submittedRef}
                 </span>
               </div>
               <div>
-                <span className="text-xs font-mono text-[#7A828A] block">
-                  ORGANISATION
+                <span className="text-xs text-[#64748B] block">
+                  Organisation
                 </span>
-                <span className="font-semibold text-[#062B49]">
+                <span className="font-medium text-[#062B49]">
                   {organisation}
                 </span>
               </div>
               <div>
-                <span className="text-xs font-mono text-[#7A828A] block">
-                  PRACTICE VERTICAL
+                <span className="text-xs text-[#64748B] block">
+                  Practice area
                 </span>
-                <span className="font-semibold text-[#062B49]">{vertical}</span>
+                <span className="font-medium text-[#062B49]">{vertical}</span>
               </div>
               <div>
-                <span className="text-xs font-mono text-[#7A828A] block">
-                  SYSTEM &amp; CONTEXT
+                <span className="text-xs text-[#64748B] block">
+                  System &amp; urgency
                 </span>
-                <span className="font-semibold text-[#062B49]">
+                <span className="font-medium text-[#062B49]">
                   {system} ({urgency})
-                </span>
-              </div>
-              <div className="sm:col-span-2 pt-2 border-t border-[#E2E8F0] flex items-center gap-2 text-xs text-[#007A80] font-semibold">
-                <ShieldCheck className="w-4 h-4" aria-hidden="true" />
-                <span>
-                  {ndaRequired
-                    ? 'Pre-call Bilateral NDA Flagged — Zero External Disclosure'
-                    : 'Standard Mandate Confidentiality Active'}
                 </span>
               </div>
             </div>
@@ -225,29 +212,33 @@ export function ClientBriefModal({
               <button
                 type="button"
                 onClick={handleResetAndClose}
-                className="px-6 py-3 bg-[#062B49] hover:bg-[#041D32] text-white text-sm font-semibold rounded-[2px] cursor-pointer"
+                className="px-5 py-2.5 bg-[#062B49] hover:bg-[#041D32] text-white text-sm font-medium rounded-lg cursor-pointer"
               >
-                Return to Talent Partners
+                Done
               </button>
             </div>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} noValidate className="p-6 sm:p-8 space-y-5">
+          <form
+            onSubmit={handleSubmit}
+            noValidate
+            className="p-6 sm:p-8 space-y-5"
+          >
             <div className="grid sm:grid-cols-2 gap-4">
               <div>
                 <label
                   htmlFor="brief-name"
-                  className="block text-xs font-bold uppercase tracking-[0.1em] text-[#062B49] mb-1.5"
+                  className="block text-xs font-medium text-[#062B49] mb-1.5"
                 >
-                  Full Name *
+                  Full name *
                 </label>
                 <input
                   id="brief-name"
                   type="text"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  placeholder="e.g. Alistair Vance"
-                  className="w-full px-3.5 py-2.5 text-sm border border-[#E2E8F0] focus:border-[#009DA5] focus:outline-none rounded-[2px]"
+                  placeholder="Alistair Vance"
+                  className="w-full px-3.5 py-2.5 text-sm border border-[#E2E8F0] focus:border-[#009DA5] focus:outline-none rounded-lg"
                 />
                 {errors.name && (
                   <p className="text-xs text-red-700 mt-1">{errors.name}</p>
@@ -257,17 +248,17 @@ export function ClientBriefModal({
               <div>
                 <label
                   htmlFor="brief-role"
-                  className="block text-xs font-bold uppercase tracking-[0.1em] text-[#062B49] mb-1.5"
+                  className="block text-xs font-medium text-[#062B49] mb-1.5"
                 >
-                  Your Role / Title *
+                  Your role or title *
                 </label>
                 <input
                   id="brief-role"
                   type="text"
                   value={roleTitle}
                   onChange={(e) => setRoleTitle(e.target.value)}
-                  placeholder="e.g. Chief Executive Officer"
-                  className="w-full px-3.5 py-2.5 text-sm border border-[#E2E8F0] focus:border-[#009DA5] focus:outline-none rounded-[2px]"
+                  placeholder="Operations Director"
+                  className="w-full px-3.5 py-2.5 text-sm border border-[#E2E8F0] focus:border-[#009DA5] focus:outline-none rounded-lg"
                 />
                 {errors.roleTitle && (
                   <p className="text-xs text-red-700 mt-1">{errors.roleTitle}</p>
@@ -277,7 +268,7 @@ export function ClientBriefModal({
               <div>
                 <label
                   htmlFor="brief-org"
-                  className="block text-xs font-bold uppercase tracking-[0.1em] text-[#062B49] mb-1.5"
+                  className="block text-xs font-medium text-[#062B49] mb-1.5"
                 >
                   Organisation *
                 </label>
@@ -286,8 +277,8 @@ export function ClientBriefModal({
                   type="text"
                   value={organisation}
                   onChange={(e) => setOrganisation(e.target.value)}
-                  placeholder="e.g. Apex Volumetric Systems"
-                  className="w-full px-3.5 py-2.5 text-sm border border-[#E2E8F0] focus:border-[#009DA5] focus:outline-none rounded-[2px]"
+                  placeholder="Apex Volumetric Systems"
+                  className="w-full px-3.5 py-2.5 text-sm border border-[#E2E8F0] focus:border-[#009DA5] focus:outline-none rounded-lg"
                 />
                 {errors.organisation && (
                   <p className="text-xs text-red-700 mt-1">
@@ -299,9 +290,9 @@ export function ClientBriefModal({
               <div>
                 <label
                   htmlFor="brief-email"
-                  className="block text-xs font-bold uppercase tracking-[0.1em] text-[#062B49] mb-1.5"
+                  className="block text-xs font-medium text-[#062B49] mb-1.5"
                 >
-                  Work Email *
+                  Work email *
                 </label>
                 <input
                   id="brief-email"
@@ -309,7 +300,7 @@ export function ClientBriefModal({
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="name@company.co.uk"
-                  className="w-full px-3.5 py-2.5 text-sm border border-[#E2E8F0] focus:border-[#009DA5] focus:outline-none rounded-[2px]"
+                  className="w-full px-3.5 py-2.5 text-sm border border-[#E2E8F0] focus:border-[#009DA5] focus:outline-none rounded-lg"
                 />
                 {errors.email && (
                   <p className="text-xs text-red-700 mt-1">{errors.email}</p>
@@ -321,15 +312,15 @@ export function ClientBriefModal({
               <div>
                 <label
                   htmlFor="brief-vertical"
-                  className="block text-xs font-bold uppercase tracking-[0.1em] text-[#062B49] mb-1.5"
+                  className="block text-xs font-medium text-[#062B49] mb-1.5"
                 >
-                  Specialism Vertical
+                  Practice area
                 </label>
                 <select
                   id="brief-vertical"
                   value={vertical}
                   onChange={(e) => setVertical(e.target.value)}
-                  className="w-full px-3 py-2.5 text-sm border border-[#E2E8F0] bg-white focus:border-[#009DA5] focus:outline-none rounded-[2px]"
+                  className="w-full px-3 py-2.5 text-sm border border-[#E2E8F0] bg-white focus:border-[#009DA5] focus:outline-none rounded-lg"
                 >
                   {SPECIALISM_TABS.map((t) => (
                     <option key={t.id} value={t.label}>
@@ -342,9 +333,9 @@ export function ClientBriefModal({
               <div>
                 <label
                   htmlFor="brief-system"
-                  className="block text-xs font-bold uppercase tracking-[0.1em] text-[#062B49] mb-1.5"
+                  className="block text-xs font-medium text-[#062B49] mb-1.5"
                 >
-                  MMC System
+                  Modular system
                 </label>
                 <select
                   id="brief-system"
@@ -352,7 +343,7 @@ export function ClientBriefModal({
                   onChange={(e) =>
                     setSystem(e.target.value as ConstructionSystemOption)
                   }
-                  className="w-full px-3 py-2.5 text-sm border border-[#E2E8F0] bg-white focus:border-[#009DA5] focus:outline-none rounded-[2px]"
+                  className="w-full px-3 py-2.5 text-sm border border-[#E2E8F0] bg-white focus:border-[#009DA5] focus:outline-none rounded-lg"
                 >
                   {SYSTEM_CHOICES.map((s) => (
                     <option key={s} value={s}>
@@ -365,15 +356,15 @@ export function ClientBriefModal({
               <div>
                 <label
                   htmlFor="brief-urgency"
-                  className="block text-xs font-bold uppercase tracking-[0.1em] text-[#062B49] mb-1.5"
+                  className="block text-xs font-medium text-[#062B49] mb-1.5"
                 >
-                  Mandate Context
+                  Context
                 </label>
                 <select
                   id="brief-urgency"
                   value={urgency}
                   onChange={(e) => setUrgency(e.target.value as UrgencyOption)}
-                  className="w-full px-3 py-2.5 text-sm border border-[#E2E8F0] bg-white focus:border-[#009DA5] focus:outline-none rounded-[2px]"
+                  className="w-full px-3 py-2.5 text-sm border border-[#E2E8F0] bg-white focus:border-[#009DA5] focus:outline-none rounded-lg"
                 >
                   {URGENCY_CHOICES.map((u) => (
                     <option key={u} value={u}>
@@ -387,71 +378,69 @@ export function ClientBriefModal({
             <div>
               <label
                 htmlFor="brief-phone"
-                className="block text-xs font-bold uppercase tracking-[0.1em] text-[#062B49] mb-1.5"
+                className="block text-xs font-medium text-[#062B49] mb-1.5"
               >
-                Direct Telephone (Optional)
+                Direct telephone (optional)
               </label>
               <input
                 id="brief-phone"
                 type="tel"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
-                placeholder="+44 (0) 7700 900000"
-                className="w-full px-3.5 py-2.5 text-sm border border-[#E2E8F0] focus:border-[#009DA5] focus:outline-none rounded-[2px]"
+                placeholder="+44 7700 900000"
+                className="w-full px-3.5 py-2.5 text-sm border border-[#E2E8F0] focus:border-[#009DA5] focus:outline-none rounded-lg"
               />
             </div>
 
             <div>
               <label
                 htmlFor="brief-summary"
-                className="block text-xs font-bold uppercase tracking-[0.1em] text-[#062B49] mb-1.5"
+                className="block text-xs font-medium text-[#062B49] mb-1.5"
               >
-                Mandate Scope &amp; Key Objectives *
+                Role scope &amp; requirements *
               </label>
               <textarea
                 id="brief-summary"
                 rows={3}
                 value={summary}
                 onChange={(e) => setSummary(e.target.value)}
-                placeholder="Outline target role(s), factory/site location, key throughput or certification goals (e.g., BOPAS/NHBC, automated line ramp-up)..."
-                className="w-full px-3.5 py-2.5 text-sm border border-[#E2E8F0] focus:border-[#009DA5] focus:outline-none rounded-[2px]"
+                placeholder="Outline target role, permanent or interim, site or factory location, and any clearance or certification needs"
+                className="w-full px-3.5 py-2.5 text-sm border border-[#E2E8F0] focus:border-[#009DA5] focus:outline-none rounded-lg"
               />
               {errors.summary && (
                 <p className="text-xs text-red-700 mt-1">{errors.summary}</p>
               )}
             </div>
 
-            <label className="flex items-start gap-3 p-3.5 bg-[#F8F9FA] border border-[#E2E8F0] rounded-[2px] cursor-pointer">
+            <label className="flex items-start gap-3 p-3.5 bg-[#F8F9FA] border border-[#E2E8F0] rounded-lg cursor-pointer">
               <input
                 type="checkbox"
                 checked={ndaRequired}
                 onChange={(e) => setNdaRequired(e.target.checked)}
                 className="mt-0.5 h-4 w-4 accent-[#009DA5]"
               />
-              <span className="text-xs text-[#334155] leading-relaxed">
-                <strong>Treat as strictly confidential / NDA-first:</strong> Do
-                not disclose company identity during initial market mapping
-                prior to bilateral NDA execution.
+              <span className="text-xs text-[#475569] leading-relaxed">
+                Keep company identity confidential prior to bilateral NDA
               </span>
             </label>
 
             <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-[#E2E8F0]">
-              <span className="text-xs text-[#7A828A]">
-                Direct partner review within 4 business hours.
+              <span className="text-xs text-[#64748B]">
+                Direct partner response within 4 business hours
               </span>
               <div className="flex items-center gap-3">
                 <button
                   type="button"
                   onClick={onClose}
-                  className="px-4 py-2.5 text-sm font-semibold text-[#475569] hover:text-[#062B49] cursor-pointer"
+                  className="px-4 py-2 text-sm font-medium text-[#475569] hover:text-[#062B49] cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-6 py-3 bg-[#009DA5] hover:bg-[#007A80] text-white text-sm font-semibold rounded-[2px] transition-colors cursor-pointer"
+                  className="px-5 py-2.5 bg-[#009DA5] hover:bg-[#007A80] text-white text-sm font-medium rounded-lg transition-colors cursor-pointer"
                 >
-                  Submit Search Brief
+                  Submit search brief
                 </button>
               </div>
             </div>

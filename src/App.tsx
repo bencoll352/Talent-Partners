@@ -1,21 +1,13 @@
 import { useEffect, useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
-import { ExclusivityStrip } from './components/ExclusivityStrip';
-import { EditorialThesis } from './components/EditorialThesis';
-import { ModularAdvantage } from './components/ModularAdvantage';
-import { SectorShowcase } from './components/SectorShowcase';
-import { SpecialismsMatrix } from './components/SpecialismsMatrix';
+import { RolesSection } from './components/RolesSection';
+import { ProjectsShowcase } from './components/ProjectsShowcase';
 import {
-  HiringEstimator,
+  ProcessAndExpertise,
   type EstimatorConsultationPayload,
-} from './components/HiringEstimator';
-import { AccreditationBand } from './components/AccreditationBand';
-import { SearchMethodology } from './components/SearchMethodology';
-import { SeniorityCoverage } from './components/SeniorityCoverage';
-import { InsightsSection } from './components/InsightsSection';
+} from './components/ProcessAndExpertise';
 import { FaqSection } from './components/FaqSection';
-import { PreFooterCta } from './components/PreFooterCta';
 import { Footer } from './components/Footer';
 import {
   ClientBriefModal,
@@ -25,7 +17,7 @@ import { CandidateDrawer } from './components/CandidateDrawer';
 import { NAV_LINKS, type SpecialismId } from './data/siteData';
 
 export function App() {
-  const [activeSection, setActiveSection] = useState<string>('why-modular');
+  const [activeSection, setActiveSection] = useState<string>('roles');
   const [activeSpecialism, setActiveSpecialism] =
     useState<SpecialismId>('site-delivery');
   const [clientModalOpen, setClientModalOpen] = useState(false);
@@ -33,7 +25,7 @@ export function App() {
     useState<ClientBriefPrefill | null>(null);
   const [candidateDrawerOpen, setCandidateDrawerOpen] = useState(false);
 
-  // Scroll-spy across core architectural sections
+  // Scroll-spy across core sections
   useEffect(() => {
     const sections = NAV_LINKS.map((l) => document.getElementById(l.id)).filter(
       (el): el is HTMLElement => el !== null
@@ -80,88 +72,46 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8F9FA] text-[#062B49]">
+    <div className="min-h-screen flex flex-col bg-white text-[#062B49]">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#062B49] focus:text-white focus:text-sm focus:font-semibold"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#062B49] focus:text-white focus:text-sm focus:font-medium rounded-lg"
       >
         Skip to main content
       </a>
 
       <Navbar
         activeSection={activeSection}
-        onSelectSpecialism={setActiveSpecialism}
         onOpenClientBrief={() => openClientBrief(null)}
         onOpenCandidateDrawer={openCandidateDrawer}
       />
 
       <main id="main-content" className="flex-1">
-        {/* Band 1: Full-Bleed Dark Navy Hero + Featured Volumetric Showcase */}
         <HeroSection
           onOpenClientBrief={() => openClientBrief(null)}
           onOpenCandidateDrawer={openCandidateDrawer}
         />
 
-        {/* Band 2: Principle 01 Exclusivity Strip */}
-        <ExclusivityStrip onCheckAvailability={() => openClientBrief(null)} />
-
-        {/* Band 3: Editorial Thesis Split */}
-        <EditorialThesis />
-
-        {/* Band 4: Modular Advantage + Hiring Challenge Diagnostic Table */}
-        <ModularAdvantage />
-
-        {/* Band 5: Real-World Offsite Delivery Showcase + Build Lightbox */}
-        <SectorShowcase
-          onSelectSpecialism={setActiveSpecialism}
-          onBriefProject={(verticalLabel, system) =>
-            openClientBrief({ vertical: verticalLabel, system })
-          }
-        />
-
-        {/* Band 6: 4-Vertical Specialisms Matrix + Complete Role Directory */}
-        <SpecialismsMatrix
+        <RolesSection
           activeTab={activeSpecialism}
           onSelectTab={setActiveSpecialism}
-          onBriefSpecialism={(verticalLabel) =>
-            openClientBrief({ vertical: verticalLabel })
-          }
           onBriefRole={(verticalLabel, roleTitle) =>
             openClientBrief({ vertical: verticalLabel, roleTitle })
           }
         />
 
-        {/* Band 7: Dark Blueprint Talent Calibration Tool + Quick Capture */}
-        <HiringEstimator onLockConsultation={handleEstimatorConsultation} />
-
-        {/* Band 8: Regulatory & Technical Accreditation Assurance */}
-        <AccreditationBand />
-
-        {/* Band 9: 4-Stage Precision Search Methodology ("Get Ready: Get Set") */}
-        <SearchMethodology onOpenClientBrief={() => openClientBrief(null)} />
-
-        {/* Band 10: Who We Place (Seniority Coverage + Passive Talent Callout) */}
-        <SeniorityCoverage
-          onOpenCandidateDrawer={openCandidateDrawer}
-          onOpenClientBrief={() => openClientBrief(null)}
+        <ProjectsShowcase
+          onBriefProject={(verticalLabel, system) =>
+            openClientBrief({ vertical: verticalLabel, system })
+          }
         />
 
-        {/* Band 11: Sector Intelligence Briefings */}
-        <InsightsSection onOpenClientBrief={() => openClientBrief(null)} />
+        <ProcessAndExpertise onLockConsultation={handleEstimatorConsultation} />
 
-        {/* Band 12: Frequently Asked Questions */}
         <FaqSection />
-
-        {/* Band 13: Pre-Footer Precision Teal CTA Banner */}
-        <PreFooterCta
-          onOpenClientBrief={() => openClientBrief(null)}
-          onOpenCandidateDrawer={openCandidateDrawer}
-        />
       </main>
 
-      {/* Band 14: Deep Midnight Navy Footer */}
       <Footer
-        onSelectSpecialism={setActiveSpecialism}
         onOpenClientBrief={() => openClientBrief(null)}
         onOpenCandidateDrawer={openCandidateDrawer}
       />
