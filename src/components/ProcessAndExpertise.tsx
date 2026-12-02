@@ -62,7 +62,7 @@ export function ProcessAndExpertise({
     <section
       id="process"
       ref={ref}
-      className="py-16 sm:py-20 bg-[#F8F9FA] border-b border-[#E2E8F0]"
+      className="py-16 sm:py-20 bg-white border-b border-[#E2E8F0]"
     >
       <div
         className={`max-w-6xl mx-auto px-6 space-y-14 reveal-base ${
@@ -147,7 +147,7 @@ export function ProcessAndExpertise({
         </div>
 
         {/* 3. Compact Scope & Shortlist Estimator */}
-        <div className="bg-white border border-[#E2E8F0] rounded-xl p-6 sm:p-8">
+        <div className="bg-[#F8F9FA] border border-[#E2E8F0] rounded-xl p-6 sm:p-8">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-[#E2E8F0]">
             <div>
               <h3 className="font-heading text-xl font-semibold text-[#062B49]">

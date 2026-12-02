@@ -30,6 +30,7 @@ export interface NavLinkItem {
 export const NAV_LINKS: NavLinkItem[] = [
   { label: 'Roles', href: '#roles', id: 'roles' },
   { label: 'Builds', href: '#builds', id: 'builds' },
+  { label: 'About', href: '#about', id: 'about' },
   { label: 'Process', href: '#process', id: 'process' },
   { label: 'Questions', href: '#faq', id: 'faq' },
 ];
@@ -458,3 +459,52 @@ export const FAQ_ITEMS: FaqItem[] = [
       'Before outreach begins in Stage 01 (Get Ready), we agree explicit target exclusions and off-limits protection under mutual NDA so we never approach your own teams and never disclose your mandate prematurely.',
   },
 ];
+
+export interface AboutPillar {
+  title: string;
+  detail: string;
+}
+
+export const ABOUT_PILLARS: AboutPillar[] = [
+  {
+    title: 'Worked inside offsite',
+    detail: 'Hands-on experience alongside modular manufacturing and site teams.',
+  },
+  {
+    title: 'Factory-to-site fluency',
+    detail: 'We understand takt time, RIBA freeze gates, cranage, and handover.',
+  },
+  {
+    title: 'Partner-led delivery',
+    detail: 'Every brief is handled directly by a specialist—never handed off.',
+  },
+];
+
+export interface CompanyValue {
+  title: string;
+  description: string;
+}
+
+export const COMPANY_VALUES: CompanyValue[] = [
+  {
+    title: 'Firsthand sector knowledge',
+    description:
+      'We speak the language of takt time, RIBA freeze gates, SMSTS site delivery, BOPAS, and cranage because we have worked alongside the teams delivering it.',
+  },
+  {
+    title: 'Straight talking, zero volume',
+    description:
+      'We never flood inboxes with untargeted CVs. Every shortlist is calibrated, vetted, and backed by an honest view of the market.',
+  },
+  {
+    title: 'Strict confidentiality',
+    description:
+      'In a tight-knit modular sector, discretion protects businesses and careers. Client briefs stay NDA-first and candidate profiles are never shared without explicit approval.',
+  },
+  {
+    title: 'Long-term delivery over quick fills',
+    description:
+      'A placement only counts when the factory runs smoother or the site hands over cleanly. We stay involved through notice periods and the first 90 days.',
+  },
+];
+

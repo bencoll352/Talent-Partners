@@ -3,6 +3,7 @@ import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { RolesSection } from './components/RolesSection';
 import { ProjectsShowcase } from './components/ProjectsShowcase';
+import { AboutSection } from './components/AboutSection';
 import {
   ProcessAndExpertise,
   type EstimatorConsultationPayload,
@@ -105,6 +106,8 @@ export function App() {
             openClientBrief({ vertical: verticalLabel, system })
           }
         />
+
+        <AboutSection onOpenClientBrief={() => openClientBrief(null)} />
 
         <ProcessAndExpertise onLockConsultation={handleEstimatorConsultation} />
 
