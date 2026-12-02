@@ -1,5 +1,17 @@
 import { useMemo, useState } from 'react';
 import {
+  Briefcase,
+  Clock,
+  Compass,
+  Factory,
+  HardHat,
+  Scale,
+  ShieldCheck,
+  SlidersHorizontal,
+  Target,
+  Users,
+} from 'lucide-react';
+import {
   EXPERTISE_POINTS,
   METHODOLOGY_STAGES,
   calculateEstimatorResult,
@@ -8,6 +20,7 @@ import {
   type UrgencyOption,
 } from '../data/siteData';
 import { useScrollReveal } from '../hooks/useScrollReveal';
+import { BrandIconBadge } from './BrandIconBadge';
 
 export interface EstimatorConsultationPayload {
   seniority: SeniorityOption;
@@ -39,6 +52,9 @@ const URGENCY_OPTIONS: UrgencyOption[] = [
   'Factory & Regional Scale-Up',
   'Confidential Replacement',
 ];
+
+const EXPERTISE_ICONS = [Factory, Scale, HardHat];
+const STAGE_ICONS = [Compass, Target, Users, ShieldCheck];
 
 export function ProcessAndExpertise({
   onLockConsultation,
@@ -85,16 +101,20 @@ export function ProcessAndExpertise({
           </div>
 
           <div className="grid md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-white/10">
-            {EXPERTISE_POINTS.map((point) => (
-              <div key={point.title} className="p-6 sm:p-8 space-y-2">
-                <h3 className="font-heading text-base font-bold text-white">
-                  {point.title}
-                </h3>
-                <p className="text-sm text-[#CBD5E1] leading-relaxed">
-                  {point.summary}
-                </p>
-              </div>
-            ))}
+            {EXPERTISE_POINTS.map((point, idx) => {
+              const Icon = EXPERTISE_ICONS[idx] ?? Factory;
+              return (
+                <div key={point.title} className="p-6 sm:p-8 space-y-3.5">
+                  <BrandIconBadge icon={Icon} variant="dark" size="md" />
+                  <h3 className="font-heading text-base font-bold text-white">
+                    {point.title}
+                  </h3>
+                  <p className="text-sm text-[#CBD5E1] leading-relaxed">
+                    {point.summary}
+                  </p>
+                </div>
+              );
+            })}
           </div>
         </div>
 
@@ -116,29 +136,30 @@ export function ProcessAndExpertise({
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {METHODOLOGY_STAGES.map((stage, idx) => {
               const isSelected = activeStage === idx;
+              const Icon = STAGE_ICONS[idx] ?? Compass;
               return (
                 <button
                   key={stage.step}
                   type="button"
                   onClick={() => setActiveStage(idx)}
-                  className={`text-left bg-white border rounded-xl p-6 transition-colors cursor-pointer flex flex-col justify-between gap-4 ${
+                  className={`text-left bg-white border border-t-2 rounded-xl p-6 transition-colors cursor-pointer flex flex-col justify-between gap-4 ${
                     isSelected
-                      ? 'border-[#009DA5]'
-                      : 'border-[#E2E8F0] hover:border-[#CBD5E1]'
+                      ? 'border-[#009DA5] border-t-[#009DA5]'
+                      : 'border-[#E2E8F0] border-t-[#009DA5]/50 hover:border-[#009DA5]'
                   }`}
                 >
-                  <div className="space-y-3">
-                    <div
-                      className={`h-[2px] w-8 ${
-                        isSelected ? 'bg-[#009DA5]' : 'bg-[#E2E8F0]'
-                      }`}
-                    />
-                    <div className="flex items-center justify-between gap-2 text-xs text-[#64748B] tabular-nums">
-                      <span className="font-semibold text-[#007A80]">
-                        {stage.step}
+                  <div className="space-y-3.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <BrandIconBadge icon={Icon} variant="navy" size="md" />
+                      <span className="text-xs text-[#64748B] tabular-nums">
+                        {stage.timeline}
                       </span>
-                      <span>{stage.timeline}</span>
                     </div>
+
+                    <p className="text-[11px] font-mono font-semibold text-[#007A80] tabular-nums">
+                      STAGE {stage.step}
+                    </p>
+
                     <h3 className="font-heading text-base font-bold text-[#062B49]">
                       {stage.title}
                     </h3>
@@ -155,20 +176,27 @@ export function ProcessAndExpertise({
         {/* 3. Compact Scope & Time-to-Hire Estimator (#estimator) */}
         <div
           id="estimator"
-          className="scroll-mt-28 bg-[#F8F9FA] border border-[#E2E8F0] rounded-xl p-6 sm:p-8"
+          className="scroll-mt-28 bg-[#F8F9FA] border border-[#E2E8F0] border-t-2 border-t-[#009DA5] rounded-xl p-6 sm:p-8"
         >
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-[#E2E8F0]">
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#007A80] mb-1">
-                SCOPE ESTIMATOR
-              </p>
-              <h3 className="font-heading text-xl sm:text-2xl font-bold text-[#062B49]">
-                Hiring Scope &amp; Time-to-Hire Estimator
-              </h3>
-              <p className="text-sm text-[#475569] mt-1">
-                Select your role tier, construction sector, and urgency for an
-                immediate search model and shortlist timeline.
-              </p>
+            <div className="flex items-start gap-4">
+              <BrandIconBadge
+                icon={SlidersHorizontal}
+                variant="navy"
+                size="lg"
+              />
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#007A80] mb-1">
+                  SCOPE ESTIMATOR
+                </p>
+                <h3 className="font-heading text-xl sm:text-2xl font-bold text-[#062B49]">
+                  Hiring Scope &amp; Time-to-Hire Estimator
+                </h3>
+                <p className="text-sm text-[#475569] mt-1">
+                  Select your role tier, construction sector, and urgency for an
+                  immediate search model and shortlist timeline.
+                </p>
+              </div>
             </div>
             <button
               type="button"
@@ -255,24 +283,27 @@ export function ProcessAndExpertise({
 
           <div className="pt-6 grid md:grid-cols-3 gap-6">
             <div>
-              <p className="text-xs font-medium text-[#7A828A]">
-                Recommended search model
+              <p className="text-xs font-medium text-[#7A828A] flex items-center gap-1.5">
+                <Briefcase className="w-3.5 h-3.5 text-[#009DA5]" aria-hidden="true" />
+                <span>Recommended search model</span>
               </p>
               <p className="text-sm font-bold text-[#062B49] mt-1">
                 {result.searchModel}
               </p>
             </div>
             <div>
-              <p className="text-xs font-medium text-[#7A828A]">
-                Target shortlist window
+              <p className="text-xs font-medium text-[#7A828A] flex items-center gap-1.5">
+                <Clock className="w-3.5 h-3.5 text-[#009DA5]" aria-hidden="true" />
+                <span>Target shortlist window</span>
               </p>
               <p className="text-sm font-bold text-[#007A80] mt-1 tabular-nums">
                 {result.shortlistTimeline}
               </p>
             </div>
             <div>
-              <p className="text-xs font-medium text-[#7A828A]">
-                Technical &amp; commercial vetting focus
+              <p className="text-xs font-medium text-[#7A828A] flex items-center gap-1.5">
+                <ShieldCheck className="w-3.5 h-3.5 text-[#009DA5]" aria-hidden="true" />
+                <span>Technical &amp; commercial vetting focus</span>
               </p>
               <p className="text-sm text-[#475569] mt-1 leading-relaxed">
                 {result.vettingFocus}

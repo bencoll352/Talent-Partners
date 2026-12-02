@@ -1,5 +1,6 @@
 import { useRef } from 'react';
 import type { KeyboardEvent } from 'react';
+import { Briefcase, Factory, HardHat, Ruler } from 'lucide-react';
 import {
   ADDITIONAL_ROLES,
   SPECIALISM_TABS,
@@ -12,6 +13,13 @@ interface RolesSectionProps {
   onSelectTab: (id: SpecialismId) => void;
   onBriefRole: (verticalLabel: string, roleTitle: string) => void;
 }
+
+const TAB_ICONS: Record<SpecialismId, typeof Briefcase> = {
+  executive: Briefcase,
+  'commercial-design': Ruler,
+  'modular-ops': Factory,
+  'site-civils-mep': HardHat,
+};
 
 export function RolesSection({
   activeTab,
@@ -70,7 +78,7 @@ export function RolesSection({
           </p>
         </div>
 
-        {/* Clean 4-Tab Bar */}
+        {/* Clean 4-Tab Bar with Branded Vertical Icons */}
         <div
           role="tablist"
           aria-label="Construction and Modular recruitment verticals"
@@ -78,6 +86,7 @@ export function RolesSection({
         >
           {SPECIALISM_TABS.map((tab, idx) => {
             const isSelected = tab.id === activeTab;
+            const Icon = TAB_ICONS[tab.id];
             return (
               <button
                 key={tab.id}
@@ -92,22 +101,34 @@ export function RolesSection({
                 tabIndex={isSelected ? 0 : -1}
                 onClick={() => onSelectTab(tab.id)}
                 onKeyDown={(e) => handleKeyDown(e, idx)}
-                className={`text-left p-4 rounded-xl border transition-colors cursor-pointer ${
+                className={`text-left p-4 rounded-xl border transition-colors cursor-pointer flex items-start gap-3 ${
                   isSelected
                     ? 'bg-[#062B49] border-[#062B49] text-white'
                     : 'bg-white border-[#E2E8F0] text-[#062B49] hover:border-[#009DA5]'
                 }`}
               >
-                <span
-                  className={`text-[11px] font-mono font-semibold block mb-1 ${
-                    isSelected ? 'text-[#38C6CE]' : 'text-[#7A828A]'
+                <div
+                  className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 ${
+                    isSelected
+                      ? 'bg-[#009DA5]/20 border border-[#009DA5]/40 text-[#38C6CE]'
+                      : 'bg-[#062B49] text-[#38C6CE]'
                   }`}
+                  aria-hidden="true"
                 >
-                  {tab.code}
-                </span>
-                <span className="font-heading text-sm font-bold leading-snug block">
-                  {tab.label}
-                </span>
+                  <Icon className="w-4 h-4" strokeWidth={1.75} />
+                </div>
+                <div className="min-w-0">
+                  <span
+                    className={`text-[11px] font-mono font-semibold block mb-0.5 ${
+                      isSelected ? 'text-[#38C6CE]' : 'text-[#7A828A]'
+                    }`}
+                  >
+                    {tab.code}
+                  </span>
+                  <span className="font-heading text-sm font-bold leading-snug block">
+                    {tab.label}
+                  </span>
+                </div>
               </button>
             );
           })}

@@ -1,15 +1,18 @@
 import { useEffect, useState } from 'react';
-import { ArrowRight, X } from 'lucide-react';
+import { ArrowRight, Briefcase, Factory, HardHat, X } from 'lucide-react';
 import {
   MANDATE_TRACK_RECORD,
   type MandateCaseItem,
   type SectorOption,
 } from '../data/siteData';
 import { useScrollReveal } from '../hooks/useScrollReveal';
+import { BrandIconBadge } from './BrandIconBadge';
 
 interface TrackRecordSectionProps {
   onBriefSimilarSearch: (verticalLabel: string, sector: SectorOption) => void;
 }
+
+const MANDATE_ICONS = [Factory, Briefcase, HardHat];
 
 export function TrackRecordSection({
   onBriefSimilarSearch,
@@ -53,73 +56,77 @@ export function TrackRecordSection({
           </p>
         </div>
 
-        {/* Clean Architectural 3-Column Mandate Grid with Real Sector Photography */}
+        {/* Clean Architectural 3-Column Mandate Grid with Real Sector Photography & Badges */}
         <div className="grid md:grid-cols-3 gap-6">
-          {MANDATE_TRACK_RECORD.map((item) => (
-            <article
-              key={item.id}
-              className="bg-[#F8F9FA] border border-[#E2E8F0] hover:border-[#009DA5] transition-colors rounded-xl overflow-hidden flex flex-col justify-between"
-            >
-              <div>
-                <button
-                  type="button"
-                  onClick={() => setSelectedItem(item)}
-                  className="block w-full h-44 overflow-hidden border-b border-[#E2E8F0] bg-[#041D32] cursor-pointer text-left"
-                  aria-label={`Inspect ${item.title} mandate project`}
-                >
-                  <img
-                    src={item.imageSrc}
-                    alt={item.imageAlt}
-                    className="w-full h-full object-cover object-center"
-                  />
-                </button>
-
-                <div className="px-6 py-3.5 bg-white border-b border-[#E2E8F0]">
-                  <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-[#007A80]">
-                    {item.code}
-                  </span>
-                </div>
-
-                <div className="p-6 space-y-2.5">
-                  <h3 className="font-heading text-lg font-bold text-[#062B49]">
-                    {item.title}
-                  </h3>
-                  <p className="text-sm text-[#475569] leading-relaxed">
-                    {item.summary}
-                  </p>
-                </div>
-              </div>
-
-              <div className="px-6 pb-6 pt-4 border-t border-[#E2E8F0] bg-white space-y-4">
+          {MANDATE_TRACK_RECORD.map((item, idx) => {
+            const Icon = MANDATE_ICONS[idx] ?? Briefcase;
+            return (
+              <article
+                key={item.id}
+                className="bg-[#F8F9FA] border border-[#E2E8F0] hover:border-[#009DA5] transition-colors rounded-xl overflow-hidden flex flex-col justify-between"
+              >
                 <div>
-                  <p className="text-xs font-medium text-[#7A828A] mb-2">
-                    Representative roles placed
-                  </p>
-                  <div className="flex flex-wrap gap-1.5">
-                    {item.placedRoles.map((role) => (
-                      <span
-                        key={role}
-                        className="px-2.5 py-1 bg-[#F8F9FA] border border-[#E2E8F0] text-xs font-medium text-[#062B49] rounded-md"
-                      >
-                        {role}
-                      </span>
-                    ))}
+                  <button
+                    type="button"
+                    onClick={() => setSelectedItem(item)}
+                    className="block w-full h-44 overflow-hidden border-b border-[#E2E8F0] bg-[#041D32] cursor-pointer text-left"
+                    aria-label={`Inspect ${item.title} mandate project`}
+                  >
+                    <img
+                      src={item.imageSrc}
+                      alt={item.imageAlt}
+                      className="w-full h-full object-cover object-center"
+                    />
+                  </button>
+
+                  <div className="px-6 py-3.5 bg-white border-b border-[#E2E8F0] flex items-center justify-between gap-3">
+                    <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-[#007A80]">
+                      {item.code}
+                    </span>
+                    <BrandIconBadge icon={Icon} variant="navy" size="md" />
+                  </div>
+
+                  <div className="p-6 space-y-2.5">
+                    <h3 className="font-heading text-lg font-bold text-[#062B49]">
+                      {item.title}
+                    </h3>
+                    <p className="text-sm text-[#475569] leading-relaxed">
+                      {item.summary}
+                    </p>
                   </div>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={() =>
-                    onBriefSimilarSearch(item.verticalLabel, item.sector)
-                  }
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#007A80] hover:text-[#062B49] transition-colors cursor-pointer"
-                >
-                  <span>Brief a Similar Search</span>
-                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                </button>
-              </div>
-            </article>
-          ))}
+                <div className="px-6 pb-6 pt-4 border-t border-[#E2E8F0] bg-white space-y-4">
+                  <div>
+                    <p className="text-xs font-medium text-[#7A828A] mb-2">
+                      Representative roles placed
+                    </p>
+                    <div className="flex flex-wrap gap-1.5">
+                      {item.placedRoles.map((role) => (
+                        <span
+                          key={role}
+                          className="px-2.5 py-1 bg-[#F8F9FA] border border-[#E2E8F0] text-xs font-medium text-[#062B49] rounded-md"
+                        >
+                          {role}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() =>
+                      onBriefSimilarSearch(item.verticalLabel, item.sector)
+                    }
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#007A80] hover:text-[#062B49] transition-colors cursor-pointer"
+                  >
+                    <span>Brief a Similar Search</span>
+                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  </button>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </div>
 

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { X } from 'lucide-react';
+import { Mail, MapPin, Phone, X } from 'lucide-react';
 import { NAV_LINKS } from '../data/siteData';
 
 interface FooterProps {
@@ -87,8 +87,13 @@ export function Footer({
             <h3 className="text-sm font-semibold text-white">
               Executive Search Desk
             </h3>
-            <ul className="space-y-2 text-sm text-[#CBD5E1]">
-              <li>
+            <ul className="space-y-2.5 text-sm text-[#CBD5E1]">
+              <li className="flex items-center gap-2.5">
+                <Mail
+                  className="w-4 h-4 text-[#38C6CE] shrink-0"
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                />
                 <a
                   href="mailto:mandates@talentpartners-mmc.co.uk"
                   className="hover:text-white transition-colors whitespace-nowrap"
@@ -96,7 +101,12 @@ export function Footer({
                   mandates@talentpartners-mmc.co.uk
                 </a>
               </li>
-              <li>
+              <li className="flex items-center gap-2.5">
+                <Phone
+                  className="w-4 h-4 text-[#38C6CE] shrink-0"
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                />
                 <a
                   href="tel:+442079460820"
                   className="hover:text-white transition-colors tabular-nums"
@@ -104,8 +114,13 @@ export function Footer({
                   +44 (0) 20 7946 0820
                 </a>
               </li>
-              <li className="text-xs text-[#94A3B8]">
-                14 Bishopsgate, London EC2N 4BQ · UK-wide coverage
+              <li className="flex items-start gap-2.5 text-xs text-[#94A3B8]">
+                <MapPin
+                  className="w-4 h-4 text-[#38C6CE] shrink-0 mt-0.5"
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                />
+                <span>14 Bishopsgate, London EC2N 4BQ · UK-wide coverage</span>
               </li>
             </ul>
           </div>

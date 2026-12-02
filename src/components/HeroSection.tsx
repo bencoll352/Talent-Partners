@@ -1,10 +1,20 @@
-import { ArrowRight, CheckCircle2, Layers } from 'lucide-react';
+import {
+  ArrowRight,
+  Award,
+  CheckCircle2,
+  Clock,
+  Layers,
+  ShieldCheck,
+} from 'lucide-react';
 import { HERO_BENCHMARKS, HERO_BULLETS } from '../data/siteData';
+import { BrandIconBadge } from './BrandIconBadge';
 
 interface HeroSectionProps {
   onOpenClientBrief: () => void;
   onOpenCandidateDrawer: () => void;
 }
+
+const BENCHMARK_ICONS = [Award, Clock, ShieldCheck];
 
 export function HeroSection({
   onOpenClientBrief,
@@ -101,26 +111,32 @@ export function HeroSection({
                 </div>
               </div>
 
-              {/* 3 Audited Headhunting Benchmark Cards */}
+              {/* 3 Audited Headhunting Benchmark Cards with Branded Icon Badges */}
               <div className="p-5 sm:p-6 space-y-3.5">
-                {HERO_BENCHMARKS.map((item) => (
-                  <div
-                    key={item.title}
-                    className="p-4 sm:p-5 bg-[#041D32]/75 border border-white/12 rounded-lg"
-                  >
-                    <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 sm:gap-4">
-                      <span className="font-heading text-2xl sm:text-3xl font-bold text-white tabular-nums">
-                        {item.value}
-                      </span>
-                      <span className="text-sm font-semibold text-[#38C6CE]">
-                        {item.title}
-                      </span>
+                {HERO_BENCHMARKS.map((item, idx) => {
+                  const Icon = BENCHMARK_ICONS[idx] ?? ShieldCheck;
+                  return (
+                    <div
+                      key={item.title}
+                      className="p-4 bg-[#041D32]/75 border border-white/12 rounded-lg flex items-start gap-4"
+                    >
+                      <BrandIconBadge icon={Icon} variant="dark" size="md" />
+                      <div className="flex-1 min-w-0">
+                        <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 sm:gap-4">
+                          <span className="font-heading text-2xl sm:text-[1.65rem] font-bold text-white tabular-nums">
+                            {item.value}
+                          </span>
+                          <span className="text-sm font-semibold text-[#38C6CE]">
+                            {item.title}
+                          </span>
+                        </div>
+                        <p className="text-xs sm:text-sm text-[#CBD5E1] mt-1 leading-relaxed">
+                          {item.detail}
+                        </p>
+                      </div>
                     </div>
-                    <p className="text-xs sm:text-sm text-[#CBD5E1] mt-1.5 leading-relaxed">
-                      {item.detail}
-                    </p>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
 
               {/* Command Card Footer */}

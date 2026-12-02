@@ -1,10 +1,22 @@
-import { ArrowRight, Shield } from 'lucide-react';
+import {
+  ArrowRight,
+  Building2,
+  ClipboardCheck,
+  Compass,
+  Layers,
+  ShieldCheck,
+  Target,
+} from 'lucide-react';
 import { ABOUT_PILLARS, SEARCH_PRINCIPLES } from '../data/siteData';
 import { useScrollReveal } from '../hooks/useScrollReveal';
+import { BrandIconBadge } from './BrandIconBadge';
 
 interface AboutSectionProps {
   onCheckAvailability: () => void;
 }
+
+const ABOUT_ICONS = [Target, Building2, ClipboardCheck];
+const PRINCIPLE_ICONS = [Compass, Layers];
 
 export function AboutSection({ onCheckAvailability }: AboutSectionProps) {
   const { ref, isVisible } = useScrollReveal<HTMLElement>();
@@ -43,21 +55,27 @@ export function AboutSection({ onCheckAvailability }: AboutSectionProps) {
               on job boards.
             </p>
 
-            {/* 3 Concise About Us Pillars */}
+            {/* 3 Concise About Us Pillars with Navy Icon Badges & Teal Top Hairline */}
             <div className="grid sm:grid-cols-3 gap-4 pt-2">
-              {ABOUT_PILLARS.map((pillar) => (
-                <div
-                  key={pillar.title}
-                  className="bg-white border border-[#E2E8F0] p-4 rounded-xl"
-                >
-                  <h3 className="font-heading text-sm font-bold text-[#062B49]">
-                    {pillar.title}
-                  </h3>
-                  <p className="text-xs text-[#475569] mt-1.5 leading-relaxed">
-                    {pillar.detail}
-                  </p>
-                </div>
-              ))}
+              {ABOUT_PILLARS.map((pillar, idx) => {
+                const Icon = ABOUT_ICONS[idx] ?? Target;
+                return (
+                  <div
+                    key={pillar.title}
+                    className="bg-white border border-[#E2E8F0] border-t-2 border-t-[#009DA5] p-5 rounded-xl space-y-3"
+                  >
+                    <BrandIconBadge icon={Icon} variant="navy" size="md" />
+                    <div>
+                      <h3 className="font-heading text-sm font-bold text-[#062B49]">
+                        {pillar.title}
+                      </h3>
+                      <p className="text-xs text-[#475569] mt-1.5 leading-relaxed">
+                        {pillar.detail}
+                      </p>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </div>
@@ -67,9 +85,7 @@ export function AboutSection({ onCheckAvailability }: AboutSectionProps) {
           <div className="bg-[#062B49] text-white border border-[#062B49] border-l-4 border-l-[#009DA5] rounded-xl p-6 sm:p-8 lg:p-10 shadow-md">
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
               <div className="flex items-start gap-4 sm:gap-5 max-w-3xl">
-                <div className="w-12 h-12 bg-[#009DA5]/15 border border-[#009DA5]/40 rounded-lg flex items-center justify-center shrink-0">
-                  <Shield className="w-6 h-6 text-[#009DA5]" aria-hidden="true" />
-                </div>
+                <BrandIconBadge icon={ShieldCheck} variant="dark" size="lg" />
 
                 <div className="space-y-2.5">
                   <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#009DA5]">
@@ -101,22 +117,28 @@ export function AboutSection({ onCheckAvailability }: AboutSectionProps) {
 
           {/* Two Matching Compact Principle Badges */}
           <div className="grid md:grid-cols-2 gap-5">
-            {SEARCH_PRINCIPLES.map((principle) => (
-              <div
-                key={principle.eyebrow}
-                className="bg-white border border-[#E2E8F0] border-l-4 border-l-[#009DA5] rounded-xl p-6 space-y-2"
-              >
-                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#007A80]">
-                  {principle.eyebrow}
-                </p>
-                <h4 className="font-heading text-lg font-bold text-[#062B49]">
-                  {principle.title}
-                </h4>
-                <p className="text-sm text-[#475569] leading-relaxed">
-                  {principle.description}
-                </p>
-              </div>
-            ))}
+            {SEARCH_PRINCIPLES.map((principle, idx) => {
+              const Icon = PRINCIPLE_ICONS[idx] ?? Compass;
+              return (
+                <div
+                  key={principle.eyebrow}
+                  className="bg-white border border-[#E2E8F0] border-t-2 border-t-[#009DA5] rounded-xl p-6 flex items-start gap-4"
+                >
+                  <BrandIconBadge icon={Icon} variant="navy" size="md" />
+                  <div className="space-y-1.5">
+                    <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#007A80]">
+                      {principle.eyebrow}
+                    </p>
+                    <h4 className="font-heading text-lg font-bold text-[#062B49]">
+                      {principle.title}
+                    </h4>
+                    <p className="text-sm text-[#475569] leading-relaxed">
+                      {principle.description}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
       </div>
