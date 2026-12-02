@@ -167,7 +167,7 @@ export const SPECIALISM_TABS: SpecialismVertical[] = [
     shortLabel: 'Executive & C-Suite',
     headline: 'Boardroom & P&L Leadership Built for Capital-Intensive Offsite Scale',
     summary:
-      'We partner with PE-backed modular platforms, Tier-1 offsite divisions, and venture-funded MMC pioneers to appoint executives who balance fixed factory overheads with predictable order-book conversion.',
+      'We partner with PE-backed modular platforms, Tier-1 offsite divisions, and venture-funded MMC innovators to appoint executives who balance fixed factory overheads with predictable order-book conversion.',
     capabilities: [
       'Factory P&L & Working Capital Stewardship',
       'Institutional Fundraise & M&A Integration',
@@ -441,6 +441,7 @@ export const METHODOLOGY_STAGES: MethodologyStage[] = [
 ];
 
 export interface EstimatorOutput {
+  scarcityRating: 'High' | 'Very High' | 'Critical';
   searchModel: string;
   shortlistTimeline: string;
   mappedPool: string;
@@ -520,7 +521,15 @@ export function calculateEstimatorResult(
         ? 'Facility capacity & shift-structure calibration call to sequence hiring waves.'
         : 'RIBA stage & crane-date reverse-schedule review to lock immediate shortlist targets.';
 
+  const scarcityRating: 'High' | 'Very High' | 'Critical' =
+    seniority === 'C-Suite'
+      ? 'Critical'
+      : seniority === 'Director' || system === 'CLT & Timber' || system === 'MEP Pods'
+        ? 'Very High'
+        : 'High';
+
   return {
+    scarcityRating,
     searchModel,
     shortlistTimeline,
     mappedPool: poolBySystem[system][seniority],
@@ -665,4 +674,185 @@ export const PROJECT_SHOWCASE: ProjectShowcaseItem[] = [
     briefSystem: 'Volumetric Steel',
   },
 ];
+
+export interface HiringChallengeRow {
+  code: string;
+  challenge: string;
+  approach: string;
+}
+
+export const HIRING_CHALLENGES: HiringChallengeRow[] = [
+  {
+    code: 'DIAG-01',
+    challenge:
+      'Proven volumetric Plant Directors, Heads of DfMA, and MMC Commercial Directors rarely browse job boards or answer generic agency outreach.',
+    approach:
+      'Partner-led, primary market mapping across Tier-1 offsite, precision automotive, and automated timber leaders—engaging passive talent confidentially.',
+  },
+  {
+    code: 'DIAG-02',
+    challenge:
+      'Site-centric construction managers struggle when placed onto moving assembly lines—missing takt-time discipline, OEE metrics, and station balancing.',
+    approach:
+      'Structured technical vetting calibrated around line throughput, WIP control, and factory-gate quality rather than traditional site supervision alone.',
+  },
+  {
+    code: 'DIAG-03',
+    challenge:
+      'Late-stage design drift and uncoordinated BIM models starve CNC lines and create expensive rework once steel or timber modules reach the jig.',
+    approach:
+      'Targeting technical leaders with verified RIBA Stage 3–4 design-freeze rigor, Revit LOD 400 automation, and direct CAD-to-CAM workflows.',
+  },
+  {
+    code: 'DIAG-04',
+    challenge:
+      'Conventional JCT valuation habits break modular balance sheets, leaving factory overheads unfunded and institutional lenders exposed.',
+    approach:
+      'Placing Commercial & Project Directors fluent in BOPAS, NHBC Accepts, factory vesting certificates, and milestone-aligned cash-flow structures.',
+  },
+  {
+    code: 'DIAG-05',
+    challenge:
+      'Aggressive counter-offers during 3-to-6 month executive notice periods derail factory scale-ups and critical site crane dates.',
+    approach:
+      'Disciplined offer architecture, pre-resignation stress testing, weekly notice-period retention touchpoints, and 90-day post-start check-ins.',
+  },
+];
+
+export interface AccreditationPillar {
+  code: string;
+  title: string;
+  badge: string;
+  summary: string;
+  standards: string[];
+}
+
+export const ACCREDITATION_PILLARS: AccreditationPillar[] = [
+  {
+    code: 'ASSURE-01',
+    title: 'BOPAS & NHBC Accepts',
+    badge: '60-Year Bankability',
+    summary:
+      'We evaluate leadership track records in securing mortgageable, institutional lender-backed warranties and factory production audits.',
+    standards: [
+      'BOPAS Accreditation Audits',
+      'NHBC Accepts Technical Sign-Off',
+      'SCI & KIWA System Certification',
+    ],
+  },
+  {
+    code: 'ASSURE-02',
+    title: 'Building Safety Act & Golden Thread',
+    badge: 'Gateway 2 & 3 Rigor',
+    summary:
+      'Every senior engineering, QA/QC, and project appointment is screened for digital golden-thread compliance and full-scale fire/acoustic testing.',
+    standards: [
+      'HRB Gateway 2 / 3 Submissions',
+      'BS EN Fire & Acoustic Dossiers',
+      'Zero-Defect Factory Gate QA',
+    ],
+  },
+  {
+    code: 'ASSURE-03',
+    title: 'ISO 19650 BIM & Lean Manufacturing',
+    badge: 'Factory-to-Site Precision',
+    summary:
+      'Bridging digital kit-of-parts standardisation with automotive-grade continuous improvement across steel, timber, and MEP pod facilities.',
+    standards: [
+      'ISO 19650 BIM LOD 400',
+      'ISO 9001 / 14001 Quality Control',
+      'Lean Six Sigma & OEE Balancing',
+    ],
+  },
+];
+
+export interface SeniorityTier {
+  code: string;
+  tier: string;
+  headline: string;
+  description: string;
+  sampleMandates: string[];
+}
+
+export const SENIORITY_TIERS: SeniorityTier[] = [
+  {
+    code: 'TIER-01',
+    tier: 'Senior Technical & Principal',
+    headline: 'Digital Thread, Certification & Production Engineering',
+    description:
+      'Hands-on technical leaders who lock kit-of-parts tolerances, lead CNC/BIM workflows, and manage continuous improvement on the shop floor.',
+    sampleMandates: [
+      'BIM / Revit LOD 400 Leads',
+      'Structural & Façade Engineers',
+      'R&D Certification Managers',
+      'Lean / CI & QA/QC Leads',
+    ],
+  },
+  {
+    code: 'TIER-02',
+    tier: 'Factory, DfMA & Project Directors',
+    headline: 'Operational Command From Factory Bay to Crane Hook',
+    description:
+      'Heads of function and operational directors owning plant throughput, multi-storey site installation, pre-construction feasibility, and supply chain resilience.',
+    sampleMandates: [
+      'Plant & Factory Directors',
+      'Heads of DfMA',
+      'Modular Project Directors',
+      'Pre-Construction & Supply Chain Heads',
+    ],
+  },
+  {
+    code: 'TIER-03',
+    tier: 'Executive & Board Search',
+    headline: 'Retained C-Suite & PE-Backed Platform Leadership',
+    description:
+      'Confidential, board-level retained search for Chief Executives, Managing Directors, COOs, and Commercial Directors scaling institutional offsite platforms.',
+    sampleMandates: [
+      'Managing Directors & CEOs',
+      'Chief Operating Officers',
+      'Commercial & Finance Directors',
+      'M&A / Growth Directors',
+    ],
+  },
+];
+
+export interface FaqItem {
+  code: string;
+  question: string;
+  answer: string;
+}
+
+export const FAQ_ITEMS: FaqItem[] = [
+  {
+    code: 'FAQ-01',
+    question: 'Which modular construction systems and MMC categories does Talent Partners cover?',
+    answer:
+      'We operate exclusively across Modern Methods of Construction—covering Category 1 volumetric steel and timber systems, Category 2 panelised LGS and closed-panel timber frames, Category 3/5 MEP utility pods and bathroom pods, and hybrid offsite platforms across residential, BTR, healthcare, education, commercial, and custodial sectors.',
+  },
+  {
+    code: 'FAQ-02',
+    question: 'Why do you not run a public jobs board like generalist construction agencies?',
+    answer:
+      'The offsite manufacturing leadership pool is compact and highly competitive. Senior Plant Directors, Heads of DfMA, and Commercial Directors rarely apply to public adverts. We operate through research-led, partner-delivered headhunting so both client expansion plans and candidate career moves remain strictly confidential.',
+  },
+  {
+    code: 'FAQ-03',
+    question: 'How does your "One Partner Per Modular Platform" exclusivity work?',
+    answer:
+      'When retained on a critical mandate, we enforce clear conflict-free off-limits agreements. We never headhunt from an active client partner, and we verify target competitor mapping with you in Stage 01 (Get Ready) before any outreach begins.',
+  },
+  {
+    code: 'FAQ-04',
+    question: 'How quickly can Talent Partners deliver a calibrated shortlist?',
+    answer:
+      'Following Stage 01 Brief Calibration, most Director and Senior Technical shortlists are delivered within 14 calendar days—complete with structured Executive Assessment Dossiers covering production metrics, DfMA fluency, and accreditation track record. Confidential C-Suite dual-track searches typically deliver within 14–18 days.',
+  },
+  {
+    code: 'FAQ-05',
+    question: 'Can you recruit Lean manufacturing leaders from automotive or aerospace into modular factories?',
+    answer:
+      'Yes. We actively bridge precision automotive, aerospace, and automated joinery talent into offsite construction—pairing their OEE and takt-time rigor with MMC-literate DfMA and commercial leadership so shop-floor discipline translates into profitable project delivery.',
+  },
+];
+
 

@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import type { KeyboardEvent } from 'react';
-import { ArrowUpRight, Check, Layers } from 'lucide-react';
+import { ArrowUpRight, Check, Layers, ShieldCheck } from 'lucide-react';
 import {
   SPECIALISM_TABS,
   type SpecialismId,
@@ -48,7 +48,7 @@ export function SpecialismsMatrix({
     <section
       id="specialisms"
       ref={ref}
-      className="py-20 sm:py-24 bg-blueprint-light border-b border-[#E2E8F0]"
+      className="py-20 sm:py-24 bg-[#F8F9FA] border-b border-[#E2E8F0]"
     >
       <div
         className={`max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal-base ${
@@ -202,11 +202,11 @@ export function SpecialismsMatrix({
                 </span>
               </div>
 
-              <div className="grid sm:grid-cols-2 gap-4">
+              <div className="grid sm:grid-cols-2 gap-px bg-[#E2E8F0] border border-[#E2E8F0] rounded-[2px] overflow-hidden">
                 {currentVertical.roles.map((role) => (
                   <div
                     key={role.mandateCode}
-                    className="bg-white border border-[#E2E8F0] hover:border-[#009DA5] p-5 modular-snap rounded-[2px] flex flex-col justify-between gap-4"
+                    className="bg-white hover:bg-[#F8F9FA]/70 p-5 transition-colors flex flex-col justify-between gap-4"
                   >
                     <div>
                       <div className="flex items-center justify-between gap-2 mb-2">
@@ -240,6 +240,37 @@ export function SpecialismsMatrix({
               </div>
             </div>
           </div>
+        </div>
+
+        {/* Full-Width Dark Executive & Board Search Callout Banner (Reference Style) */}
+        <div className="mt-6 bg-[#062B49] text-white border border-[#062B49] p-6 sm:p-8 rounded-[2px] flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div className="flex items-start gap-4 max-w-2xl">
+            <div className="w-11 h-11 bg-[#041D32] border border-white/15 flex items-center justify-center shrink-0 rounded-[2px]">
+              <ShieldCheck className="w-5 h-5 text-[#38C6CE]" aria-hidden="true" />
+            </div>
+            <div>
+              <span className="eyebrow-label text-[#38C6CE] block mb-1">
+                BOARDROOM &amp; PE-BACKED PLATFORM MANDATES
+              </span>
+              <h3 className="font-heading font-bold text-xl sm:text-2xl text-white">
+                Executive &amp; Director Search
+              </h3>
+              <p className="text-sm text-[#CBD5E1] mt-1 leading-relaxed">
+                Confidential retained search for Managing Directors, Chief
+                Operating Officers, Commercial Directors, and M&amp;A leads
+                scaling volumetric and panelised manufacturing groups.
+              </p>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => onBriefSpecialism('Executive & C-Suite')}
+            className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#009DA5] hover:bg-[#007A80] text-white text-xs font-semibold uppercase tracking-[0.12em] rounded-[2px] transition-colors cursor-pointer shrink-0"
+          >
+            <span>Commission Executive Search</span>
+            <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+          </button>
         </div>
       </div>
     </section>

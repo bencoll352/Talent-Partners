@@ -1,15 +1,21 @@
 import { useEffect, useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
+import { ExclusivityStrip } from './components/ExclusivityStrip';
+import { EditorialThesis } from './components/EditorialThesis';
 import { ModularAdvantage } from './components/ModularAdvantage';
 import { SectorShowcase } from './components/SectorShowcase';
 import { SpecialismsMatrix } from './components/SpecialismsMatrix';
-import { SearchMethodology } from './components/SearchMethodology';
 import {
   HiringEstimator,
   type EstimatorConsultationPayload,
 } from './components/HiringEstimator';
+import { AccreditationBand } from './components/AccreditationBand';
+import { SearchMethodology } from './components/SearchMethodology';
+import { SeniorityCoverage } from './components/SeniorityCoverage';
 import { InsightsSection } from './components/InsightsSection';
+import { FaqSection } from './components/FaqSection';
+import { PreFooterCta } from './components/PreFooterCta';
 import { Footer } from './components/Footer';
 import {
   ClientBriefModal,
@@ -84,18 +90,28 @@ export function App() {
 
       <Navbar
         activeSection={activeSection}
+        onSelectSpecialism={setActiveSpecialism}
         onOpenClientBrief={() => openClientBrief(null)}
         onOpenCandidateDrawer={openCandidateDrawer}
       />
 
       <main id="main-content" className="flex-1">
+        {/* Band 1: Full-Bleed Dark Navy Hero + Featured Volumetric Showcase */}
         <HeroSection
           onOpenClientBrief={() => openClientBrief(null)}
           onOpenCandidateDrawer={openCandidateDrawer}
         />
 
+        {/* Band 2: Principle 01 Exclusivity Strip */}
+        <ExclusivityStrip onCheckAvailability={() => openClientBrief(null)} />
+
+        {/* Band 3: Editorial Thesis Split */}
+        <EditorialThesis />
+
+        {/* Band 4: Modular Advantage + Hiring Challenge Diagnostic Table */}
         <ModularAdvantage />
 
+        {/* Band 5: Real-World Offsite Delivery Showcase + Build Lightbox */}
         <SectorShowcase
           onSelectSpecialism={setActiveSpecialism}
           onBriefProject={(verticalLabel, system) =>
@@ -103,6 +119,7 @@ export function App() {
           }
         />
 
+        {/* Band 6: 4-Vertical Specialisms Matrix + Executive Search Banner */}
         <SpecialismsMatrix
           activeTab={activeSpecialism}
           onSelectTab={setActiveSpecialism}
@@ -111,16 +128,35 @@ export function App() {
           }
         />
 
+        {/* Band 7: Dark Blueprint Talent Calibration Tool + Quick Capture */}
+        <HiringEstimator onLockConsultation={handleEstimatorConsultation} />
+
+        {/* Band 8: Regulatory & Technical Accreditation Assurance */}
+        <AccreditationBand />
+
+        {/* Band 9: 4-Stage Precision Search Methodology ("Get Ready: Get Set") */}
         <SearchMethodology onOpenClientBrief={() => openClientBrief(null)} />
 
-        <HiringEstimator
-          onLockConsultation={handleEstimatorConsultation}
+        {/* Band 10: Who We Place (Seniority Coverage + Passive Talent Callout) */}
+        <SeniorityCoverage
           onOpenCandidateDrawer={openCandidateDrawer}
+          onOpenClientBrief={() => openClientBrief(null)}
         />
 
+        {/* Band 11: Sector Intelligence Briefings */}
         <InsightsSection onOpenClientBrief={() => openClientBrief(null)} />
+
+        {/* Band 12: Frequently Asked Questions */}
+        <FaqSection />
+
+        {/* Band 13: Pre-Footer Precision Teal CTA Banner */}
+        <PreFooterCta
+          onOpenClientBrief={() => openClientBrief(null)}
+          onOpenCandidateDrawer={openCandidateDrawer}
+        />
       </main>
 
+      {/* Band 14: Deep Midnight Navy Footer */}
       <Footer
         onSelectSpecialism={setActiveSpecialism}
         onOpenClientBrief={() => openClientBrief(null)}

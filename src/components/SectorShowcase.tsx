@@ -38,7 +38,7 @@ export function SectorShowcase({
     <section
       id="delivery-showcase"
       ref={ref}
-      className="py-20 sm:py-24 bg-[#F8F9FA] border-b border-[#E2E8F0]"
+      className="py-20 sm:py-24 bg-white border-b border-[#E2E8F0]"
     >
       <div
         className={`max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal-base ${

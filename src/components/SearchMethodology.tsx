@@ -17,7 +17,7 @@ export function SearchMethodology({ onOpenClientBrief }: SearchMethodologyProps)
     <section
       id="methodology"
       ref={ref}
-      className="py-20 sm:py-24 bg-blueprint-dark text-white border-b border-[#041D32]"
+      className="py-20 sm:py-24 bg-blueprint-light text-[#062B49] border-b border-[#E2E8F0]"
     >
       <div
         className={`max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal-base ${
@@ -29,15 +29,15 @@ export function SearchMethodology({ onOpenClientBrief }: SearchMethodologyProps)
           <div className="max-w-2xl">
             <div className="flex items-center gap-3 mb-3">
               <span className="h-[2px] w-8 bg-[#009DA5]" aria-hidden="true" />
-              <span className="eyebrow-label text-[#38C6CE]">
+              <span className="eyebrow-label text-[#007A80]">
                 4-STAGE PRECISION SEARCH METHODOLOGY
               </span>
             </div>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-white leading-tight">
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#062B49] leading-tight">
               Get Ready: Get Set — Modular Assembly Sequence
             </h2>
           </div>
-          <p className="text-sm sm:text-base text-[#CBD5E1] max-w-md">
+          <p className="text-sm sm:text-base text-[#475569] max-w-md">
             Every search operates like a controlled manufacturing programme—clear
             freeze gates, documented tolerances, and zero guesswork.
           </p>
@@ -60,23 +60,25 @@ export function SearchMethodology({ onOpenClientBrief }: SearchMethodologyProps)
                 onClick={() => setActiveIndex(idx)}
                 className={`group relative text-left p-5 border-2 transition-all rounded-[2px] cursor-pointer ${
                   isActive
-                    ? 'bg-white text-[#062B49] border-[#009DA5] shadow-lg'
-                    : 'bg-[#041D32]/85 text-white border-white/15 hover:border-[#009DA5]/70'
+                    ? 'bg-[#062B49] text-white border-[#062B49] shadow-lg'
+                    : 'bg-white text-[#062B49] border-[#E2E8F0] hover:border-[#009DA5]'
                 }`}
               >
                 <div className="flex items-center justify-between gap-2 mb-3">
                   <span
                     className={`font-mono text-xs font-bold px-2 py-0.5 rounded-[2px] ${
                       isActive
-                        ? 'bg-[#062B49] text-[#38C6CE]'
-                        : 'bg-white/10 text-[#38C6CE]'
+                        ? 'bg-[#041D32] text-[#38C6CE]'
+                        : 'bg-[#F8F9FA] text-[#007A80] border border-[#E2E8F0]'
                     }`}
                   >
                     STAGE {stage.step}
                   </span>
                   <span
                     className={`text-[11px] font-mono ${
-                      isActive ? 'text-[#007A80] font-semibold' : 'text-[#CBD5E1]'
+                      isActive
+                        ? 'text-[#38C6CE] font-semibold'
+                        : 'text-[#7A828A]'
                     }`}
                   >
                     {stage.timeline}
@@ -85,7 +87,7 @@ export function SearchMethodology({ onOpenClientBrief }: SearchMethodologyProps)
 
                 <p
                   className={`eyebrow-label mb-1.5 ${
-                    isActive ? 'text-[#007A80]' : 'text-[#38C6CE]'
+                    isActive ? 'text-[#38C6CE]' : 'text-[#007A80]'
                   }`}
                 >
                   {stage.phaseTag}
@@ -93,7 +95,7 @@ export function SearchMethodology({ onOpenClientBrief }: SearchMethodologyProps)
 
                 <h3
                   className={`font-heading font-bold text-base leading-snug ${
-                    isActive ? 'text-[#062B49]' : 'text-white'
+                    isActive ? 'text-white' : 'text-[#062B49]'
                   }`}
                 >
                   {stage.title.replace(/^Get (Ready|Set) — /, '')}
@@ -102,7 +104,9 @@ export function SearchMethodology({ onOpenClientBrief }: SearchMethodologyProps)
                 {/* Interlocking bottom notch indicator */}
                 <div
                   className={`mt-4 h-[3px] w-full transition-colors ${
-                    isActive ? 'bg-[#009DA5]' : 'bg-white/10 group-hover:bg-[#009DA5]/50'
+                    isActive
+                      ? 'bg-[#009DA5]'
+                      : 'bg-[#E2E8F0] group-hover:bg-[#009DA5]/60'
                   }`}
                 />
               </button>
@@ -113,7 +117,7 @@ export function SearchMethodology({ onOpenClientBrief }: SearchMethodologyProps)
         {/* Interlocking Detail Module */}
         <div
           role="tabpanel"
-          className="mt-6 bg-white text-[#062B49] border-t-4 border-[#009DA5] p-6 sm:p-8 lg:p-10 rounded-[2px] shadow-xl"
+          className="mt-6 bg-white text-[#062B49] border border-[#E2E8F0] border-t-4 border-t-[#009DA5] p-6 sm:p-8 lg:p-10 rounded-[2px] shadow-sm"
         >
           <div className="grid lg:grid-cols-12 gap-8 items-start">
             {/* Left Stage Summary */}
