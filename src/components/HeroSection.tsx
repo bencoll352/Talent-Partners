@@ -57,9 +57,9 @@ export function HeroSection({
                 <span className="font-semibold text-white">
                   Get Ready: Get Set.
                 </span>{' '}
-                We connect leading volumetric manufacturers, panelised
-                specialists, and MMC developers with the C-suite, DfMA, and
-                factory leadership driving offsite delivery.
+                From Modular Site Managers, Installation Managers, PMs,
+                Planners, and QSs to Heads of DfMA, Factory Directors, and
+                C-Suite—we cover every specialist role driving offsite delivery.
               </p>
             </div>
 
@@ -282,34 +282,34 @@ export function HeroSection({
                       <ul className="space-y-2.5 text-xs text-[#E2E8F0]">
                         <li className="flex items-start justify-between gap-2 pb-2 border-b border-white/10">
                           <span className="font-semibold text-white">
-                            01. Board &amp; Commercial
+                            01. Site &amp; Installation
                           </span>
                           <span className="text-[#CBD5E1] text-right">
-                            MD, COO, Commercial, M&amp;A
+                            Site Mgr, BPSS/SC, Install, PM, M&amp;E
                           </span>
                         </li>
                         <li className="flex items-start justify-between gap-2 pb-2 border-b border-white/10">
                           <span className="font-semibold text-white">
-                            02. Pre-Con &amp; DfMA
+                            02. Design, DfMA &amp; Planning
                           </span>
                           <span className="text-[#CBD5E1] text-right">
-                            Head of DfMA, BIM LOD 400, R&amp;D
+                            Design Mgr, Planner, DfMA, BIM
                           </span>
                         </li>
                         <li className="flex items-start justify-between gap-2 pb-2 border-b border-white/10">
                           <span className="font-semibold text-white">
-                            03. Factory Operations
+                            03. Factory &amp; Logistics
                           </span>
                           <span className="text-[#CBD5E1] text-right">
-                            Plant Director, Lean, QA/QC
+                            Plant Director, Logistics, QA/QC
                           </span>
                         </li>
                         <li className="flex items-start justify-between gap-2">
                           <span className="font-semibold text-white">
-                            04. Site &amp; Turnkey
+                            04. Commercial &amp; Board
                           </span>
                           <span className="text-[#CBD5E1] text-right">
-                            Project Director, Crane, MEP Pods
+                            Contracts Mgr, QS, Commercial Dir, MD
                           </span>
                         </li>
                       </ul>

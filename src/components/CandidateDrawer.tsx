@@ -267,7 +267,7 @@ export function CandidateDrawer({ isOpen, onClose }: CandidateDrawerProps) {
                   type="text"
                   value={currentRole}
                   onChange={(e) => setCurrentRole(e.target.value)}
-                  placeholder="e.g. Head of DfMA / Plant Director"
+                  placeholder="e.g. Modular Site Manager, PM, Design Manager, QS, or Plant Director"
                   className="w-full px-3.5 py-2.5 text-sm border border-[#E2E8F0] focus:border-[#009DA5] focus:outline-none rounded-[2px]"
                 />
                 {errors.currentRole && (

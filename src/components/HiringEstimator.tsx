@@ -32,7 +32,8 @@ interface HiringEstimatorProps {
 const SENIORITY_OPTIONS: SeniorityOption[] = [
   'C-Suite',
   'Director',
-  'Senior Technical',
+  'Project & Site Mgmt',
+  'Design, QS & Planning',
 ];
 
 const SYSTEM_OPTIONS: ConstructionSystemOption[] = [
@@ -142,9 +143,9 @@ export function HiringEstimator({ onLockConsultation }: HiringEstimatorProps) {
               {/* Control 1: Role Seniority */}
               <fieldset>
                 <legend className="text-xs font-bold uppercase tracking-[0.12em] text-[#E2E8F0] mb-3">
-                  01. Role Seniority
+                  01. Role Tier / Function
                 </legend>
-                <div className="grid sm:grid-cols-3 gap-2.5">
+                <div className="grid sm:grid-cols-2 gap-2.5">
                   {SENIORITY_OPTIONS.map((option) => {
                     const selected = seniority === option;
                     return (

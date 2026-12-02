@@ -4,7 +4,11 @@ export type SpecialismId =
   | 'manufacturing'
   | 'site-delivery';
 
-export type SeniorityOption = 'C-Suite' | 'Director' | 'Senior Technical';
+export type SeniorityOption =
+  | 'C-Suite'
+  | 'Director'
+  | 'Project & Site Mgmt'
+  | 'Design, QS & Planning';
 
 export type ConstructionSystemOption =
   | 'Volumetric Steel'
@@ -161,28 +165,254 @@ export interface SpecialismVertical {
 
 export const SPECIALISM_TABS: SpecialismVertical[] = [
   {
-    id: 'executive',
+    id: 'site-delivery',
     code: 'VERT-01',
-    label: 'Executive & C-Suite',
-    shortLabel: 'Executive & C-Suite',
-    headline: 'Boardroom & P&L Leadership Built for Capital-Intensive Offsite Scale',
+    label: 'Site Delivery, M&E & Turnkey Projects',
+    shortLabel: 'Site, M&E & Delivery',
+    headline:
+      'From Modular Site & Installation Managers to Security-Cleared & Turnkey Leads',
     summary:
-      'We partner with PE-backed modular platforms, Tier-1 offsite divisions, and venture-funded MMC innovators to appoint executives who balance fixed factory overheads with predictable order-book conversion.',
+      'We supply permanent and interim/contract delivery specialists who take modular units from factory gate through cranage, M&E integration, snagging, and turnkey handover—including BPSS and SC-cleared personnel for defence, custodial, and healthcare estates.',
     capabilities: [
-      'Factory P&L & Working Capital Stewardship',
-      'Institutional Fundraise & M&A Integration',
-      'Long-Term Pipeline & Framework Contracting',
-      'Board-Level Turnaround & Throughput Scaling',
+      'Modular & Senior Site Management (Perm & Contract)',
+      'Crane Lift Plans & Rapid Installation Sequencing',
+      'Security-Cleared Site Teams (BPSS / SC / MoD / MoJ)',
+      'On-Site M&E Integration, Commissioning & Handover',
     ],
-    systems: ['Cat 1 Volumetric', 'Cat 2 Panelised', 'Hybrid Platforms'],
+    systems: ['Cat 1 Volumetric', 'Cat 2 Panelised', 'Turnkey & Secure Sites'],
     roles: [
+      {
+        title: 'Modular Site Manager & Senior Site Manager',
+        mandateCode: 'SITE-SM',
+        scope:
+          'Running daily site logistics, groundworks/podium interfaces, module landing, and internal finishing trades from mobilisation to PC.',
+        competencies: ['SMSTS / CSCS Black', 'Podium & Slab Sign-Off', 'Perm & Interim'],
+        typicalPackage: '£60k – £85k / £350–£475 Day Rate',
+      },
+      {
+        title: 'Project Manager (PM)',
+        mandateCode: 'SITE-PM',
+        scope:
+          'Owning programme delivery, subcontractor coordination, factory call-offs, and client reporting across multi-million-pound modular schemes.',
+        competencies: ['Factory-to-Site Sync', 'JCT / NEC Delivery', 'Multi-Unit Builds'],
+        typicalPackage: '£70k – £98k / £425–£550 Day Rate',
+      },
+      {
+        title: 'Installation & Crane Manager',
+        mandateCode: 'SITE-INST',
+        scope:
+          'Directing Appointed Person lift plans, abnormal-load deliveries, slinging teams, and 8–14 module-per-day safe craning sequences.',
+        competencies: ['CPCS Appointed Person', 'JIT Traffic & Haulage', 'Sub-mm Tolerance'],
+        typicalPackage: '£68k – £95k / £400–£525 Day Rate',
+      },
+      {
+        title: 'M&E Manager',
+        mandateCode: 'SITE-ME',
+        scope:
+          'Bridging pre-commissioned bathroom/utility pods and service corridors with site plant rooms, risers, testing, and Building Regs sign-off.',
+        competencies: ['Pod-to-Riser Stitch', 'HVAC & Plant Commissioning', 'NICEIC / Gas Safe'],
+        typicalPackage: '£72k – £98k / £425–£550 Day Rate',
+      },
+      {
+        title: 'Security-Cleared Site Manager (BPSS / SC)',
+        mandateCode: 'SITE-SEC',
+        scope:
+          'Managing live custodial (MoJ), defence (MoD), border, and critical national infrastructure modular builds under strict airlock and vetting controls.',
+        competencies: ['Active BPSS / SC', 'Live Secure Estates', 'Zero-Incident H&S'],
+        typicalPackage: '£70k – £95k / £425–£550 Day Rate',
+      },
+      {
+        title: 'Modular Project Director',
+        mandateCode: 'SITE-PD',
+        scope:
+          'Accountable for regional portfolios or flagship residential, education, and hospital turnkey modular programmes from ECI to final account.',
+        competencies: ['Portfolio Leadership', 'Tier-1 Client Interface', 'Margin & Programme'],
+        typicalPackage: '£115k – £160k + Package',
+      },
+    ],
+  },
+  {
+    id: 'dfma',
+    code: 'VERT-02',
+    label: 'DfMA, Design & Planning',
+    shortLabel: 'Design, DfMA & Planning',
+    headline:
+      'Design Managers, Project Planners, BIM Leads & Certified Offsite Engineering',
+    summary:
+      'Offsite programmes succeed when design freeze, planning logic, and manufacturing drawings lock early. We recruit Design Managers, Asta/P6 Planners, Heads of DfMA, and Structural Leads across permanent and project-based engagements.',
+    capabilities: [
+      'RIBA Stage 2–5 Design Management & Freeze Gates',
+      'Integrated Factory-to-Site Planning (Asta / P6)',
+      'Parametric Kit-of-Parts & Revit LOD 400 Automation',
+      'Fire, Acoustic & BOPAS / NHBC Accepts Testing',
+    ],
+    systems: ['Asta / Primavera P6', 'BIM LOD 400', 'Steel & Timber'],
+    roles: [
+      {
+        title: 'Design Manager',
+        mandateCode: 'DFMA-DM',
+        scope:
+          'Coordinating external architects, structural consultants, and in-house CAD technicians to lock manufacturing information ahead of line entry.',
+        competencies: ['RIBA 2–4 Freeze', 'Consultant Coordination', 'Perm & Contract'],
+        typicalPackage: '£70k – £95k / £425–£525 Day Rate',
+      },
+      {
+        title: 'Project Planner (Asta / P6)',
+        mandateCode: 'DFMA-PLN',
+        scope:
+          'Building integrated tender, factory slot, haulage, cranage, and site-fit programmes that balance plant capacity with live site milestones.',
+        competencies: ['Asta Powerproject / P6', 'Takt & Crane Logic', 'Delay & EOT Analysis'],
+        typicalPackage: '£75k – £105k / £450–£575 Day Rate',
+      },
+      {
+        title: 'Head of DfMA',
+        mandateCode: 'DFMA-HD',
+        scope:
+          'Owning the standardised modular product platform, reducing part counts, and enforcing manufacturing-first engineering standards.',
+        competencies: ['Kit-of-Parts Strategy', 'Value Engineering', 'CAD-to-CAM Workflows'],
+        typicalPackage: '£110k – £150k + Bonus',
+      },
+      {
+        title: 'BIM / Revit Lead',
+        mandateCode: 'DFMA-BIM',
+        scope:
+          'Deploying automated Revit, Tekla, and Vertex BD models that output direct CNC machine files, BOM accuracy, and clash-free MEP routing.',
+        competencies: ['LOD 400 Automation', 'BOM Extraction', 'ISO 19650 Compliance'],
+        typicalPackage: '£68k – £98k + Benefits',
+      },
+      {
+        title: 'Structural & Façade Engineer',
+        mandateCode: 'DFMA-STR',
+        scope:
+          'Engineering multi-storey volumetric stacking, diaphragm action, lifting lugs, and factory-fitted unitised rainscreen cladding systems.',
+        competencies: ['High-Rise Volumetric', 'Transit & Lifting Loads', 'Fire & Thermal'],
+        typicalPackage: '£75k – £110k + Benefits',
+      },
+      {
+        title: 'R&D Certification Manager',
+        mandateCode: 'DFMA-RND',
+        scope:
+          'Managing full-scale fire, acoustic, and structural testing programmes to maintain BOPAS, KIWA, BBA, and NHBC Accepts accreditation.',
+        competencies: ['NHBC / BOPAS Audits', 'BS EN Fire Testing', 'Technical Dossiers'],
+        typicalPackage: '£80k – £115k + Package',
+      },
+    ],
+  },
+  {
+    id: 'manufacturing',
+    code: 'VERT-03',
+    label: 'Manufacturing, Factory & Logistics',
+    shortLabel: 'Factory & Logistics',
+    headline:
+      'Plant Directors, Production Leads, QA/QC & Abnormal-Load Logistics Control',
+    summary:
+      'From shop-floor station leadership and continuous improvement to factory-to-site transport and haulage, we place operational specialists who hit weekly module dispatch targets without compromising quality.',
+    capabilities: [
+      'Moving-Line & Static-Bay Takt Optimisation',
+      'Factory-to-Site Haulage & Abnormal-Load Logistics',
+      'Robotic Framing & CNC Line Commissioning',
+      'Zero-Defect Factory Gate QA/QC Regimes',
+    ],
+    systems: ['Automated Lines', 'Lean Production', 'JIT Logistics'],
+    roles: [
+      {
+        title: 'Plant & Factory Director',
+        mandateCode: 'MFG-PLT',
+        scope:
+          'Directing 100,000–350,000 sq ft offsite facilities, leading 150–400 multi-skilled operatives, and hitting weekly bay dispatch schedules.',
+        competencies: ['Throughput Scaling', 'Capex & Automation', 'Shift Architecture'],
+        typicalPackage: '£115k – £165k + Bonus',
+      },
+      {
+        title: 'Logistics Manager',
+        mandateCode: 'MFG-LOG',
+        scope:
+          'Managing abnormal-load permits, fleet/low-loader scheduling, police escorts, marshalling yards, and just-in-time hook-to-truck sequencing.',
+        competencies: ['STGO / Abnormal Loads', 'FORS / CLOCS Fleet', 'JIT Site Call-Offs'],
+        typicalPackage: '£58k – £82k + Package',
+      },
+      {
+        title: 'Production & Shift Manager',
+        mandateCode: 'MFG-PRD',
+        scope:
+          'Leading daily assembly stations across framing, 1st/2nd fix MEP, drylining, and external cladding to keep takt time on beat.',
+        competencies: ['Station Balancing', 'Multi-Trade Supervision', 'Daily Takt Targets'],
+        typicalPackage: '£55k – £78k + Benefits',
+      },
+      {
+        title: 'Lean / Continuous Improvement Lead',
+        mandateCode: 'MFG-LEAN',
+        scope:
+          'Eliminating bay bottlenecks, reducing non-value-added material handling, and instilling 5S visual management on the factory floor.',
+        competencies: ['Value Stream Mapping', 'OEE & Takt Balancing', 'Kaizen Delivery'],
+        typicalPackage: '£70k – £100k + Benefits',
+      },
+      {
+        title: 'Supply Chain & Procurement Head',
+        mandateCode: 'MFG-SUP',
+        scope:
+          'Securing frame-steel coil, structural timber, MEP pods, and finishes agreements aligned to rolling factory build schedules.',
+        competencies: ['JIT Call-Offs', 'Commodity Hedging', 'Supplier Quality'],
+        typicalPackage: '£85k – £130k + Package',
+      },
+      {
+        title: 'QA/QC Manager',
+        mandateCode: 'MFG-QA',
+        scope:
+          'Enforcing digital golden-thread inspection gates at every bay so modules leave the factory snag-free and Building Safety Act compliant.',
+        competencies: ['Golden Thread QA', 'ISO 9001 / 14001', 'Sign-Off Protocols'],
+        typicalPackage: '£65k – £90k + Benefits',
+      },
+    ],
+  },
+  {
+    id: 'executive',
+    code: 'VERT-04',
+    label: 'Executive, Commercial & Contracts',
+    shortLabel: 'Commercial & Exec',
+    headline:
+      'Contracts Managers, Quantity Surveyors, Commercial Directors & Board Search',
+    summary:
+      'Whether you need an experienced Modular Contracts Manager or Senior QS on a live build, or a Managing Director to scale a national manufacturing platform, we cover every commercial and boardroom mandate.',
+    capabilities: [
+      'Contracts Management & Multi-Site Portfolio Control',
+      'Modular Quantity Surveying, Valuations & Cost Control',
+      'BOPAS / NHBC Accepts & Offsite Vesting Cash-Flow',
+      'Board-Level P&L, M&A & Institutional Growth',
+    ],
+    systems: ['JCT & NEC Offsite', 'BOPAS / Vesting', 'Board Governance'],
+    roles: [
+      {
+        title: 'Contracts Manager',
+        mandateCode: 'EXEC-CM',
+        scope:
+          'Overseeing multiple live modular sites simultaneously—managing PMs, Site Managers, client progress meetings, commercial risk, and H&S.',
+        competencies: ['Multi-Site Oversight', 'Client & Subcontract Control', 'Programme Recovery'],
+        typicalPackage: '£85k – £115k + Car / Bonus',
+      },
+      {
+        title: 'Quantity Surveyor (QS & Senior QS)',
+        mandateCode: 'EXEC-QS',
+        scope:
+          'Managing factory-and-site cost reporting, procurement packages, offsite vesting valuations, variations, and final accounts.',
+        competencies: ['Offsite Valuations', 'Subcontract Procurement', 'Perm & Contract'],
+        typicalPackage: '£60k – £92k / £375–£490 Day Rate',
+      },
+      {
+        title: 'Commercial Director',
+        mandateCode: 'EXEC-COM',
+        scope:
+          'Structuring offsite-aligned contracts, factory vesting schedules, NHBC Accepts / BOPAS bankability, and Tier-1 framework bids.',
+        competencies: ['Offsite Cash-Flow', 'BOPAS / Warranty Risk', 'Framework Bidding'],
+        typicalPackage: '£140k – £205k + Package',
+      },
       {
         title: 'Managing Director',
         mandateCode: 'EXEC-MD',
         scope:
           'Full P&L accountability across multi-line manufacturing facilities, commercial pipeline conversion, and institutional investor reporting.',
         competencies: ['Order-Book Balancing', 'PE / Board Governance', 'Margin Protection'],
-        typicalPackage: '£180k – £260k + Equity / LTIP',
+        typicalPackage: '£175k – £260k + Equity / LTIP',
       },
       {
         title: 'Chief Operating Officer',
@@ -190,15 +420,7 @@ export const SPECIALISM_TABS: SpecialismVertical[] = [
         scope:
           'Synchronising factory throughput, engineering design freeze, supply chain resilience, and on-site cranage & handover schedules.',
         competencies: ['Factory-to-Site Sync', 'Multi-Shift Scaling', 'Capex Deployment'],
-        typicalPackage: '£165k – £235k + Bonus',
-      },
-      {
-        title: 'Commercial Director',
-        mandateCode: 'EXEC-COM',
-        scope:
-          'Structuring offsite-aligned contracts, factory vesting schedules, NHBC Accepts / BOPAS bankability, and Tier-1 framework bids.',
-        competencies: ['Offsite Cash-Flow', 'BOPAS / Warranty Risk', 'JCT & NEC Offsite'],
-        typicalPackage: '£150k – £210k + Package',
+        typicalPackage: '£160k – £235k + Bonus',
       },
       {
         title: 'M&A / Growth Director',
@@ -206,157 +428,7 @@ export const SPECIALISM_TABS: SpecialismVertical[] = [
         scope:
           'Leading bolt-on acquisitions across LGS, timber, and MEP pod supply chains while securing public-sector & build-to-rent frameworks.',
         competencies: ['Platform Expansion', 'BTR / Healthcare Growth', 'JV Structuring'],
-        typicalPackage: '£145k – £195k + Carry',
-      },
-    ],
-  },
-  {
-    id: 'dfma',
-    code: 'VERT-02',
-    label: 'DfMA, Design & Engineering',
-    shortLabel: 'DfMA & Engineering',
-    headline: 'Digital Thread, Kit-of-Parts Architecture & Accredited Technical Rigor',
-    summary:
-      'Offsite margins are won or lost before a single CNC machine runs. We headhunt technical leaders who translate architectural intent into repeatable, tolerance-locked manufacturing kits.',
-    capabilities: [
-      'Parametric Kit-of-Parts & Standardisation',
-      'RIBA Stage 2–4 Design Freeze Governance',
-      'Fire, Acoustic & Structural Testing (BS/EN)',
-      'PLM-to-CNC & Revit-to-Factory Workflows',
-    ],
-    systems: ['BIM LOD 400', 'LGS & Hot-Rolled', 'CLT & Glulam'],
-    roles: [
-      {
-        title: 'Head of DfMA',
-        mandateCode: 'DFMA-HD',
-        scope:
-          'Owning the standardised modular product platform, reducing part counts, and enforcing strict design-freeze gates ahead of production.',
-        competencies: ['Kit-of-Parts Strategy', 'Value Engineering', 'Manufacturing Tolls'],
-        typicalPackage: '£115k – £155k + Bonus',
-      },
-      {
-        title: 'BIM / Revit Leads',
-        mandateCode: 'DFMA-BIM',
-        scope:
-          'Deploying automated Revit, Tekla, and Vertex BD models that drive direct machine files, BOM accuracy, and zero-clash MEP routing.',
-        competencies: ['LOD 400 Automation', 'BOM Extraction', 'ISO 19650 Compliance'],
-        typicalPackage: '£75k – £105k + Benefits',
-      },
-      {
-        title: 'Structural & Façade Engineers',
-        mandateCode: 'DFMA-STR',
-        scope:
-          'Engineering multi-storey volumetric stacking, diaphragm action, crane lifting lugs, and factory-fitted unitised rainscreen systems.',
-        competencies: ['High-Rise Volumetric', 'Lifting & Transit Loads', 'Fire & Thermal'],
-        typicalPackage: '£80k – £115k + Benefits',
-      },
-      {
-        title: 'R&D Certification Managers',
-        mandateCode: 'DFMA-RND',
-        scope:
-          'Managing full-scale fire, acoustic, and structural test programmes to secure BOPAS, KIWA, BBA, and NHBC Accepts system sign-off.',
-        competencies: ['NHBC / BOPAS Audits', 'BS EN Fire Testing', 'Technical Dossiers'],
-        typicalPackage: '£85k – £120k + Package',
-      },
-    ],
-  },
-  {
-    id: 'manufacturing',
-    code: 'VERT-03',
-    label: 'Manufacturing & Factory Ops',
-    shortLabel: 'Manufacturing & Ops',
-    headline: 'Automotive-Grade Takt Discipline Inside High-Output Modular Facilities',
-    summary:
-      'We bridge precision manufacturing (automotive, aerospace, automated joinery) and offsite construction—placing operational leaders who elevate OEE, quality consistency, and shift productivity.',
-    capabilities: [
-      'Moving-Line & Static-Bay Takt Optimisation',
-      'Robotic Framing & CNC Line Commissioning',
-      'Just-in-Time Offsite Supply Chain Control',
-      'Zero-Defect Factory Gate QA/QC Regimes',
-    ],
-    systems: ['Automated Lines', 'Lean Production', 'QA/QC Gates'],
-    roles: [
-      {
-        title: 'Plant & Factory Directors',
-        mandateCode: 'MFG-PLT',
-        scope:
-          'Directing 100,000–350,000 sq ft offsite plants, managing 150–400 multi-skilled operatives, and hitting weekly module dispatch targets.',
-        competencies: ['Throughput Scaling', 'Capex & Automation', 'Shift Architecture'],
-        typicalPackage: '£120k – £165k + Bonus',
-      },
-      {
-        title: 'Lean / Continuous Improvement Leads',
-        mandateCode: 'MFG-LEAN',
-        scope:
-          'Eliminating station bottlenecks, reducing non-value-added material handling, and instilling 5S visual management on the shop floor.',
-        competencies: ['Value Stream Mapping', 'OEE & Takt Balancing', 'Kaizen Delivery'],
-        typicalPackage: '£75k – £105k + Benefits',
-      },
-      {
-        title: 'Supply Chain & Procurement Heads',
-        mandateCode: 'MFG-SUP',
-        scope:
-          'Securing single-source and dual-source agreements for steel coil, structural timber, MEP components, and factory-delivered finishes.',
-        competencies: ['JIT Call-Offs', 'Commodity Hedging', 'Supplier Quality'],
-        typicalPackage: '£95k – £135k + Package',
-      },
-      {
-        title: 'QA/QC Managers',
-        mandateCode: 'MFG-QA',
-        scope:
-          'Enforcing digital golden-thread inspection gates at every bay so modules leave the factory snag-free and Building Safety Act compliant.',
-        competencies: ['Golden Thread QA', 'ISO 9001 / 14001', 'Sign-Off Protocols'],
-        typicalPackage: '£70k – £95k + Benefits',
-      },
-    ],
-  },
-  {
-    id: 'site-delivery',
-    code: 'VERT-04',
-    label: 'Site Delivery & Turnkey Projects',
-    shortLabel: 'Site & Turnkey',
-    headline: 'High-Precision Cranage, MEP Integration & Rapid On-Site Assembly',
-    summary:
-      'Factory speed means nothing if foundations, cranage sequences, and riser connections slip. We recruit site and pre-construction leaders fluent in just-in-time volumetric assembly.',
-    capabilities: [
-      'Just-in-Time Haulage & Crane Lift Planning',
-      'Sub-Millimetre Podium & Foundation Interface',
-      'Rapid Vertical Riser & MEP Plug-and-Play',
-      'Early Contractor Involvement (ECI) & Logistics',
-    ],
-    systems: ['Heavy Cranage', 'Turnkey Delivery', 'MEP Integration'],
-    roles: [
-      {
-        title: 'Modular Project Directors',
-        mandateCode: 'SITE-PD',
-        scope:
-          'Leading multi-million-pound residential, healthcare, education, and custodial turnkey builds from enabling works to final commissioning.',
-        competencies: ['Factory-Site Sync', 'Tier-1 Interface', 'Turnkey Handover'],
-        typicalPackage: '£125k – £165k + Package',
-      },
-      {
-        title: 'Crane & Installation Managers',
-        mandateCode: 'SITE-CRN',
-        scope:
-          'Orchestrating Appointed Person lift plans, abnormal-load road movements, and 8–14 module-per-day safe installation sequences.',
-        competencies: ['CPCS Appointed Person', 'JIT Traffic Plans', 'Tolerance Sign-Off'],
-        typicalPackage: '£80k – £110k + Allowance',
-      },
-      {
-        title: 'MEP Offsite Integration Leads',
-        mandateCode: 'SITE-MEP',
-        scope:
-          'Bridging factory-fitted bathroom/utility pods and horizontal service corridors with on-site plant rooms, testing, and commissioning.',
-        competencies: ['Pre-Commissioning', 'Pod-to-Riser Stitch', 'M&E Compliance'],
-        typicalPackage: '£85k – £120k + Benefits',
-      },
-      {
-        title: 'Pre-Construction Directors',
-        mandateCode: 'SITE-PRE',
-        scope:
-          'Qualifying site constraints early, de-risking groundworks and podium interfaces, and locking commercial programmes before manufacture.',
-        competencies: ['ECI Leadership', 'Logistics Feasibility', 'Bid Conversion'],
-        typicalPackage: '£125k – £160k + Bonus',
+        typicalPackage: '£140k – £195k + Carry',
       },
     ],
   },
@@ -459,22 +531,26 @@ export function calculateEstimatorResult(
     'Volumetric Steel': {
       'C-Suite': '45–60 Tier-1/2 Executives Mapped',
       Director: '85–110 Senior Leaders Mapped',
-      'Senior Technical': '140+ Verified Specialists',
+      'Project & Site Mgmt': '190+ Verified Site, PM & Install Leads',
+      'Design, QS & Planning': '160+ Design, QS & Planner Specialists',
     },
     'CLT & Timber': {
       'C-Suite': '35–50 Mass & Timber Execs Mapped',
       Director: '65–90 Operations & Tech Directors',
-      'Senior Technical': '115+ CNC & Timber Specialists',
+      'Project & Site Mgmt': '140+ Timber Site & Install Managers',
+      'Design, QS & Planning': '125+ Timber Design, QS & CNC Leads',
     },
     'Panelised LGS': {
       'C-Suite': '40–55 Framing & MMC Execs Mapped',
       Director: '75–100 Commercial & Ops Leaders',
-      'Senior Technical': '130+ Frame & DfMA Leads',
+      'Project & Site Mgmt': '165+ LGS Site, Crane & PM Leads',
+      'Design, QS & Planning': '145+ Frame Design, QS & Planners',
     },
     'MEP Pods': {
       'C-Suite': '30–45 Offsite MEP Execs Mapped',
       Director: '60–85 Integration & Plant Directors',
-      'Senior Technical': '105+ BIM & M&E Pod Specialists',
+      'Project & Site Mgmt': '130+ M&E, Logistics & Install Leads',
+      'Design, QS & Planning': '115+ BIM, Design & M&E QS Specialists',
     },
   };
 
@@ -490,8 +566,16 @@ export function calculateEstimatorResult(
   };
 
   let searchModel = 'Retained Executive Search';
-  if (seniority === 'Senior Technical' && urgency !== 'Confidential Replacement') {
-    searchModel = 'Dedicated Technical Sprint (Fixed-Milestone)';
+  if (
+    (seniority === 'Project & Site Mgmt' || seniority === 'Design, QS & Planning') &&
+    urgency === 'Project Mobilisation'
+  ) {
+    searchModel = 'Rapid Site & Project Mobilisation (Perm / Interim)';
+  } else if (
+    (seniority === 'Project & Site Mgmt' || seniority === 'Design, QS & Planning') &&
+    urgency !== 'Confidential Replacement'
+  ) {
+    searchModel = 'Dedicated Technical & Delivery Sprint';
   } else if (urgency === 'Factory Scale-Up' && seniority !== 'C-Suite') {
     searchModel = 'Multi-Hire Campaign Architecture';
   } else if (urgency === 'Confidential Replacement') {
@@ -501,8 +585,13 @@ export function calculateEstimatorResult(
   let shortlistTimeline = '14 Calendar Days';
   if (seniority === 'C-Suite' && urgency === 'Confidential Replacement') {
     shortlistTimeline = '14–18 Calendar Days (NDA Dual-Track)';
-  } else if (urgency === 'Project Mobilisation' && seniority === 'Senior Technical') {
-    shortlistTimeline = '10–12 Calendar Days (Rapid Mobilisation)';
+  } else if (
+    urgency === 'Project Mobilisation' &&
+    (seniority === 'Project & Site Mgmt' || seniority === 'Design, QS & Planning')
+  ) {
+    shortlistTimeline = '5–10 Calendar Days (Mobilisation Ready)';
+  } else if (seniority === 'Project & Site Mgmt' || seniority === 'Design, QS & Planning') {
+    shortlistTimeline = '7–12 Calendar Days (Vetted Shortlist)';
   } else if (urgency === 'Factory Scale-Up') {
     shortlistTimeline = '14 Days First Wave + Rolling Cohort';
   }
@@ -512,14 +601,16 @@ export function calculateEstimatorResult(
       ? 'Board-Level P&L Audit + Investor/PE Referencing + 90-Day Retention SLA'
       : seniority === 'Director'
         ? 'Operational Throughput Audit + BOPAS/Commercial Vetting + Competency Dossier'
-        : 'BIM/DfMA Technical Screen + Factory-Floor Walkthrough Assessment';
+        : seniority === 'Project & Site Mgmt'
+          ? 'SMSTS/CPCS/SC Clearance Check + Modular Crane & Turnkey Track Record'
+          : 'Asta/P6, Revit LOD 400 or Offsite Valuation Audit + Design-Freeze Vetting';
 
   const recommendedFirstStep =
     urgency === 'Confidential Replacement'
       ? '45-minute partner NDA briefing to lock target exclusions before discreet outreach.'
       : urgency === 'Factory Scale-Up'
         ? 'Facility capacity & shift-structure calibration call to sequence hiring waves.'
-        : 'RIBA stage & crane-date reverse-schedule review to lock immediate shortlist targets.';
+        : 'Site start date, clearance level (BPSS/SC), and crane-programme review to lock immediate shortlists.';
 
   const scarcityRating: 'High' | 'Very High' | 'Critical' =
     seniority === 'C-Suite'
@@ -628,9 +719,9 @@ export const PROJECT_SHOWCASE: ProjectShowcaseItem[] = [
       'Finished single-storey volumetric modular building with anthracite fascia, full-height glazing, and vertical timber cladding',
     summary:
       'Precision factory-finished architectural module incorporating unitised structural glazing, standing-seam dark cladding, and vertical timber rainscreen—delivered snag-free for commercial and hospitality deployment.',
-    placedRoles: ['Head of DfMA', 'Façade Engineer', 'Plant Director'],
+    placedRoles: ['Design Manager', 'Head of DfMA', 'Plant & Factory Director'],
     specialismId: 'dfma',
-    specialismLabel: 'DfMA, Design & Engineering',
+    specialismLabel: 'DfMA, Design & Planning',
     briefSystem: 'Volumetric Steel',
   },
   {
@@ -645,12 +736,12 @@ export const PROJECT_SHOWCASE: ProjectShowcaseItem[] = [
     summary:
       'Two-storey stacked volumetric commercial and logistics headquarters engineered with factory-integrated MEP plant, acoustic compartmentation, and rapid multi-module crane assembly.',
     placedRoles: [
-      'Modular Project Director',
-      'Structural Engineer',
-      'MEP Offsite Integration Lead',
+      'Project Manager (PM)',
+      'Modular Site Manager',
+      'M&E Manager',
     ],
     specialismId: 'site-delivery',
-    specialismLabel: 'Site Delivery & Turnkey Projects',
+    specialismLabel: 'Site Delivery, M&E & Turnkey Projects',
     briefSystem: 'Volumetric Steel',
   },
   {
@@ -665,12 +756,12 @@ export const PROJECT_SHOWCASE: ProjectShowcaseItem[] = [
     summary:
       'Turnkey single-storey modular facility installed onto prepared groundworks with pre-commissioned utilities, compliant DDA access ramp, and immediate operational handover.',
     placedRoles: [
-      'Crane & Installation Manager',
-      'Pre-Construction Director',
+      'Installation & Crane Manager',
+      'Logistics Manager',
       'QA/QC Manager',
     ],
     specialismId: 'manufacturing',
-    specialismLabel: 'Manufacturing & Factory Ops',
+    specialismLabel: 'Manufacturing, Factory & Logistics',
     briefSystem: 'Volumetric Steel',
   },
 ];
@@ -742,13 +833,13 @@ export const ACCREDITATION_PILLARS: AccreditationPillar[] = [
   },
   {
     code: 'ASSURE-02',
-    title: 'Building Safety Act & Golden Thread',
-    badge: 'Gateway 2 & 3 Rigor',
+    title: 'Building Safety Act & Security-Cleared Sites',
+    badge: 'BPSS / SC & Gateway 2/3',
     summary:
-      'Every senior engineering, QA/QC, and project appointment is screened for digital golden-thread compliance and full-scale fire/acoustic testing.',
+      'Every site, engineering, and QA appointment is screened for digital golden-thread compliance, fire/acoustic sign-off, and BPSS/SC vetting for secure estates.',
     standards: [
-      'HRB Gateway 2 / 3 Submissions',
-      'BS EN Fire & Acoustic Dossiers',
+      'BPSS & SC Cleared Site Managers (MoD / MoJ)',
+      'HRB Gateway 2 / 3 & BS EN Fire Dossiers',
       'Zero-Defect Factory Gate QA',
     ],
   },
@@ -777,28 +868,28 @@ export interface SeniorityTier {
 export const SENIORITY_TIERS: SeniorityTier[] = [
   {
     code: 'TIER-01',
-    tier: 'Senior Technical & Principal',
-    headline: 'Digital Thread, Certification & Production Engineering',
+    tier: 'Site, Installation & Project Delivery',
+    headline: 'Boots-on-the-Ground Modular Assembly & Secure Sites',
     description:
-      'Hands-on technical leaders who lock kit-of-parts tolerances, lead CNC/BIM workflows, and manage continuous improvement on the shop floor.',
+      'Permanent and interim site leaders fluent in crane sequencing, podium interfaces, M&E stitching, and BPSS/SC-cleared secure estates.',
     sampleMandates: [
-      'BIM / Revit LOD 400 Leads',
-      'Structural & Façade Engineers',
-      'R&D Certification Managers',
-      'Lean / CI & QA/QC Leads',
+      'Modular & Senior Site Managers',
+      'Security-Cleared Site Managers (BPSS / SC)',
+      'Installation & Crane Managers',
+      'Project Managers & M&E Managers',
     ],
   },
   {
     code: 'TIER-02',
-    tier: 'Factory, DfMA & Project Directors',
-    headline: 'Operational Command From Factory Bay to Crane Hook',
+    tier: 'Design, Commercial, Planning & Factory',
+    headline: 'Technical, Financial, Scheduling & Plant Control',
     description:
-      'Heads of function and operational directors owning plant throughput, multi-storey site installation, pre-construction feasibility, and supply chain resilience.',
+      'The technical and commercial backbone connecting factory throughput with predictable site handovers, cost control, and design-freeze discipline.',
     sampleMandates: [
-      'Plant & Factory Directors',
-      'Heads of DfMA',
-      'Modular Project Directors',
-      'Pre-Construction & Supply Chain Heads',
+      'Design Managers & Heads of DfMA',
+      'Quantity Surveyors (QS) & Contracts Managers',
+      'Project Planners (Asta / P6) & BIM Leads',
+      'Plant Directors, Logistics & QA/QC Managers',
     ],
   },
   {
@@ -810,8 +901,103 @@ export const SENIORITY_TIERS: SeniorityTier[] = [
     sampleMandates: [
       'Managing Directors & CEOs',
       'Chief Operating Officers',
-      'Commercial & Finance Directors',
-      'M&A / Growth Directors',
+      'Commercial & Pre-Construction Directors',
+      'Modular Project & M&A Directors',
+    ],
+  },
+];
+
+export interface RoleDirectoryGroup {
+  code: string;
+  group: string;
+  verticalId: SpecialismId;
+  verticalLabel: string;
+  roles: string[];
+}
+
+export const ALL_COVERED_ROLES: RoleDirectoryGroup[] = [
+  {
+    code: 'DIR-01',
+    group: 'Site & Installation Leadership',
+    verticalId: 'site-delivery',
+    verticalLabel: 'Site Delivery, M&E & Turnkey Projects',
+    roles: [
+      'Modular Site Manager',
+      'Senior Site Manager',
+      'Security-Cleared Site Manager',
+      'Installation Manager',
+      'Crane Appointed Person',
+      'Finishing & Snagging Manager',
+    ],
+  },
+  {
+    code: 'DIR-02',
+    group: 'Project, Contracts & M&E',
+    verticalId: 'site-delivery',
+    verticalLabel: 'Site Delivery, M&E & Turnkey Projects',
+    roles: [
+      'Project Manager (PM)',
+      'Contracts Manager',
+      'M&E Manager',
+      'MEP Offsite Integration Lead',
+      'Modular Project Director',
+      'Commissioning Manager',
+    ],
+  },
+  {
+    code: 'DIR-03',
+    group: 'Commercial, QS & Estimating',
+    verticalId: 'executive',
+    verticalLabel: 'Executive, Commercial & Contracts',
+    roles: [
+      'Quantity Surveyor (QS)',
+      'Senior Quantity Surveyor',
+      'Commercial Manager',
+      'Commercial Director',
+      'Modular Estimator',
+      'Pre-Construction Director',
+    ],
+  },
+  {
+    code: 'DIR-04',
+    group: 'Design, DfMA & Planning',
+    verticalId: 'dfma',
+    verticalLabel: 'DfMA, Design & Planning',
+    roles: [
+      'Design Manager',
+      'Project Planner',
+      'Head of DfMA',
+      'BIM / Revit Lead',
+      'Structural & Façade Engineer',
+      'R&D Certification Manager',
+    ],
+  },
+  {
+    code: 'DIR-05',
+    group: 'Factory, Logistics & Quality',
+    verticalId: 'manufacturing',
+    verticalLabel: 'Manufacturing, Factory & Logistics',
+    roles: [
+      'Plant & Factory Director',
+      'Logistics Manager',
+      'Production & Shift Manager',
+      'Lean / CI Lead',
+      'Supply Chain Head',
+      'QA/QC Manager',
+    ],
+  },
+  {
+    code: 'DIR-06',
+    group: 'Board & Executive Search',
+    verticalId: 'executive',
+    verticalLabel: 'Executive, Commercial & Contracts',
+    roles: [
+      'Managing Director',
+      'Chief Operating Officer',
+      'M&A / Growth Director',
+      'Operations Director',
+      'Finance Director',
+      'Non-Executive Advisor',
     ],
   },
 ];
@@ -843,9 +1029,9 @@ export const FAQ_ITEMS: FaqItem[] = [
   },
   {
     code: 'FAQ-04',
-    question: 'How quickly can Talent Partners deliver a calibrated shortlist?',
+    question: 'Do you cover both site delivery roles and permanent or interim/contract hires?',
     answer:
-      'Following Stage 01 Brief Calibration, most Director and Senior Technical shortlists are delivered within 14 calendar days—complete with structured Executive Assessment Dossiers covering production metrics, DfMA fluency, and accreditation track record. Confidential C-Suite dual-track searches typically deliver within 14–18 days.',
+      'Yes. Alongside retained C-Suite, DfMA, and Factory Director searches, we cover all modular project delivery roles on both permanent and contract/interim terms—including Modular Site Managers, Senior Site Managers, Security-Cleared (BPSS/SC) Site Managers, Installation Managers, PMs, Contracts Managers, M&E Managers, Design Managers, QSs, Planners, and Logistics Managers.',
   },
   {
     code: 'FAQ-05',

@@ -27,7 +27,7 @@ import { NAV_LINKS, type SpecialismId } from './data/siteData';
 export function App() {
   const [activeSection, setActiveSection] = useState<string>('why-modular');
   const [activeSpecialism, setActiveSpecialism] =
-    useState<SpecialismId>('executive');
+    useState<SpecialismId>('site-delivery');
   const [clientModalOpen, setClientModalOpen] = useState(false);
   const [clientPrefill, setClientPrefill] =
     useState<ClientBriefPrefill | null>(null);
@@ -119,12 +119,15 @@ export function App() {
           }
         />
 
-        {/* Band 6: 4-Vertical Specialisms Matrix + Executive Search Banner */}
+        {/* Band 6: 4-Vertical Specialisms Matrix + Complete Role Directory */}
         <SpecialismsMatrix
           activeTab={activeSpecialism}
           onSelectTab={setActiveSpecialism}
           onBriefSpecialism={(verticalLabel) =>
             openClientBrief({ vertical: verticalLabel })
+          }
+          onBriefRole={(verticalLabel, roleTitle) =>
+            openClientBrief({ vertical: verticalLabel, roleTitle })
           }
         />
 

@@ -9,6 +9,7 @@ import {
 
 export interface ClientBriefPrefill {
   vertical?: string;
+  roleTitle?: string;
   system?: ConstructionSystemOption;
   urgency?: UrgencyOption;
   seniority?: string;
@@ -60,8 +61,9 @@ export function ClientBriefModal({
     if (prefill?.vertical) setVertical(prefill.vertical);
     if (prefill?.system) setSystem(prefill.system);
     if (prefill?.urgency) setUrgency(prefill.urgency);
-    if (prefill?.seniority || prefill?.searchModel) {
+    if (prefill?.roleTitle || prefill?.seniority || prefill?.searchModel) {
       const parts = [
+        prefill.roleTitle ? `Target Role: ${prefill.roleTitle}` : null,
         prefill.seniority ? `Target Seniority: ${prefill.seniority}` : null,
         prefill.searchModel ? `Recommended Model: ${prefill.searchModel}` : null,
       ].filter(Boolean);
