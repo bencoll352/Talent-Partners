@@ -55,16 +55,6 @@ export interface HeroBenchmark {
 
 export const HERO_BENCHMARKS: HeroBenchmark[] = [
   {
-    value: '96%',
-    title: '12-Month Placement Retention',
-    detail: 'Audited across Permanent & Temporary C-Suite, Commercial & Site hires',
-  },
-  {
-    value: '14-Day',
-    title: 'Calibrated Shortlist Delivery',
-    detail: 'Permanent headhunting dossiers in 14 days; temporary staff in 3–7 days',
-  },
-  {
     value: '1 Partner',
     title: 'Strict Sub-Sector Exclusivity',
     detail: 'We partner with only one organisation per sub-sector at any time',

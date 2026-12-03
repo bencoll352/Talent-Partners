@@ -1,8 +1,6 @@
 import {
   ArrowRight,
-  Award,
   CheckCircle2,
-  Clock,
   Layers,
   ShieldCheck,
 } from 'lucide-react';
@@ -19,7 +17,7 @@ interface HeroSectionProps {
   onOpenCandidateDrawer: () => void;
 }
 
-const BENCHMARK_ICONS = [Award, Clock, ShieldCheck];
+const BENCHMARK_ICONS = [ShieldCheck];
 
 export function HeroSection({
   onNavigate,
@@ -93,7 +91,7 @@ export function HeroSection({
           <div className="lg:col-span-6">
             <div className="bg-[#062B49] text-white rounded-xl overflow-hidden border border-[#062B49] shadow-lg">
               {/* Prominent Recruitment Hero Image */}
-              <div className="relative h-52 sm:h-60 w-full overflow-hidden">
+              <div className="relative h-64 sm:h-72 w-full overflow-hidden">
                 <img
                   src="/images/hero-recruitment.webp"
                   alt="Construction and modular site leaders shaking hands in high-visibility gear"
@@ -120,8 +118,8 @@ export function HeroSection({
                 </div>
               </div>
 
-              {/* 3 Audited Headhunting Benchmark Cards with Branded Icon Badges */}
-              <div className="p-5 sm:p-6 space-y-3.5">
+              {/* Sub-Sector Exclusivity Benchmark Card */}
+              <div className="p-5 sm:p-6">
                 {HERO_BENCHMARKS.map((item, idx) => {
                   const Icon = BENCHMARK_ICONS[idx] ?? ShieldCheck;
                   return (
