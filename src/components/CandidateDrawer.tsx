@@ -233,7 +233,7 @@ export function CandidateDrawer({ isOpen, onClose }: CandidateDrawerProps) {
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
                   placeholder="Sarah Mercer"
-                  className="w-full px-3.5 py-2.5 text-sm border border-[#E2E8F0] focus:border-[#009DA5] focus:outline-none rounded-lg"
+                  className="w-full min-h-[44px] px-3.5 py-2.5 text-base sm:text-sm border border-[#E2E8F0] focus:border-[#009DA5] focus:outline-none rounded-lg"
                 />
                 {errors.fullName && (
                   <p className="text-xs text-red-700 mt-1">{errors.fullName}</p>
@@ -253,7 +253,7 @@ export function CandidateDrawer({ isOpen, onClose }: CandidateDrawerProps) {
                   value={currentRole}
                   onChange={(e) => setCurrentRole(e.target.value)}
                   placeholder="Commercial Director, Senior QS, Contracts Manager, or Plant Director"
-                  className="w-full px-3.5 py-2.5 text-sm border border-[#E2E8F0] focus:border-[#009DA5] focus:outline-none rounded-lg"
+                  className="w-full min-h-[44px] px-3.5 py-2.5 text-base sm:text-sm border border-[#E2E8F0] focus:border-[#009DA5] focus:outline-none rounded-lg"
                 />
                 {errors.currentRole && (
                   <p className="text-xs text-red-700 mt-1">
@@ -276,7 +276,7 @@ export function CandidateDrawer({ isOpen, onClose }: CandidateDrawerProps) {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="name@domain.com"
-                    className="w-full px-3.5 py-2.5 text-sm border border-[#E2E8F0] focus:border-[#009DA5] focus:outline-none rounded-lg"
+                    className="w-full min-h-[44px] px-3.5 py-2.5 text-base sm:text-sm border border-[#E2E8F0] focus:border-[#009DA5] focus:outline-none rounded-lg"
                   />
                   {errors.email && (
                     <p className="text-xs text-red-700 mt-1">{errors.email}</p>
@@ -296,7 +296,7 @@ export function CandidateDrawer({ isOpen, onClose }: CandidateDrawerProps) {
                     value={linkedinUrl}
                     onChange={(e) => setLinkedinUrl(e.target.value)}
                     placeholder="https://linkedin.com/in/..."
-                    className="w-full px-3.5 py-2.5 text-sm border border-[#E2E8F0] focus:border-[#009DA5] focus:outline-none rounded-lg"
+                    className="w-full min-h-[44px] px-3.5 py-2.5 text-base sm:text-sm border border-[#E2E8F0] focus:border-[#009DA5] focus:outline-none rounded-lg"
                   />
                 </div>
               </div>
@@ -313,7 +313,7 @@ export function CandidateDrawer({ isOpen, onClose }: CandidateDrawerProps) {
                     id="cand-specialism"
                     value={specialism}
                     onChange={(e) => setSpecialism(e.target.value)}
-                    className="w-full px-3.5 py-2.5 text-sm border border-[#E2E8F0] bg-white focus:border-[#009DA5] focus:outline-none rounded-lg"
+                    className="w-full min-h-[44px] px-3.5 py-2.5 text-base sm:text-sm border border-[#E2E8F0] bg-white focus:border-[#009DA5] focus:outline-none rounded-lg"
                   >
                     {PRACTICE_VERTICAL_OPTIONS.map((opt) => (
                       <option key={opt} value={opt}>
@@ -334,7 +334,7 @@ export function CandidateDrawer({ isOpen, onClose }: CandidateDrawerProps) {
                     id="cand-engagement"
                     value={engagementPreference}
                     onChange={(e) => setEngagementPreference(e.target.value)}
-                    className="w-full px-3.5 py-2.5 text-sm border border-[#E2E8F0] bg-white focus:border-[#009DA5] focus:outline-none rounded-lg"
+                    className="w-full min-h-[44px] px-3.5 py-2.5 text-base sm:text-sm border border-[#E2E8F0] bg-white focus:border-[#009DA5] focus:outline-none rounded-lg"
                   >
                     {ENGAGEMENT_PREFERENCES.map((pref) => (
                       <option key={pref} value={pref}>

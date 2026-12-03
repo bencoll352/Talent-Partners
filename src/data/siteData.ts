@@ -462,6 +462,173 @@ export const CONSTRUCTION_ROLES: SectorRoleCard[] = [
   },
 ];
 
+export interface RoleMatrixCard {
+  code: string;
+  title: string;
+  roles: string[];
+  focusTag: string;
+  verticalLabel: string;
+  placementType: PlacementTypeOption;
+}
+
+export const MODULAR_ROLES_MATRIX: RoleMatrixCard[] = [
+  {
+    code: 'BOARD & COMMERCIAL',
+    title: 'Executive & Commercial Leadership',
+    roles: [
+      'Managing Directors & COOs',
+      'Commercial Directors',
+      'M&A & Growth Leads',
+      'Framework & Pre-Con Directors',
+    ],
+    focusTag: 'Permanent Search · Vesting & Cash-Flow',
+    verticalLabel: 'Executive & Board Leadership',
+    placementType: 'Permanent',
+  },
+  {
+    code: 'DFMA & TECHNICAL',
+    title: 'DfMA, Design & Digital Engineering',
+    roles: [
+      'Heads of DfMA',
+      'BIM & Revit Managers',
+      'Structural & Façade Engineers',
+      'R&D & Certification Leads',
+    ],
+    focusTag: 'Revit LOD 400 · BOPAS / BBA',
+    verticalLabel: 'Commercial, Pre-Construction & Design',
+    placementType: 'Permanent & Temporary',
+  },
+  {
+    code: 'FACTORY FLOOR',
+    title: 'Manufacturing, Lean & Supply Chain',
+    roles: [
+      'Plant & Factory Directors',
+      'Production Managers',
+      'Lean / CI Leads',
+      'Supply Chain Heads & QA/QC',
+    ],
+    focusTag: 'OEE & Takt Flow',
+    verticalLabel: 'Modular, Offsite & Manufacturing Ops',
+    placementType: 'Permanent',
+  },
+  {
+    code: 'SITE & INSTALLATION',
+    title: 'Temporary & Contract Site Delivery',
+    roles: [
+      'CPCS Appointed Persons',
+      'Crane Supervisors',
+      'Modular Site Managers (SMSTS)',
+      'STGO Logistics & MEP Commissioning',
+    ],
+    focusTag: '3–7 Day Mobilisation',
+    verticalLabel: 'Site Operations, Civils & MEP Delivery',
+    placementType: 'Temporary / Contract',
+  },
+];
+
+export const CONSTRUCTION_ROLES_MATRIX: RoleMatrixCard[] = [
+  {
+    code: 'BOARD & OPERATIONS',
+    title: 'Board, Regional & Operations Leadership',
+    roles: [
+      'Managing Directors',
+      'Operations Directors',
+      'Construction Directors',
+      'Public & Framework Leads',
+    ],
+    focusTag: 'Permanent Search · Regional P&L',
+    verticalLabel: 'Executive & Board Leadership',
+    placementType: 'Permanent',
+  },
+  {
+    code: 'COMMERCIAL & QS',
+    title: 'Commercial, Surveying & Procurement',
+    roles: [
+      'Commercial Directors',
+      'Managing Quantity Surveyors',
+      'Senior / Project QSs',
+      'Procurement & Buying Leads',
+    ],
+    focusTag: 'Perm & Freelance · JCT/NEC4',
+    verticalLabel: 'Commercial, Pre-Construction & Design',
+    placementType: 'Permanent & Temporary',
+  },
+  {
+    code: 'PRE-CON & DESIGN',
+    title: 'Pre-Construction, Estimating & Technical',
+    roles: [
+      'Pre-Construction Directors',
+      'Chief & Senior Estimators',
+      'Bid Managers',
+      'Design Managers',
+    ],
+    focusTag: 'Two-Stage PCSA · BSA Gateway 2/3',
+    verticalLabel: 'Commercial, Pre-Construction & Design',
+    placementType: 'Permanent & Temporary',
+  },
+  {
+    code: 'SITE & MEP COVER',
+    title: 'Temporary & Contract Site, Civils & MEP',
+    roles: [
+      'Contracts Managers',
+      'Senior Site Managers (SMSTS / Black Card)',
+      'Civils Agents & Sub-Agents',
+      'MEP Project & Commissioning Managers',
+    ],
+    focusTag: '3–7 Day Site Cover',
+    verticalLabel: 'Site Operations, Civils & MEP Delivery',
+    placementType: 'Temporary / Contract',
+  },
+];
+
+export interface SectorScenarioCard {
+  step: string;
+  title: string;
+  summary: string;
+}
+
+export const MODULAR_INFLECTION_POINTS: SectorScenarioCard[] = [
+  {
+    step: '01',
+    title: 'Scaling from Single-Line Output to Multi-Shift Capacity',
+    summary:
+      'Appointing automotive-grade Plant Directors, Production Managers, and Lean Leads who double weekly bay throughput without sacrificing golden-thread QA/QC.',
+  },
+  {
+    step: '02',
+    title: 'De-Risking Fixed-Price Contracts & Lender Sign-Off',
+    summary:
+      'Headhunting Heads of DfMA, BOPAS/BBA Certification Managers, and Commercial Directors who lock RIBA Stage 4 freeze early and protect offsite vesting cash flow.',
+  },
+  {
+    step: '03',
+    title: 'Transitioning from Supply-Only to Principal Contractor',
+    summary:
+      'Recruiting permanent Project Directors and rapid temporary CPCS Appointed Persons, Crane Supervisors, and Modular Site Managers to control groundworks-to-handover interfaces.',
+  },
+];
+
+export const CONSTRUCTION_BOTTLENECKS: SectorScenarioCard[] = [
+  {
+    step: '01',
+    title: 'Strengthening Pre-Construction to Win Higher-Margin Tenders',
+    summary:
+      'Securing proven Chief Estimators, Bid Managers, Design Managers, and Pre-Construction Directors fluent in two-stage PCSA conversions, BSA Gateway 2/3 compliance, and value engineering.',
+  },
+  {
+    step: '02',
+    title: 'Plugging Commercial & Contractual Gaps Mid-Programme',
+    summary:
+      'Deploying Managing QSs, Senior QSs, and Procurement Leads—permanent or freelance—with tight CVR grip across JCT Design & Build and NEC4 Target Cost contracts.',
+  },
+  {
+    step: '03',
+    title: 'Immediate Temporary Leadership for Critical Programme Phases',
+    summary:
+      'Mobilising vetted Contracts Managers, SMSTS/Black Card Site Managers, Civils Agents, and MEP Commissioning Managers within 3–7 days to protect practical completion.',
+  },
+];
+
 export interface MethodologyStage {
   step: string;
   title: string;
@@ -469,27 +636,27 @@ export interface MethodologyStage {
   summary: string;
 }
 
-export const METHODOLOGY_STAGES: MethodologyStage[] = [
+export const MODULAR_METHODOLOGY_STAGES: MethodologyStage[] = [
   {
     step: '01',
-    title: 'Get Ready — Brief & off-limits calibration',
+    title: 'Get Ready — Factory & site brief calibration',
     timeline: 'Days 1–3',
     summary:
-      'Agree target exclusions, permanent or temporary scope, site/factory requirements, and technical scorecards before approaching a single candidate.',
+      'Agree target exclusions, permanent or temporary scope, bay throughput targets, DfMA freeze gates, and technical scorecards before approaching a single candidate.',
   },
   {
     step: '02',
-    title: 'Get Set — Proactive market mapping',
+    title: 'Get Set — Offsite & MMC market mapping',
     timeline: 'Days 4–9',
     summary:
-      'Partner-led direct headhunting across Tier-1 and Tier-2 offsite, contracting, civils, and MEP competitors—reaching passive leaders and vetted contractors.',
+      'Partner-led direct headhunting across Tier-1 and Tier-2 volumetric, panelised, pod, and specialist installation competitors—reaching passive factory and site leaders.',
   },
   {
     step: '03',
     title: 'Technical vetting & shortlist',
     timeline: 'Days 10–14',
     summary:
-      'Competency-scored dossiers delivered with verified margin, throughput, accreditation (BOPAS/NHBC/SMSTS), and site delivery track records.',
+      'Competency-scored dossiers delivered with verified OEE gains, Revit LOD 400 fluency, BOPAS/NHBC/CPCS AP accreditation, and turnkey landing track records.',
   },
   {
     step: '04',
@@ -497,6 +664,37 @@ export const METHODOLOGY_STAGES: MethodologyStage[] = [
     timeline: 'Offer–Day 90',
     summary:
       'Disciplined offer structuring, counter-offer mitigation through notice periods, and 30/60/90-day post-start alignment check-ins.',
+  },
+];
+
+export const CONSTRUCTION_METHODOLOGY_STAGES: MethodologyStage[] = [
+  {
+    step: '01',
+    title: 'Get Ready — Brief & off-limits calibration',
+    timeline: 'Days 1–3',
+    summary:
+      'Agree target exclusions, permanent or freelance scope, JCT/NEC4 contract exposure, regional patch boundaries, and technical scorecards before approaching a single candidate.',
+  },
+  {
+    step: '02',
+    title: 'Get Set — Regional contractor mapping',
+    timeline: 'Days 4–9',
+    summary:
+      'Partner-led direct headhunting across Tier-1 and regional main contractors, residential developers, civil engineering, and MEP specialists—reaching passive leaders.',
+  },
+  {
+    step: '03',
+    title: 'Technical vetting & shortlist',
+    timeline: 'Days 10–14',
+    summary:
+      'Competency-scored dossiers delivered with verified CVR margin protection, programme recovery, and chartered/site accreditation (SMSTS, MCIOB, RICS).',
+  },
+  {
+    step: '04',
+    title: 'Offer control & 90-day retention',
+    timeline: 'Offer–Day 90',
+    summary:
+      'Disciplined salary or day-rate negotiation, counter-offer mitigation through notice periods, and 30/60/90-day post-start alignment check-ins.',
   },
 ];
 

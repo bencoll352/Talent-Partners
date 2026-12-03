@@ -103,7 +103,7 @@ export function AboutPage({ onNavigate, onOpenClientBrief }: AboutPageProps) {
                 </p>
               </div>
 
-              <div className="flex flex-wrap items-center gap-3 pt-1">
+              <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 pt-1">
                 <button
                   type="button"
                   onClick={() =>
@@ -111,7 +111,7 @@ export function AboutPage({ onNavigate, onOpenClientBrief }: AboutPageProps) {
                       enquiryType: 'Sector Exclusivity & Availability Enquiry',
                     })
                   }
-                  className="inline-flex items-center gap-2 px-5 py-3 bg-[#009DA5] hover:bg-[#007A80] text-white text-sm font-semibold rounded-lg transition-colors cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-3 bg-[#009DA5] hover:bg-[#007A80] text-white text-sm font-semibold rounded-lg transition-colors cursor-pointer"
                 >
                   <span>Request Sector Exclusivity Review</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -122,7 +122,7 @@ export function AboutPage({ onNavigate, onOpenClientBrief }: AboutPageProps) {
                     e.preventDefault();
                     onNavigate('/contact');
                   }}
-                  className="px-5 py-3 bg-white border border-[#CBD5E1] hover:border-[#062B49] text-[#062B49] text-sm font-semibold rounded-lg transition-colors"
+                  className="inline-flex items-center justify-center min-h-[44px] px-5 py-3 bg-white border border-[#CBD5E1] hover:border-[#062B49] text-[#062B49] text-sm font-semibold rounded-lg transition-colors"
                 >
                   Contact Our Team →
                 </a>

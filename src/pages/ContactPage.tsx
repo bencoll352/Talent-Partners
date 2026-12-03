@@ -4,8 +4,6 @@ import {
   CheckCircle2,
   Clock,
   Mail,
-  MapPin,
-  Phone,
   ShieldCheck,
   UserPlus,
 } from 'lucide-react';
@@ -52,7 +50,6 @@ export function ContactPage({
   const [roleTitle, setRoleTitle] = useState('');
   const [organisation, setOrganisation] = useState('');
   const [email, setEmail] = useState('');
-  const [phone, setPhone] = useState('');
   const [message, setMessage] = useState('');
   const [ndaRequired, setNdaRequired] = useState(true);
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -86,7 +83,6 @@ export function ContactPage({
     setRoleTitle('');
     setOrganisation('');
     setEmail('');
-    setPhone('');
     setMessage('');
     setErrors({});
   };
@@ -94,9 +90,9 @@ export function ContactPage({
   return (
     <section
       aria-labelledby="contact-heading"
-      className="py-16 sm:py-20 bg-[#F8F9FA] border-b border-[#E2E8F0]"
+      className="py-12 sm:py-16 lg:py-20 bg-[#F8F9FA] border-b border-[#E2E8F0]"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 sm:space-y-12">
         {/* Header */}
         <div className="max-w-3xl">
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#007A80] mb-2">
@@ -111,12 +107,12 @@ export function ContactPage({
           <p className="mt-3 text-base sm:text-lg text-[#475569] leading-relaxed">
             Whether you need to check sub-sector exclusivity, brief a Permanent
             executive search, or mobilise Temporary construction or modular
-            staff—our partners respond within 4 business hours.
+            staff—email us directly or submit an enquiry below.
           </p>
         </div>
 
         <div className="grid lg:grid-cols-12 gap-8 items-start">
-          {/* Left Column: Direct Search Desk & Quick Actions */}
+          {/* Left Column: Sole Contact Email & Quick Actions */}
           <div className="lg:col-span-5 space-y-6">
             <div className="bg-[#062B49] text-white border border-[#062B49] rounded-xl p-6 sm:p-8 space-y-6 shadow-md">
               <div className="space-y-1.5 pb-4 border-b border-white/10">
@@ -135,51 +131,16 @@ export function ContactPage({
                     strokeWidth={1.75}
                     aria-hidden="true"
                   />
-                  <div>
+                  <div className="min-w-0">
                     <span className="text-xs text-[#94A3B8] block">
                       Mandates &amp; Exclusivity
                     </span>
                     <a
-                      href="mailto:mandates@talentpartners-mmc.co.uk"
-                      className="font-semibold text-white hover:text-[#38C6CE] transition-colors whitespace-nowrap"
+                      href="mailto:sim@talentpartnersuk.com"
+                      className="font-semibold text-white hover:text-[#38C6CE] transition-colors break-all sm:break-normal sm:whitespace-nowrap inline-block py-0.5"
                     >
-                      mandates@talentpartners-mmc.co.uk
+                      sim@talentpartnersuk.com
                     </a>
-                  </div>
-                </li>
-
-                <li className="flex items-start gap-3">
-                  <Phone
-                    className="w-5 h-5 text-[#38C6CE] shrink-0 mt-0.5"
-                    strokeWidth={1.75}
-                    aria-hidden="true"
-                  />
-                  <div>
-                    <span className="text-xs text-[#94A3B8] block">
-                      Direct Line
-                    </span>
-                    <a
-                      href="tel:+442079460820"
-                      className="font-semibold text-white hover:text-[#38C6CE] transition-colors tabular-nums"
-                    >
-                      +44 (0) 20 7946 0820
-                    </a>
-                  </div>
-                </li>
-
-                <li className="flex items-start gap-3">
-                  <MapPin
-                    className="w-5 h-5 text-[#38C6CE] shrink-0 mt-0.5"
-                    strokeWidth={1.75}
-                    aria-hidden="true"
-                  />
-                  <div>
-                    <span className="text-xs text-[#94A3B8] block">
-                      London Office · UK &amp; Europe Coverage
-                    </span>
-                    <span className="font-medium text-white">
-                      14 Bishopsgate, London EC2N 4BQ
-                    </span>
                   </div>
                 </li>
 
@@ -221,7 +182,7 @@ export function ContactPage({
                           'Sector Exclusivity & Availability Enquiry',
                       })
                     }
-                    className="text-xs font-semibold text-[#007A80] hover:text-[#062B49] cursor-pointer pt-1"
+                    className="inline-flex items-center min-h-[36px] text-xs font-semibold text-[#007A80] hover:text-[#062B49] cursor-pointer pt-1"
                   >
                     Open Exclusivity Check →
                   </button>
@@ -241,7 +202,7 @@ export function ContactPage({
                   <button
                     type="button"
                     onClick={onOpenCandidateDrawer}
-                    className="text-xs font-semibold text-[#007A80] hover:text-[#062B49] cursor-pointer pt-1"
+                    className="inline-flex items-center min-h-[36px] text-xs font-semibold text-[#007A80] hover:text-[#062B49] cursor-pointer pt-1"
                   >
                     Join Talent Network →
                   </button>
@@ -252,7 +213,7 @@ export function ContactPage({
 
           {/* Right Column: Embedded Contact & Brief Form */}
           <div className="lg:col-span-7">
-            <div className="bg-white border border-[#E2E8F0] border-t-4 border-t-[#009DA5] rounded-xl p-6 sm:p-8 shadow-xs">
+            <div className="bg-white border border-[#E2E8F0] border-t-4 border-t-[#009DA5] rounded-xl p-5 sm:p-8 shadow-xs">
               {submittedRef ? (
                 <div className="space-y-6">
                   <div className="p-5 bg-[#F8F9FA] border border-[#E2E8F0] rounded-xl flex items-start gap-4">
@@ -270,8 +231,11 @@ export function ContactPage({
                       </h2>
                       <p className="text-sm text-[#475569] mt-1 leading-relaxed">
                         A specialist search partner covering {sector} ({placementType})
-                        will review sector availability and contact you within 4
-                        business hours.
+                        will review sector availability and reply from{' '}
+                        <span className="font-medium text-[#062B49]">
+                          sim@talentpartnersuk.com
+                        </span>{' '}
+                        within 4 business hours.
                       </p>
                     </div>
                   </div>
@@ -279,7 +243,7 @@ export function ContactPage({
                   <button
                     type="button"
                     onClick={resetForm}
-                    className="px-5 py-2.5 bg-[#062B49] hover:bg-[#041D32] text-white text-sm font-semibold rounded-lg transition-colors cursor-pointer"
+                    className="w-full sm:w-auto min-h-[44px] px-5 py-2.5 bg-[#062B49] hover:bg-[#041D32] text-white text-sm font-semibold rounded-lg transition-colors cursor-pointer"
                   >
                     Send Another Enquiry
                   </button>
@@ -308,7 +272,7 @@ export function ContactPage({
                         id="contact-enquiry-type"
                         value={enquiryType}
                         onChange={(e) => setEnquiryType(e.target.value)}
-                        className="w-full px-3 py-2.5 text-sm border border-[#E2E8F0] bg-white focus:border-[#009DA5] focus:outline-none rounded-lg"
+                        className="w-full min-h-[44px] px-3 py-2.5 text-base sm:text-sm border border-[#E2E8F0] bg-white focus:border-[#009DA5] focus:outline-none rounded-lg"
                       >
                         {ENQUIRY_TYPES.map((item) => (
                           <option key={item} value={item}>
@@ -331,7 +295,7 @@ export function ContactPage({
                         onChange={(e) =>
                           setSector(e.target.value as SectorOption)
                         }
-                        className="w-full px-3 py-2.5 text-sm border border-[#E2E8F0] bg-white focus:border-[#009DA5] focus:outline-none rounded-lg"
+                        className="w-full min-h-[44px] px-3 py-2.5 text-base sm:text-sm border border-[#E2E8F0] bg-white focus:border-[#009DA5] focus:outline-none rounded-lg"
                       >
                         {SECTOR_CHOICES.map((s) => (
                           <option key={s} value={s}>
@@ -354,7 +318,7 @@ export function ContactPage({
                         onChange={(e) =>
                           setPlacementType(e.target.value as PlacementTypeOption)
                         }
-                        className="w-full px-3 py-2.5 text-sm border border-[#E2E8F0] bg-white focus:border-[#009DA5] focus:outline-none rounded-lg"
+                        className="w-full min-h-[44px] px-3 py-2.5 text-base sm:text-sm border border-[#E2E8F0] bg-white focus:border-[#009DA5] focus:outline-none rounded-lg"
                       >
                         {PLACEMENT_CHOICES.map((p) => (
                           <option key={p} value={p}>
@@ -379,7 +343,7 @@ export function ContactPage({
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         placeholder="Alistair Vance"
-                        className="w-full px-3.5 py-2.5 text-sm border border-[#E2E8F0] focus:border-[#009DA5] focus:outline-none rounded-lg"
+                        className="w-full min-h-[44px] px-3.5 py-2.5 text-base sm:text-sm border border-[#E2E8F0] focus:border-[#009DA5] focus:outline-none rounded-lg"
                       />
                       {errors.name && (
                         <p className="text-xs text-red-700 mt-1">
@@ -401,7 +365,7 @@ export function ContactPage({
                         value={roleTitle}
                         onChange={(e) => setRoleTitle(e.target.value)}
                         placeholder="Managing Director / Operations Director"
-                        className="w-full px-3.5 py-2.5 text-sm border border-[#E2E8F0] focus:border-[#009DA5] focus:outline-none rounded-lg"
+                        className="w-full min-h-[44px] px-3.5 py-2.5 text-base sm:text-sm border border-[#E2E8F0] focus:border-[#009DA5] focus:outline-none rounded-lg"
                       />
                     </div>
 
@@ -418,7 +382,7 @@ export function ContactPage({
                         value={organisation}
                         onChange={(e) => setOrganisation(e.target.value)}
                         placeholder="Company name"
-                        className="w-full px-3.5 py-2.5 text-sm border border-[#E2E8F0] focus:border-[#009DA5] focus:outline-none rounded-lg"
+                        className="w-full min-h-[44px] px-3.5 py-2.5 text-base sm:text-sm border border-[#E2E8F0] focus:border-[#009DA5] focus:outline-none rounded-lg"
                       />
                       {errors.organisation && (
                         <p className="text-xs text-red-700 mt-1">
@@ -440,7 +404,7 @@ export function ContactPage({
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="name@company.co.uk"
-                        className="w-full px-3.5 py-2.5 text-sm border border-[#E2E8F0] focus:border-[#009DA5] focus:outline-none rounded-lg"
+                        className="w-full min-h-[44px] px-3.5 py-2.5 text-base sm:text-sm border border-[#E2E8F0] focus:border-[#009DA5] focus:outline-none rounded-lg"
                       />
                       {errors.email && (
                         <p className="text-xs text-red-700 mt-1">
@@ -448,23 +412,6 @@ export function ContactPage({
                         </p>
                       )}
                     </div>
-                  </div>
-
-                  <div>
-                    <label
-                      htmlFor="contact-phone"
-                      className="block text-xs font-medium text-[#062B49] mb-1.5"
-                    >
-                      Direct telephone (optional)
-                    </label>
-                    <input
-                      id="contact-phone"
-                      type="tel"
-                      value={phone}
-                      onChange={(e) => setPhone(e.target.value)}
-                      placeholder="+44 7700 900000"
-                      className="w-full px-3.5 py-2.5 text-sm border border-[#E2E8F0] focus:border-[#009DA5] focus:outline-none rounded-lg"
-                    />
                   </div>
 
                   <div>
@@ -480,7 +427,7 @@ export function ContactPage({
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
                       placeholder="Outline the target role(s), permanent or temporary staffing, location, and any exclusivity considerations"
-                      className="w-full px-3.5 py-2.5 text-sm border border-[#E2E8F0] focus:border-[#009DA5] focus:outline-none rounded-lg"
+                      className="w-full px-3.5 py-2.5 text-base sm:text-sm border border-[#E2E8F0] focus:border-[#009DA5] focus:outline-none rounded-lg"
                     />
                     {errors.message && (
                       <p className="text-xs text-red-700 mt-1">
@@ -502,13 +449,13 @@ export function ContactPage({
                     </span>
                   </label>
 
-                  <div className="pt-2 flex flex-wrap items-center justify-between gap-3 border-t border-[#E2E8F0]">
+                  <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-[#E2E8F0]">
                     <span className="text-xs text-[#64748B]">
                       Strict confidentiality · Zero CV forwarding
                     </span>
                     <button
                       type="submit"
-                      className="px-6 py-3 bg-[#009DA5] hover:bg-[#007A80] text-white text-sm font-semibold rounded-lg transition-colors cursor-pointer"
+                      className="w-full sm:w-auto min-h-[44px] px-6 py-3 bg-[#009DA5] hover:bg-[#007A80] text-white text-sm font-semibold rounded-lg transition-colors cursor-pointer"
                     >
                       Send Enquiry →
                     </button>

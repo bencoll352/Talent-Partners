@@ -78,7 +78,7 @@ export function HomePage({
                       enquiryType: 'Sector Exclusivity & Availability Enquiry',
                     })
                   }
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#009DA5] hover:bg-[#007A80] text-white text-xs font-semibold uppercase tracking-wider rounded-lg transition-colors cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-3.5 bg-[#009DA5] hover:bg-[#007A80] text-white text-xs font-semibold uppercase tracking-wider rounded-lg transition-colors cursor-pointer"
                 >
                   <span>CHECK SECTOR AVAILABILITY</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -89,7 +89,7 @@ export function HomePage({
                     e.preventDefault();
                     onNavigate('/about');
                   }}
-                  className="text-xs font-semibold text-[#38C6CE] hover:text-white transition-colors text-center"
+                  className="inline-flex items-center justify-center min-h-[36px] text-xs font-semibold text-[#38C6CE] hover:text-white transition-colors text-center"
                 >
                   Learn more about Talent Partners →
                 </a>

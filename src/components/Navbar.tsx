@@ -26,7 +26,7 @@ export function Navbar({
   return (
     <header className="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-sm border-b border-[#E2E8F0]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-18 lg:h-22 gap-4">
+        <div className="flex items-center justify-between h-16 sm:h-18 lg:h-22 gap-4">
           {/* Official Brand Logo */}
           <a
             href="/"
@@ -39,7 +39,7 @@ export function Navbar({
               alt="Talent Partners — Get Ready: Get Set"
               width={1024}
               height={380}
-              className="h-12 sm:h-14 xl:h-16 w-auto object-contain"
+              className="h-10 sm:h-14 xl:h-16 w-auto object-contain"
             />
           </a>
 
@@ -95,7 +95,7 @@ export function Navbar({
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="xl:hidden inline-flex items-center justify-center p-2 border border-[#E2E8F0] text-[#062B49] rounded-lg cursor-pointer"
+            className="xl:hidden inline-flex items-center justify-center min-w-[44px] min-h-[44px] p-2 border border-[#E2E8F0] text-[#062B49] rounded-lg cursor-pointer"
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-panel"
             aria-label={
@@ -126,7 +126,7 @@ export function Navbar({
                   href={link.path}
                   onClick={(e) => handleLinkClick(e, link.path)}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`py-2 text-sm font-medium transition-colors ${
+                  className={`flex items-center min-h-[44px] py-2 text-sm font-medium transition-colors ${
                     isActive
                       ? 'text-[#007A80] font-semibold'
                       : 'text-[#062B49] hover:text-[#007A80]'
@@ -145,7 +145,7 @@ export function Navbar({
                 setMobileOpen(false);
                 onOpenClientBrief();
               }}
-              className="flex-1 py-2.5 px-4 text-sm font-semibold text-white bg-[#009DA5] hover:bg-[#007A80] rounded-lg cursor-pointer"
+              className="flex-1 min-h-[44px] py-2.5 px-4 text-sm font-semibold text-white bg-[#009DA5] hover:bg-[#007A80] rounded-lg cursor-pointer"
             >
               Submit a Brief
             </button>
@@ -155,7 +155,7 @@ export function Navbar({
                 setMobileOpen(false);
                 onOpenCandidateDrawer();
               }}
-              className="flex-1 py-2.5 px-4 text-sm font-medium text-[#062B49] border border-[#CBD5E1] rounded-lg cursor-pointer"
+              className="flex-1 min-h-[44px] py-2.5 px-4 text-sm font-medium text-[#062B49] border border-[#CBD5E1] rounded-lg cursor-pointer"
             >
               Join Talent Network
             </button>

@@ -8,7 +8,7 @@ Corporate web application for **Talent Partners** (*Get Ready: Get Set*), a spec
 - **Modular Recruitment (`/modular-recruitment`):** Dedicated practice page covering Volumetric (Cat 1), Panelised (Cat 2), Pods/MEP, and Turnkey Installation, featuring **The Specialist Advantage**, the 4-stage *Get Ready: Get Set* **Search Process**, and key Permanent & Temporary modular roles.
 - **Construction Recruitment (`/construction-recruitment`):** Dedicated practice page covering Main Contracting, Residential/BTR, Civil Engineering, and MEP, featuring **The Specialist Advantage**, the 4-stage *Get Ready: Get Set* **Search Process**, and key Permanent & Temporary construction roles.
 - **About Us (`/about`):** **About Talent Partners — Forged in Construction & Offsite**, *Key Features & Deliverables*, **The Strategic Difference**, **One Organisation Per Sector** exclusivity principles, and **Our Values**.
-- **Contact Us (`/contact`):** Direct Executive Search Desk contact details, interactive enquiry & search brief form, exclusivity checks, and candidate registration.
+- **Contact Us (`/contact`):** Direct Executive Search Desk contact via `sim@talentpartnersuk.com`, interactive enquiry & search brief form, exclusivity checks, and candidate registration.
 
 ## Development
 

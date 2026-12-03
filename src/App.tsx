@@ -12,16 +12,7 @@ import { ConstructionPage } from './pages/ConstructionPage';
 import { ContactPage } from './pages/ContactPage';
 import { HomePage } from './pages/HomePage';
 import { ModularPage } from './pages/ModularPage';
-
-const ROUTE_TITLES: Record<PageRoute, string> = {
-  '/': 'Talent Partners | Get Ready: Get Set — Permanent & Temporary Modular & Construction Recruitment',
-  '/modular-recruitment':
-    'Modular Recruitment | Talent Partners — Get Ready: Get Set',
-  '/construction-recruitment':
-    'Construction Recruitment | Talent Partners — Get Ready: Get Set',
-  '/about': 'About Us | Talent Partners — Forged in Construction & Offsite',
-  '/contact': 'Contact Us | Talent Partners — Executive & Technical Search Desk',
-};
+import { applyRouteSeo } from './utils/seo';
 
 function normalizeRoute(pathname: string): PageRoute {
   const cleaned = pathname.replace(/\/+$/, '') || '/';
@@ -46,7 +37,7 @@ export function App() {
   const [candidateDrawerOpen, setCandidateDrawerOpen] = useState(false);
 
   useEffect(() => {
-    document.title = ROUTE_TITLES[currentRoute];
+    applyRouteSeo(currentRoute);
   }, [currentRoute]);
 
   useEffect(() => {
@@ -81,7 +72,7 @@ export function App() {
   }, []);
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-[#062B49]">
+    <div className="min-h-screen flex flex-col bg-white text-[#062B49] overflow-x-clip">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#062B49] focus:text-white focus:text-sm focus:font-medium rounded-lg"

@@ -14,7 +14,7 @@ export function HomeSectorOverview({
   return (
     <section
       aria-labelledby="home-sectors-heading"
-      className="py-16 sm:py-20 bg-[#F8F9FA] border-b border-[#E2E8F0]"
+      className="py-12 sm:py-16 lg:py-20 bg-[#F8F9FA] border-b border-[#E2E8F0]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl mb-10">
@@ -50,11 +50,13 @@ export function HomeSectorOverview({
                       e.preventDefault();
                       onNavigate(sector.route);
                     }}
-                    className="block relative h-56 sm:h-64 w-full overflow-hidden bg-[#041D32] border-b border-[#E2E8F0] group"
+                    className="block relative h-52 sm:h-64 w-full overflow-hidden bg-[#041D32] border-b border-[#E2E8F0] group"
                   >
                     <img
                       src={sector.imageSrc}
                       alt={sector.imageAlt}
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover object-center group-hover:scale-[1.02] transition-transform duration-300"
                     />
                     <div
@@ -104,11 +106,11 @@ export function HomeSectorOverview({
                   </div>
                 </div>
 
-                <div className="px-6 sm:px-7 py-4 bg-[#F8F9FA] border-t border-[#E2E8F0] flex flex-wrap items-center justify-between gap-3">
+                <div className="px-6 sm:px-7 py-4 bg-[#F8F9FA] border-t border-[#E2E8F0] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <button
                     type="button"
                     onClick={onOpenClientBrief}
-                    className="text-xs sm:text-sm font-semibold text-[#062B49] hover:text-[#007A80] transition-colors cursor-pointer"
+                    className="inline-flex items-center justify-center sm:justify-start min-h-[40px] text-xs sm:text-sm font-semibold text-[#062B49] hover:text-[#007A80] transition-colors cursor-pointer"
                   >
                     Submit a Brief
                   </button>
@@ -118,7 +120,7 @@ export function HomeSectorOverview({
                       e.preventDefault();
                       onNavigate(sector.route);
                     }}
-                    className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-[#009DA5] hover:bg-[#007A80] text-white text-xs sm:text-sm font-semibold rounded-lg transition-colors"
+                    className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2.5 bg-[#009DA5] hover:bg-[#007A80] text-white text-xs sm:text-sm font-semibold rounded-lg transition-colors"
                   >
                     <span>{sector.ctaLabel}</span>
                     <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />

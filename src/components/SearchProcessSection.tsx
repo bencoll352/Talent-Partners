@@ -1,23 +1,29 @@
 import { useState } from 'react';
 import { Compass, ShieldCheck, Target, Users } from 'lucide-react';
-import { METHODOLOGY_STAGES } from '../data/siteData';
+import type { MethodologyStage } from '../data/siteData';
 import { BrandIconBadge } from './BrandIconBadge';
 
 interface SearchProcessSectionProps {
-  sectorSubtitle?: string;
+  stages: MethodologyStage[];
+  sectorSubtitle: string;
+  imageAlt?: string;
+  badgeLabel?: string;
 }
 
 const STAGE_ICONS = [Compass, Target, Users, ShieldCheck];
 
 export function SearchProcessSection({
-  sectorSubtitle = 'A four-stage headhunting and recruitment workflow built for permanent and temporary placements—combining technical vetting, strict off-limits protection, and 96% 12-month retention.',
+  stages,
+  sectorSubtitle,
+  imageAlt = 'Crane lifting wooden talent blocks representing building high-performing permanent and temporary teams',
+  badgeLabel = 'BUILDING HIGH-PERFORMING TEAMS // PERMANENT & TEMPORARY',
 }: SearchProcessSectionProps) {
   const [activeStage, setActiveStage] = useState(0);
 
   return (
     <section
       id="process"
-      className="py-16 sm:py-20 bg-white border-b border-[#E2E8F0] scroll-mt-24"
+      className="py-12 sm:py-16 lg:py-20 bg-white border-b border-[#E2E8F0] scroll-mt-24"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-12 gap-8 items-center mb-10">
@@ -38,15 +44,17 @@ export function SearchProcessSection({
               <div className="aspect-[16/9] w-full overflow-hidden bg-[#062B49]">
                 <img
                   src="/images/talent-crane-blocks.webp"
-                  alt="Crane lifting wooden talent blocks representing building high-performing modular and construction teams"
+                  alt={imageAlt}
                   width={1024}
                   height={571}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover object-center"
                 />
               </div>
               <div className="px-4 py-2.5 bg-[#041D32] text-white flex items-center justify-between gap-2">
                 <span className="text-[11px] font-mono font-semibold uppercase tracking-[0.12em] text-[#38C6CE]">
-                  BUILDING HIGH-PERFORMING TEAMS // PERMANENT &amp; TEMPORARY
+                  {badgeLabel}
                 </span>
               </div>
             </div>
@@ -54,7 +62,7 @@ export function SearchProcessSection({
         </div>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {METHODOLOGY_STAGES.map((stage, idx) => {
+          {stages.map((stage, idx) => {
             const isSelected = activeStage === idx;
             const Icon = STAGE_ICONS[idx] ?? Compass;
             return (

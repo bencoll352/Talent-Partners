@@ -26,8 +26,8 @@ export function HeroSection({
 }: HeroSectionProps) {
   return (
     <section id="top" className="bg-white border-b border-[#E2E8F0]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-18 lg:py-20">
-        <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 lg:py-20">
+        <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           {/* Left Column: Modular & Construction Headhunting Authority */}
           <div className="lg:col-span-6 space-y-6">
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#007A80]">
@@ -52,11 +52,11 @@ export function HeroSection({
             </p>
 
             {/* Primary & Secondary Actions */}
-            <div className="flex flex-wrap items-center gap-3 pt-1">
+            <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 pt-1">
               <button
                 type="button"
                 onClick={onOpenClientBrief}
-                className="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-[#009DA5] hover:bg-[#007A80] rounded-lg transition-colors cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-3 text-sm font-semibold text-white bg-[#009DA5] hover:bg-[#007A80] rounded-lg transition-colors cursor-pointer"
               >
                 <span>Submit a Brief</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -64,7 +64,7 @@ export function HeroSection({
               <button
                 type="button"
                 onClick={onOpenCandidateDrawer}
-                className="px-5 py-3 text-sm font-semibold text-[#062B49] bg-white border border-[#CBD5E1] hover:border-[#062B49] rounded-lg transition-colors cursor-pointer"
+                className="inline-flex items-center justify-center min-h-[44px] px-5 py-3 text-sm font-semibold text-[#062B49] bg-white border border-[#CBD5E1] hover:border-[#062B49] rounded-lg transition-colors cursor-pointer"
               >
                 Join Talent Network
               </button>
@@ -91,12 +91,13 @@ export function HeroSection({
           <div className="lg:col-span-6">
             <div className="bg-[#062B49] text-white rounded-xl overflow-hidden border border-[#062B49] shadow-lg">
               {/* Prominent Recruitment Hero Image */}
-              <div className="relative h-64 sm:h-72 w-full overflow-hidden">
+              <div className="relative h-56 sm:h-72 w-full overflow-hidden">
                 <img
                   src="/images/hero-recruitment.webp"
                   alt="Construction and modular site leaders shaking hands in high-visibility gear"
                   width={1024}
                   height={723}
+                  fetchPriority="high"
                   className="w-full h-full object-cover object-[50%_18%]"
                 />
                 <div
