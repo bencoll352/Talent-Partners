@@ -530,3 +530,259 @@ export const FAQ_ITEMS: FaqItem[] = [
       'High-performing Directors, Commercial leads, and Site Managers rarely apply to adverts. Proactive market mapping and confidential direct headhunting protect your business plans and reach passive leaders you cannot access through agencies.',
   },
 ];
+
+export interface DeliverableItem {
+  title: string;
+  description: string;
+}
+
+export interface StrategicPillarItem {
+  id: string;
+  code: string;
+  title: string;
+  description: string;
+  bullets: string[];
+  searchModelLabel: string;
+  deliverables: DeliverableItem[];
+}
+
+export const STRATEGIC_PILLARS: StrategicPillarItem[] = [
+  {
+    id: 'headhunters',
+    code: 'PILLAR 01',
+    title: 'HEADHUNTERS',
+    description:
+      'Our flagship executive and technical headhunting service. We identify and secure passive C-Suite, DfMA, Commercial, and Factory/Site leaders currently delivering results for direct competitors.',
+    bullets: [
+      'Confidential direct outreach',
+      'Passive talent mapping',
+      'Technical & commercial vetting',
+      'Absolute discretion protocols',
+    ],
+    searchModelLabel: 'Retained Executive Headhunting',
+    deliverables: [
+      {
+        title: 'COMPETITOR TARGET MAPPING',
+        description:
+          'Primary-research org charts across Tier-1 and Tier-2 modular manufacturers, main contractors, and civils groups before outreach begins.',
+      },
+      {
+        title: 'NDA-FIRST CONFIDENTIAL APPROACH',
+        description:
+          'Discreet partner-to-candidate outreach protecting replacement mandates, M&A expansions, and senior career confidentiality.',
+      },
+      {
+        title: 'EVIDENCE-SCORED SHORTLIST DOSSIERS',
+        description:
+          'Every shortlisted leader is benchmarked on live P&L margin, factory OEE, RIBA freeze rigor, or turnkey site delivery.',
+      },
+      {
+        title: 'OFFER & 90-DAY RETENTION CONTROL',
+        description:
+          'Structured package negotiation, counter-offer mitigation through notice periods, and 30/60/90-day post-start check-ins.',
+      },
+    ],
+  },
+  {
+    id: 'strategic-recruitment',
+    code: 'PILLAR 02',
+    title: 'STRATEGIC RECRUITMENT',
+    description:
+      'Co-designed permanent and interim recruitment strategies across regional build divisions and offsite hubs—covering Site Managers, Senior QSs, Estimators, Design Managers, and Planners.',
+    bullets: [
+      'Regional competitor mapping',
+      'All-tier permanent & interim',
+      'Co-designed hiring brief',
+      'Role-specific competency vetting',
+    ],
+    searchModelLabel: 'Strategic Permanent & Interim Search',
+    deliverables: [
+      {
+        title: 'CO-DESIGNED SEARCH CALIBRATION',
+        description:
+          'Aligning hiring managers on realistic market packages, day rates, and essential tickets (SMSTS, CPCS, BPSS/SC) on day one.',
+      },
+      {
+        title: 'PERMANENT & INTERIM MOBILISATION',
+        description:
+          'Rapid access to pre-vetted Site Managers, Installation leads, Planners, and Quantity Surveyors within 5–10 calendar days.',
+      },
+      {
+        title: 'PRE-INTERVIEW TECHNICAL SCREENING',
+        description:
+          'Structured vetting across Asta/P6 logic, BIM LOD 400 fluency, JCT/NEC valuations, and offsite cranage experience.',
+      },
+      {
+        title: 'WEEKLY MARKET FEEDBACK',
+        description:
+          'Transparent weekly reporting on response rates, competitor compensation shifts, and active candidate pipeline progress.',
+      },
+    ],
+  },
+  {
+    id: 'growth-partnerships',
+    code: 'PILLAR 03',
+    title: 'GROWTH PARTNERSHIPS (RPO)',
+    description:
+      'Embedded multi-hire recruitment partnerships for modular factory scale-ups, regional contracting launches, and major framework mobilisations—operating as an extension of your leadership team.',
+    bullets: [
+      'End-to-end factory & site RPO',
+      'Project mobilisation spike support',
+      'Multi-role cohort sourcing',
+      'Onboarding & 90-day retention',
+    ],
+    searchModelLabel: 'Embedded Multi-Hire Partnership (RPO)',
+    deliverables: [
+      {
+        title: 'PHASED WORKFORCE SEQUENCING',
+        description:
+          'Mapping hiring waves directly to factory shift ramp-ups, RIBA design gates, and upcoming site crane installation dates.',
+      },
+      {
+        title: 'CROSS-DISCIPLINE COHORT HIRING',
+        description:
+          'Simultaneous delivery across Production, QA/QC, Design, Estimating, Commercial, and Site Management teams.',
+      },
+      {
+        title: 'DEDICATED SECTOR RESEARCH POD',
+        description:
+          'Ongoing talent pipelining across your target regions under a single written exclusivity and off-limits agreement.',
+      },
+      {
+        title: 'GOVERNANCE & RETENTION TRACKING',
+        description:
+          'Standardised interview scorecards, offer conversion analytics, and structured 90-day onboarding alignment.',
+      },
+    ],
+  },
+];
+
+export interface StrategicDifferenceItem {
+  title: string;
+  description: string;
+}
+
+export const STRATEGIC_DIFFERENCES: StrategicDifferenceItem[] = [
+  {
+    title: 'HEADHUNTING & PASSIVE CANDIDATES',
+    description:
+      'We combine direct headhunting with proactive passive talent mapping under absolute discretion—targeting proven high-performers who never apply to job boards.',
+  },
+  {
+    title: 'CONSTRUCTION & OFFSITE LITERACY',
+    description:
+      'Our consultants bring deep operational fluency across factory takt times, DfMA design freeze, JCT/NEC commercial risk, civils, MEP, and live site delivery.',
+  },
+  {
+    title: 'SECTOR EXCLUSIVITY GUARANTEE',
+    description:
+      'We operate a strict one-organisation-per-sector policy. When you retain Talent Partners, your direct competitors are blocked out across your agreed scope.',
+  },
+  {
+    title: 'TAILORED TO YOUR BRIEF',
+    description:
+      'No two mandates are identical. We audit your factory throughput, project pipeline, and leadership culture up front so every introduction is purposeful.',
+  },
+];
+
+export const KEY_DELIVERABLES: DeliverableItem[] = [
+  {
+    title: 'CONFIDENTIAL DIRECT OUTREACH',
+    description:
+      'Partner-led headhunting into named Tier-1 and regional competitors without alerting the wider market to your hiring plans.',
+  },
+  {
+    title: 'PASSIVE TALENT MAPPING',
+    description:
+      'Exhaustive primary research identifying high-performing leaders who are delivering results today and unavailable via agencies.',
+  },
+  {
+    title: 'REPUTATION-LED SHORTLISTING',
+    description:
+      'Calibrated 3–5 person shortlists backed by verified project, commercial margin, and factory throughput track records.',
+  },
+  {
+    title: 'TECHNICAL & SECTOR VETTING',
+    description:
+      'Role-specific assessment across BOPAS/NHBC compliance, BIM/DfMA workflows, JCT/NEC controls, and BPSS/SC site readiness.',
+  },
+];
+
+export interface CompanyValueItem {
+  title: string;
+  description: string;
+}
+
+export const COMPANY_VALUES: CompanyValueItem[] = [
+  {
+    title: 'INTEGRITY',
+    description:
+      'Honest market counsel, transparent fee structures, and strict off-limits ethics on every search.',
+  },
+  {
+    title: 'PARTNERSHIPS',
+    description:
+      'Long-term exclusivity with modular and construction leaders—never transactional CV broking.',
+  },
+  {
+    title: 'EXCELLENCE',
+    description:
+      '96% 12-month placement retention driven by rigorous technical and commercial vetting.',
+  },
+  {
+    title: 'INNOVATION',
+    description:
+      'Modern market-mapping workflows paired with firsthand built-environment search judgement.',
+  },
+  {
+    title: 'SECTOR GRIT',
+    description:
+      'Built by specialists who know factory bays, commercial reviews, and live site pressures.',
+  },
+];
+
+export interface OperationalImpactItem {
+  title: string;
+  metric: string;
+  description: string;
+}
+
+export const OPERATIONAL_IMPACT_ITEMS: OperationalImpactItem[] = [
+  {
+    title: 'ACCELERATED HIRING',
+    metric: '14-DAY SHORTLISTS',
+    description:
+      'Secure critical leadership, commercial, and site delivery talent before factory slots or crane dates slip.',
+  },
+  {
+    title: 'PRECISION HIRES',
+    metric: '96% 12-MONTH RETENTION',
+    description:
+      'Technical and commercial vetting ensures candidates align with factory OEE, margin targets, and site realities.',
+  },
+  {
+    title: 'OPERATIONAL ROI',
+    metric: 'LOWER COST OF MIS-HIRE',
+    description:
+      'Prevent costly programme delays, rework, and replacement fees through right-first-time executive headhunting.',
+  },
+  {
+    title: 'BALANCED TEAMS',
+    metric: 'FACTORY-TO-SITE FIT',
+    description:
+      'Unite automotive-grade lean discipline with construction commercial literacy across plant and site teams.',
+  },
+  {
+    title: 'SCALABILITY',
+    metric: 'PERMANENT & INTERIM',
+    description:
+      'Agile search delivery supporting single executive appointments, regional expansions, and rapid site mobilisations.',
+  },
+  {
+    title: 'SECTOR INTEL',
+    metric: 'REAL-TIME MARKET MAPPING',
+    description:
+      'Live intelligence on competitor leadership moves, regional day rates, and scarce DfMA/commercial talent pools.',
+  },
+];
+

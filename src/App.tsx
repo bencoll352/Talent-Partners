@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { AboutSection } from './components/AboutSection';
+import { StrategicPillarsSection } from './components/StrategicPillarsSection';
+import { OperationalImpactSection } from './components/OperationalImpactSection';
 import { TrackRecordSection } from './components/TrackRecordSection';
 import { RolesSection } from './components/RolesSection';
 import {
@@ -99,7 +101,16 @@ export function App() {
               enquiryType: 'Sector Exclusivity & Availability Enquiry',
             })
           }
+          onOpenClientBrief={() => openClientBrief(null)}
         />
+
+        <StrategicPillarsSection
+          onCommissionPillar={(searchModelLabel) =>
+            openClientBrief({ searchModel: searchModelLabel })
+          }
+        />
+
+        <OperationalImpactSection />
 
         <TrackRecordSection
           onBriefSimilarSearch={(verticalLabel, sector) =>

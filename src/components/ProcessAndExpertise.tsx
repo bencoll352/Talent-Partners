@@ -77,7 +77,7 @@ export function ProcessAndExpertise({
     <section
       id="process"
       ref={ref}
-      className="py-16 sm:py-20 bg-white border-b border-[#E2E8F0] scroll-mt-24"
+      className="py-16 sm:py-20 bg-[#F8F9FA] border-b border-[#E2E8F0] scroll-mt-24"
     >
       <div
         className={`max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14 reveal-base ${
@@ -176,7 +176,7 @@ export function ProcessAndExpertise({
         {/* 3. Compact Scope & Time-to-Hire Estimator (#estimator) */}
         <div
           id="estimator"
-          className="scroll-mt-28 bg-[#F8F9FA] border border-[#E2E8F0] border-t-2 border-t-[#009DA5] rounded-xl p-6 sm:p-8"
+          className="scroll-mt-28 bg-white border border-[#E2E8F0] border-t-2 border-t-[#009DA5] rounded-xl p-6 sm:p-8"
         >
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-[#E2E8F0]">
             <div className="flex items-start gap-4">

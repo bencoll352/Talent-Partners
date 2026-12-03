@@ -8,7 +8,7 @@ export function FaqSection() {
     <section
       id="faq"
       ref={ref}
-      className="py-16 sm:py-20 bg-[#F8F9FA] border-b border-[#E2E8F0]"
+      className="py-16 sm:py-20 bg-white border-b border-[#E2E8F0]"
     >
       <div
         className={`max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal-base ${
