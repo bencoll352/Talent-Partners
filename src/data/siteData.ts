@@ -2,6 +2,7 @@ export type PageRoute =
   | '/'
   | '/modular-recruitment'
   | '/construction-recruitment'
+  | '/insights'
   | '/about'
   | '/contact';
 
@@ -30,6 +31,7 @@ export const NAV_LINKS: NavLinkItem[] = [
   { label: 'Home', path: '/' },
   { label: 'Modular Recruitment', path: '/modular-recruitment' },
   { label: 'Construction Recruitment', path: '/construction-recruitment' },
+  { label: 'Insights', path: '/insights' },
   { label: 'About Us', path: '/about' },
   { label: 'Contact Us', path: '/contact' },
 ];

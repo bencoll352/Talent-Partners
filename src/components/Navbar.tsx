@@ -43,10 +43,10 @@ export function Navbar({
             />
           </a>
 
-          {/* Center 5-Page Navigation Links */}
+          {/* Center 6-Page Navigation Links */}
           <nav
             aria-label="Primary navigation"
-            className="hidden xl:flex items-center gap-6"
+            className="hidden xl:flex items-center gap-4 2xl:gap-6"
           >
             {NAV_LINKS.map((link) => {
               const isActive = currentRoute === link.path;

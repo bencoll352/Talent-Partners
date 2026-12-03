@@ -1,3 +1,4 @@
+import { findInsightBySlug } from '../data/insightsData';
 import { FAQ_ITEMS, type PageRoute } from '../data/siteData';
 
 const BASE_URL = 'https://talent-partners-mmc.web.app';
@@ -34,17 +35,23 @@ const ROUTE_SEO: Record<PageRoute, RouteSeoConfig> = {
     image: `${BASE_URL}/images/construction-site.webp`,
     breadcrumbName: 'Construction Recruitment',
   },
-  '/about': {
+  '/insights': {
     title:
-      'About Us | Forged in Construction & Offsite | Talent Partners',
+      'Industry Intelligence & Insights | UK Construction & Modular Recruitment | Talent Partners',
+    description:
+      'UK Construction & Modular/Offsite market reports, Building Safety Act Gateway 2 analysis, salary benchmarks, and leadership talent intelligence from Talent Partners.',
+    image: `${BASE_URL}/images/insights-infrastructure.jpg`,
+    breadcrumbName: 'Insights',
+  },
+  '/about': {
+    title: 'About Us | Forged in Construction & Offsite | Talent Partners',
     description:
       'Built by construction and recruitment specialists—learn about our partner-led search model, strict One Organisation Per Sector exclusivity guarantee, strategic difference, and core values.',
     image: `${BASE_URL}/images/talent-hardhat-select.webp`,
     breadcrumbName: 'About Us',
   },
   '/contact': {
-    title:
-      'Contact Us | sim@talentpartnersuk.com | Talent Partners',
+    title: 'Contact Us | sim@talentpartnersuk.com | Talent Partners',
     description:
       'Contact Talent Partners directly via sim@talentpartnersuk.com to check sub-sector exclusivity availability, submit a Permanent or Temporary search brief, or join our confidential talent network.',
     image: `${BASE_URL}/images/hero-recruitment.webp`,
@@ -52,7 +59,12 @@ const ROUTE_SEO: Record<PageRoute, RouteSeoConfig> = {
   },
 };
 
-function setMetaTag(selector: string, attribute: 'name' | 'property', key: string, content: string) {
+function setMetaTag(
+  selector: string,
+  attribute: 'name' | 'property',
+  key: string,
+  content: string
+) {
   let el = document.querySelector<HTMLMetaElement>(selector);
   if (!el) {
     el = document.createElement('meta');
@@ -62,8 +74,12 @@ function setMetaTag(selector: string, attribute: 'name' | 'property', key: strin
   el.setAttribute('content', content);
 }
 
-function buildRouteJsonLd(route: PageRoute, meta: RouteSeoConfig): Record<string, unknown> {
-  const canonicalUrl = `${BASE_URL}${route === '/' ? '/' : route}`;
+function buildRouteJsonLd(
+  route: PageRoute,
+  meta: RouteSeoConfig,
+  canonicalUrl: string,
+  insightSlug?: string | null
+): Record<string, unknown> {
   const graph: Array<Record<string, unknown>> = [];
 
   if (route === '/') {
@@ -87,16 +103,42 @@ function buildRouteJsonLd(route: PageRoute, meta: RouteSeoConfig): Record<string
         },
       })),
     });
+  } else if (route === '/insights' && insightSlug) {
+    const resolved = findInsightBySlug(insightSlug);
+    graph.push({
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${BASE_URL}/` },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: 'Insights',
+          item: `${BASE_URL}/insights`,
+        },
+        {
+          '@type': 'ListItem',
+          position: 3,
+          name: resolved ? resolved.item.title : 'Article',
+          item: canonicalUrl,
+        },
+      ],
+    });
+    if (resolved) {
+      graph.push({
+        '@type': 'Article',
+        headline: resolved.item.title,
+        description: resolved.item.excerpt,
+        image: meta.image,
+        author: { '@type': 'Organization', name: 'Talent Partners' },
+        publisher: { '@id': `${BASE_URL}/#organization` },
+        mainEntityOfPage: canonicalUrl,
+      });
+    }
   } else {
     graph.push({
       '@type': 'BreadcrumbList',
       itemListElement: [
-        {
-          '@type': 'ListItem',
-          position: 1,
-          name: 'Home',
-          item: `${BASE_URL}/`,
-        },
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${BASE_URL}/` },
         {
           '@type': 'ListItem',
           position: 2,
@@ -141,6 +183,17 @@ function buildRouteJsonLd(route: PageRoute, meta: RouteSeoConfig): Record<string
     });
   }
 
+  if (route === '/insights' && !insightSlug) {
+    graph.push({
+      '@type': 'CollectionPage',
+      '@id': `${canonicalUrl}#insights`,
+      url: canonicalUrl,
+      name: meta.title,
+      description: meta.description,
+      isPartOf: { '@id': `${BASE_URL}/#website` },
+    });
+  }
+
   if (route === '/about') {
     graph.push({
       '@type': 'AboutPage',
@@ -174,9 +227,28 @@ function buildRouteJsonLd(route: PageRoute, meta: RouteSeoConfig): Record<string
   };
 }
 
-export function applyRouteSeo(route: PageRoute): void {
-  const meta = ROUTE_SEO[route];
-  const canonicalUrl = `${BASE_URL}${route === '/' ? '/' : route}`;
+export function applyRouteSeo(
+  route: PageRoute,
+  insightSlug?: string | null
+): void {
+  const baseMeta = ROUTE_SEO[route];
+  let meta = baseMeta;
+  let canonicalUrl = `${BASE_URL}${route === '/' ? '/' : route}`;
+
+  if (route === '/insights' && insightSlug) {
+    const resolved = findInsightBySlug(insightSlug);
+    if (resolved) {
+      meta = {
+        title: `${resolved.item.title} | Talent Partners Insights`,
+        description: resolved.item.excerpt,
+        image:
+          resolved.type === 'article'
+            ? `${BASE_URL}${resolved.item.imageSrc}`
+            : `${BASE_URL}/images/insights-infrastructure.jpg`,
+      };
+      canonicalUrl = `${BASE_URL}/insights/${insightSlug}`;
+    }
+  }
 
   document.title = meta.title;
 
@@ -199,7 +271,9 @@ export function applyRouteSeo(route: PageRoute): void {
   );
   setMetaTag('meta[name="twitter:image"]', 'name', 'twitter:image', meta.image);
 
-  let canonicalEl = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+  let canonicalEl = document.querySelector<HTMLLinkElement>(
+    'link[rel="canonical"]'
+  );
   if (!canonicalEl) {
     canonicalEl = document.createElement('link');
     canonicalEl.setAttribute('rel', 'canonical');
@@ -207,12 +281,16 @@ export function applyRouteSeo(route: PageRoute): void {
   }
   canonicalEl.setAttribute('href', canonicalUrl);
 
-  let scriptEl = document.getElementById('route-jsonld') as HTMLScriptElement | null;
+  let scriptEl = document.getElementById(
+    'route-jsonld'
+  ) as HTMLScriptElement | null;
   if (!scriptEl) {
     scriptEl = document.createElement('script');
     scriptEl.type = 'application/ld+json';
     scriptEl.id = 'route-jsonld';
     document.head.appendChild(scriptEl);
   }
-  scriptEl.textContent = JSON.stringify(buildRouteJsonLd(route, meta));
+  scriptEl.textContent = JSON.stringify(
+    buildRouteJsonLd(route, meta, canonicalUrl, insightSlug)
+  );
 }

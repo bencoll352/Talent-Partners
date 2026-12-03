@@ -161,6 +161,9 @@ function getOpeningGreeting(page: PageRoute): string {
   if (page === '/construction-recruitment') {
     return 'Welcome to PartnerPlus. Need permanent Commercial, Pre-Construction, or Operations leadership—or urgent SMSTS site and MEP cover? Choose a track below to get started.';
   }
+  if (page === '/insights') {
+    return 'Welcome to PartnerPlus. Want to discuss how BSA Gateway 2, infrastructure hiring trends, or modular leadership affect your next mandate? Select a track or ask a question.';
+  }
   return "Get Ready: Get Set. I’m PartnerPlus, your direct Talent Partners search desk. How can I help today?";
 }
 

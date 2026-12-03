@@ -15,25 +15,46 @@ import { AboutPage } from './pages/AboutPage';
 import { ConstructionPage } from './pages/ConstructionPage';
 import { ContactPage } from './pages/ContactPage';
 import { HomePage } from './pages/HomePage';
+import { InsightDetailPage } from './pages/InsightDetailPage';
+import { InsightsPage } from './pages/InsightsPage';
 import { ModularPage } from './pages/ModularPage';
 import { applyRouteSeo } from './utils/seo';
 
-function normalizeRoute(pathname: string): PageRoute {
+interface ParsedLocation {
+  route: PageRoute;
+  insightSlug: string | null;
+  normalizedPath: string;
+}
+
+function parseLocationPath(pathname: string): ParsedLocation {
   const cleaned = pathname.replace(/\/+$/, '') || '/';
+  if (cleaned.startsWith('/insights/')) {
+    const slug = cleaned.slice('/insights/'.length).trim();
+    if (slug) {
+      return {
+        route: '/insights',
+        insightSlug: slug,
+        normalizedPath: `/insights/${slug}`,
+      };
+    }
+  }
+  if (cleaned === '/insights') {
+    return { route: '/insights', insightSlug: null, normalizedPath: '/insights' };
+  }
   if (
     cleaned === '/modular-recruitment' ||
     cleaned === '/construction-recruitment' ||
     cleaned === '/about' ||
     cleaned === '/contact'
   ) {
-    return cleaned;
+    return { route: cleaned, insightSlug: null, normalizedPath: cleaned };
   }
-  return '/';
+  return { route: '/', insightSlug: null, normalizedPath: '/' };
 }
 
 export function App() {
-  const [currentRoute, setCurrentRoute] = useState<PageRoute>(() =>
-    normalizeRoute(window.location.pathname)
+  const [locationState, setLocationState] = useState<ParsedLocation>(() =>
+    parseLocationPath(window.location.pathname)
   );
   const [clientModalOpen, setClientModalOpen] = useState(false);
   const [clientPrefill, setClientPrefill] =
@@ -43,25 +64,32 @@ export function App() {
     useState<CandidateDrawerPrefill | null>(null);
 
   useEffect(() => {
-    applyRouteSeo(currentRoute);
-  }, [currentRoute]);
+    applyRouteSeo(locationState.route, locationState.insightSlug);
+  }, [locationState.route, locationState.insightSlug]);
 
   useEffect(() => {
     const handlePopState = () => {
-      setCurrentRoute(normalizeRoute(window.location.pathname));
+      setLocationState(parseLocationPath(window.location.pathname));
     };
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
-  const navigate = useCallback((route: PageRoute) => {
-    const normalized = normalizeRoute(route);
-    if (window.location.pathname !== normalized) {
-      window.history.pushState({}, '', normalized);
+  const navigatePath = useCallback((path: string) => {
+    const parsed = parseLocationPath(path);
+    if (window.location.pathname !== parsed.normalizedPath) {
+      window.history.pushState({}, '', parsed.normalizedPath);
     }
-    setCurrentRoute(normalized);
+    setLocationState(parsed);
     window.scrollTo({ top: 0, left: 0 });
   }, []);
+
+  const navigate = useCallback(
+    (route: PageRoute) => {
+      navigatePath(route);
+    },
+    [navigatePath]
+  );
 
   const openClientBrief = useCallback(
     (prefill: ClientBriefPrefill | null = null) => {
@@ -81,6 +109,8 @@ export function App() {
     []
   );
 
+  const { route: currentRoute, insightSlug } = locationState;
+
   return (
     <div className="min-h-screen flex flex-col bg-white text-[#062B49] overflow-x-clip">
       <a
@@ -94,7 +124,7 @@ export function App() {
         currentRoute={currentRoute}
         onNavigate={navigate}
         onOpenClientBrief={() => openClientBrief(null)}
-        onOpenCandidateDrawer={openCandidateDrawer}
+        onOpenCandidateDrawer={() => openCandidateDrawer()}
       />
 
       <main id="main-content" className="flex-1">
@@ -102,7 +132,7 @@ export function App() {
           <HomePage
             onNavigate={navigate}
             onOpenClientBrief={openClientBrief}
-            onOpenCandidateDrawer={openCandidateDrawer}
+            onOpenCandidateDrawer={() => openCandidateDrawer()}
           />
         )}
         {currentRoute === '/modular-recruitment' && (
@@ -117,6 +147,17 @@ export function App() {
             onOpenClientBrief={openClientBrief}
           />
         )}
+        {currentRoute === '/insights' &&
+          (insightSlug ? (
+            <InsightDetailPage
+              slug={insightSlug}
+              onNavigate={navigate}
+              onNavigatePath={navigatePath}
+              onOpenClientBrief={openClientBrief}
+            />
+          ) : (
+            <InsightsPage onNavigatePath={navigatePath} />
+          ))}
         {currentRoute === '/about' && (
           <AboutPage
             onNavigate={navigate}
@@ -126,7 +167,7 @@ export function App() {
         {currentRoute === '/contact' && (
           <ContactPage
             onOpenClientBrief={openClientBrief}
-            onOpenCandidateDrawer={openCandidateDrawer}
+            onOpenCandidateDrawer={() => openCandidateDrawer()}
           />
         )}
       </main>
@@ -134,7 +175,7 @@ export function App() {
       <Footer
         onNavigate={navigate}
         onOpenClientBrief={() => openClientBrief(null)}
-        onOpenCandidateDrawer={openCandidateDrawer}
+        onOpenCandidateDrawer={() => openCandidateDrawer()}
       />
 
       <ClientBriefModal
