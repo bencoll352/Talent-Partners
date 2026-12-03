@@ -73,7 +73,7 @@ export function ModularPage({
                   onClick={() =>
                     onOpenClientBrief({
                       sector: 'Modular & Volumetric Offsite',
-                      vertical: 'Modular, Offsite & Manufacturing Ops',
+                      vertical: 'Factory Operations, Lean & QA/QC',
                     })
                   }
                   className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-3 text-sm font-semibold text-white bg-[#009DA5] hover:bg-[#007A80] rounded-lg transition-colors cursor-pointer"
@@ -187,12 +187,12 @@ export function ModularPage({
               FULL-SPECTRUM OFFSITE COVERAGE
             </p>
             <h2 className="text-2xl sm:text-3xl font-bold text-[#062B49]">
-              Permanent &amp; Temporary Offsite Roles Matrix
+              Permanent &amp; Temporary Modular Jobs Matrix
             </h2>
             <p className="mt-2.5 text-base text-[#475569]">
-              End-to-end functional coverage from boardroom vesting decisions
-              and DfMA engineering through to factory production bays and crane
-              handover.
+              End-to-end Modular &amp; Offsite coverage from boardroom vesting
+              decisions and DfMA engineering through to factory production bays
+              and modular site crane handover.
             </p>
           </div>
 
@@ -345,7 +345,7 @@ export function ModularPage({
                   onOpenClientBrief({
                     enquiryType: 'Modular Sub-Sector Exclusivity Enquiry',
                     sector: 'Modular & Volumetric Offsite',
-                    vertical: 'Modular, Offsite & Manufacturing Ops',
+                    vertical: 'Factory Operations, Lean & QA/QC',
                   })
                 }
                 className="inline-flex items-center justify-center gap-2 min-h-[44px] w-full sm:w-auto px-6 py-4 bg-[#009DA5] hover:bg-[#007A80] text-white text-xs font-semibold uppercase tracking-wider rounded-lg transition-colors cursor-pointer shrink-0"
@@ -364,10 +364,10 @@ export function ModularPage({
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
             <div className="max-w-2xl">
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#007A80] mb-2">
-                KEY MODULAR APPOINTMENTS
+                MODULAR &amp; OFFSITE JOBS
               </p>
               <h2 className="text-2xl sm:text-3xl font-bold text-[#062B49]">
-                Permanent &amp; Temporary Modular Roles We Cover
+                Key Permanent &amp; Temporary Modular Jobs We Recruit
               </h2>
             </div>
             <button
@@ -375,7 +375,7 @@ export function ModularPage({
               onClick={() =>
                 onOpenClientBrief({
                   sector: 'Modular & Volumetric Offsite',
-                  vertical: 'Modular, Offsite & Manufacturing Ops',
+                  vertical: 'Factory Operations, Lean & QA/QC',
                 })
               }
               className="w-full sm:w-auto min-h-[44px] px-5 py-2.5 bg-[#009DA5] hover:bg-[#007A80] text-white text-sm font-semibold rounded-lg transition-colors cursor-pointer self-start md:self-auto"

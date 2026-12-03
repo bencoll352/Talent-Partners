@@ -33,7 +33,7 @@ export function TrackRecordSection({
             RECRUITMENT TRACK RECORD
           </p>
           <h2 className="text-2xl sm:text-3xl font-bold text-[#062B49]">
-            Recent Mandates &amp; Recruitment Delivery Across Construction
+            Recent Mandates Across Modular &amp; Construction
           </h2>
           <p className="mt-2.5 text-base text-[#475569]">
             Representative permanent and temporary placements delivered across

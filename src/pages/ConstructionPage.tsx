@@ -69,7 +69,7 @@ export function ConstructionPage({
                   onClick={() =>
                     onOpenClientBrief({
                       sector: 'Main Contracting (Commercial / Residential)',
-                      vertical: 'Site Operations, Civils & MEP Delivery',
+                      vertical: 'Site, Civils & MEP Delivery',
                     })
                   }
                   className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-3 text-sm font-semibold text-white bg-[#009DA5] hover:bg-[#007A80] rounded-lg transition-colors cursor-pointer"
@@ -183,12 +183,12 @@ export function ConstructionPage({
               FULL-SPECTRUM CONSTRUCTION COVERAGE
             </p>
             <h2 className="text-2xl sm:text-3xl font-bold text-[#062B49]">
-              Permanent &amp; Temporary Construction Roles Matrix
+              Permanent &amp; Temporary Construction Jobs Matrix
             </h2>
             <p className="mt-2.5 text-base text-[#475569]">
-              Covering boardroom governance, commercial cost control, winning
-              two-stage bids, and boots-on-the-ground site, civils, and MEP
-              delivery.
+              Covering regional P&amp;L boardrooms, JCT/NEC4 commercial cost
+              control, winning two-stage bids, and boots-on-the-ground site,
+              civils, and MEP delivery.
             </p>
           </div>
 
@@ -342,7 +342,7 @@ export function ConstructionPage({
                   onOpenClientBrief({
                     enquiryType: 'Construction Regional Exclusivity Enquiry',
                     sector: 'Main Contracting (Commercial / Residential)',
-                    vertical: 'Site Operations, Civils & MEP Delivery',
+                    vertical: 'Site, Civils & MEP Delivery',
                   })
                 }
                 className="inline-flex items-center justify-center gap-2 min-h-[44px] w-full sm:w-auto px-6 py-4 bg-[#009DA5] hover:bg-[#007A80] text-white text-xs font-semibold uppercase tracking-wider rounded-lg transition-colors cursor-pointer shrink-0"
@@ -361,10 +361,10 @@ export function ConstructionPage({
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
             <div className="max-w-2xl">
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#007A80] mb-2">
-                KEY CONSTRUCTION APPOINTMENTS
+                CONSTRUCTION, CIVILS &amp; MEP JOBS
               </p>
               <h2 className="text-2xl sm:text-3xl font-bold text-[#062B49]">
-                Permanent &amp; Temporary Construction Roles We Cover
+                Key Permanent &amp; Temporary Construction Jobs We Recruit
               </h2>
             </div>
             <button
@@ -372,7 +372,7 @@ export function ConstructionPage({
               onClick={() =>
                 onOpenClientBrief({
                   sector: 'Main Contracting (Commercial / Residential)',
-                  vertical: 'Site Operations, Civils & MEP Delivery',
+                  vertical: 'Site, Civils & MEP Delivery',
                 })
               }
               className="w-full sm:w-auto min-h-[44px] px-5 py-2.5 bg-[#009DA5] hover:bg-[#007A80] text-white text-sm font-semibold rounded-lg transition-colors cursor-pointer self-start md:self-auto"

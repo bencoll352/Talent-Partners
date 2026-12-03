@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react';
 import type { FormEvent } from 'react';
 import { CheckCircle2, X } from 'lucide-react';
 import {
-  PRACTICE_VERTICAL_OPTIONS,
+  CONSTRUCTION_VERTICAL_OPTIONS,
+  MODULAR_VERTICAL_OPTIONS,
   type PlacementTypeOption,
   type SectorOption,
   type UrgencyOption,
@@ -54,10 +55,10 @@ export function ClientBriefModal({
   const [organisation, setOrganisation] = useState('');
   const [email, setEmail] = useState('');
   const [enquiryLabel, setEnquiryLabel] = useState('Confidential client brief');
-  const [vertical, setVertical] = useState(PRACTICE_VERTICAL_OPTIONS[0]);
   const [sector, setSector] = useState<SectorOption>(
     'Modular & Volumetric Offsite'
   );
+  const [vertical, setVertical] = useState(MODULAR_VERTICAL_OPTIONS[0]);
   const [placementType, setPlacementType] =
     useState<PlacementTypeOption>('Permanent');
   const [urgency, setUrgency] = useState<UrgencyOption>('Project Mobilisation');
@@ -66,13 +67,29 @@ export function ClientBriefModal({
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [submittedRef, setSubmittedRef] = useState<string | null>(null);
 
+  const availableVerticals =
+    sector === 'Modular & Volumetric Offsite'
+      ? MODULAR_VERTICAL_OPTIONS
+      : CONSTRUCTION_VERTICAL_OPTIONS;
+
   useEffect(() => {
     if (!isOpen) return;
     setSubmittedRef(null);
     setErrors({});
     setEnquiryLabel(prefill?.enquiryType ?? 'Confidential client brief');
-    if (prefill?.vertical) setVertical(prefill.vertical);
+    const nextSector = prefill?.sector ?? 'Modular & Volumetric Offsite';
     if (prefill?.sector) setSector(prefill.sector);
+    const listForSector =
+      nextSector === 'Modular & Volumetric Offsite'
+        ? MODULAR_VERTICAL_OPTIONS
+        : CONSTRUCTION_VERTICAL_OPTIONS;
+    if (prefill?.vertical && listForSector.includes(prefill.vertical)) {
+      setVertical(prefill.vertical);
+    } else if (prefill?.vertical) {
+      setVertical(prefill.vertical);
+    } else {
+      setVertical(listForSector[0]);
+    }
     if (prefill?.placementType) setPlacementType(prefill.placementType);
     if (prefill?.urgency) setUrgency(prefill.urgency);
 
@@ -344,7 +361,7 @@ export function ClientBriefModal({
                   onChange={(e) => setVertical(e.target.value)}
                   className="w-full min-h-[44px] px-3 py-2.5 text-base sm:text-sm border border-[#E2E8F0] bg-white focus:border-[#009DA5] focus:outline-none rounded-lg"
                 >
-                  {PRACTICE_VERTICAL_OPTIONS.map((opt) => (
+                  {availableVerticals.map((opt) => (
                     <option key={opt} value={opt}>
                       {opt}
                     </option>
@@ -362,7 +379,17 @@ export function ClientBriefModal({
                 <select
                   id="brief-sector"
                   value={sector}
-                  onChange={(e) => setSector(e.target.value as SectorOption)}
+                  onChange={(e) => {
+                    const nextSec = e.target.value as SectorOption;
+                    setSector(nextSec);
+                    const nextList =
+                      nextSec === 'Modular & Volumetric Offsite'
+                        ? MODULAR_VERTICAL_OPTIONS
+                        : CONSTRUCTION_VERTICAL_OPTIONS;
+                    if (!nextList.includes(vertical)) {
+                      setVertical(nextList[0]);
+                    }
+                  }}
                   className="w-full min-h-[44px] px-3 py-2.5 text-base sm:text-sm border border-[#E2E8F0] bg-white focus:border-[#009DA5] focus:outline-none rounded-lg"
                 >
                   {SECTOR_CHOICES.map((s) => (
