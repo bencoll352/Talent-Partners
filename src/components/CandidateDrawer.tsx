@@ -6,8 +6,17 @@ import {
   type SectorOption,
 } from '../data/siteData';
 
+export interface CandidateDrawerPrefill {
+  fullName?: string;
+  specialism?: string;
+  engagementPreference?: string;
+  email?: string;
+  linkedinUrl?: string;
+}
+
 interface CandidateDrawerProps {
   isOpen: boolean;
+  prefill?: CandidateDrawerPrefill | null;
   onClose: () => void;
 }
 
@@ -30,7 +39,11 @@ const ENGAGEMENT_PREFERENCES = [
   'Open to Permanent & Temporary',
 ];
 
-export function CandidateDrawer({ isOpen, onClose }: CandidateDrawerProps) {
+export function CandidateDrawer({
+  isOpen,
+  prefill,
+  onClose,
+}: CandidateDrawerProps) {
   const [fullName, setFullName] = useState('');
   const [currentRole, setCurrentRole] = useState('');
   const [email, setEmail] = useState('');
@@ -53,12 +66,27 @@ export function CandidateDrawer({ isOpen, onClose }: CandidateDrawerProps) {
     if (!isOpen) return;
     setProfileRef(null);
     setErrors({});
+    if (prefill?.fullName) setFullName(prefill.fullName);
+    if (prefill?.email) setEmail(prefill.email);
+    if (prefill?.linkedinUrl) setLinkedinUrl(prefill.linkedinUrl);
+    if (
+      prefill?.specialism &&
+      PRACTICE_VERTICAL_OPTIONS.includes(prefill.specialism)
+    ) {
+      setSpecialism(prefill.specialism);
+    }
+    if (
+      prefill?.engagementPreference &&
+      ENGAGEMENT_PREFERENCES.includes(prefill.engagementPreference)
+    ) {
+      setEngagementPreference(prefill.engagementPreference);
+    }
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [isOpen, onClose]);
+  }, [isOpen, prefill, onClose]);
 
   if (!isOpen) return null;
 

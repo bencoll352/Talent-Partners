@@ -1,11 +1,15 @@
 import { useCallback, useEffect, useState } from 'react';
-import { CandidateDrawer } from './components/CandidateDrawer';
+import {
+  CandidateDrawer,
+  type CandidateDrawerPrefill,
+} from './components/CandidateDrawer';
 import {
   ClientBriefModal,
   type ClientBriefPrefill,
 } from './components/ClientBriefModal';
 import { Footer } from './components/Footer';
 import { Navbar } from './components/Navbar';
+import { PartnerPlusChat } from './components/PartnerPlusChat';
 import type { PageRoute } from './data/siteData';
 import { AboutPage } from './pages/AboutPage';
 import { ConstructionPage } from './pages/ConstructionPage';
@@ -35,6 +39,8 @@ export function App() {
   const [clientPrefill, setClientPrefill] =
     useState<ClientBriefPrefill | null>(null);
   const [candidateDrawerOpen, setCandidateDrawerOpen] = useState(false);
+  const [candidatePrefill, setCandidatePrefill] =
+    useState<CandidateDrawerPrefill | null>(null);
 
   useEffect(() => {
     applyRouteSeo(currentRoute);
@@ -66,10 +72,14 @@ export function App() {
     []
   );
 
-  const openCandidateDrawer = useCallback(() => {
-    setClientModalOpen(false);
-    setCandidateDrawerOpen(true);
-  }, []);
+  const openCandidateDrawer = useCallback(
+    (prefill: CandidateDrawerPrefill | null = null) => {
+      setCandidatePrefill(prefill);
+      setClientModalOpen(false);
+      setCandidateDrawerOpen(true);
+    },
+    []
+  );
 
   return (
     <div className="min-h-screen flex flex-col bg-white text-[#062B49] overflow-x-clip">
@@ -135,7 +145,15 @@ export function App() {
 
       <CandidateDrawer
         isOpen={candidateDrawerOpen}
+        prefill={candidatePrefill}
         onClose={() => setCandidateDrawerOpen(false)}
+      />
+
+      <PartnerPlusChat
+        currentPage={currentRoute}
+        onNavigate={navigate}
+        onOpenClientBrief={openClientBrief}
+        onOpenCandidateDrawer={openCandidateDrawer}
       />
     </div>
   );

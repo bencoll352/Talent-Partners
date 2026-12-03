@@ -18,6 +18,10 @@ export interface ClientBriefPrefill {
   urgency?: UrgencyOption;
   seniority?: string;
   searchModel?: string;
+  name?: string;
+  organisation?: string;
+  email?: string;
+  summaryNote?: string;
 }
 
 interface ClientBriefModalProps {
@@ -90,6 +94,9 @@ export function ClientBriefModal({
     } else {
       setVertical(listForSector[0]);
     }
+    if (prefill?.name) setName(prefill.name);
+    if (prefill?.organisation) setOrganisation(prefill.organisation);
+    if (prefill?.email) setEmail(prefill.email);
     if (prefill?.placementType) setPlacementType(prefill.placementType);
     if (prefill?.urgency) setUrgency(prefill.urgency);
 
@@ -98,7 +105,8 @@ export function ClientBriefModal({
       prefill?.roleTitle ||
       prefill?.seniority ||
       prefill?.searchModel ||
-      prefill?.placementType
+      prefill?.placementType ||
+      prefill?.summaryNote
     ) {
       const parts = [
         prefill.enquiryType ? `Enquiry Type: ${prefill.enquiryType}` : null,
@@ -106,6 +114,7 @@ export function ClientBriefModal({
         prefill.placementType ? `Placement Type: ${prefill.placementType}` : null,
         prefill.seniority ? `Role Tier: ${prefill.seniority}` : null,
         prefill.searchModel ? `Search Model: ${prefill.searchModel}` : null,
+        prefill.summaryNote ? prefill.summaryNote : null,
       ].filter(Boolean);
       setSummary(parts.join(' | ') + '\n');
     }
