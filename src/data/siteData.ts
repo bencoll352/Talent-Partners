@@ -16,6 +16,11 @@ export type SectorOption =
   | 'Civil Engineering & Infrastructure'
   | 'MEP & Building Services';
 
+export type PlacementTypeOption =
+  | 'Permanent'
+  | 'Temporary / Contract'
+  | 'Permanent & Temporary';
+
 export type UrgencyOption =
   | 'Project Mobilisation'
   | 'Factory & Regional Scale-Up'
@@ -36,8 +41,8 @@ export const NAV_LINKS: NavLinkItem[] = [
 ];
 
 export const HERO_BULLETS: string[] = [
-  'Modular & Offsite Construction (Volumetric, Panelised & MMC)',
-  'Main Contracting, Commercial, Residential & Civils',
+  'Permanent & Temporary / Contract Headhunting & Recruitment',
+  'Two Dedicated Sector Specialisms: Modular & Offsite and Construction',
   'Exclusive One-Partner-Per-Sector Headhunting Guarantee',
 ];
 
@@ -51,12 +56,12 @@ export const HERO_BENCHMARKS: HeroBenchmark[] = [
   {
     value: '96%',
     title: '12-Month Placement Retention',
-    detail: 'Audited across C-Suite, Commercial, Operations & Site Leadership',
+    detail: 'Audited across Permanent & Temporary C-Suite, Commercial & Site hires',
   },
   {
     value: '14-Day',
     title: 'Calibrated Shortlist Delivery',
-    detail: 'Competency-scored, pre-vetted dossiers from brief lock-in',
+    detail: 'Permanent headhunting dossiers in 14 days; temporary staff in 3–7 days',
   },
   {
     value: '1 Partner',
@@ -109,12 +114,66 @@ export const SEARCH_PRINCIPLES: SearchPrinciple[] = [
   },
 ];
 
-export interface MandateCaseItem {
-  id: string;
+export interface SectorSpecialismItem {
+  id: 'modular' | 'construction';
   code: string;
   title: string;
   imageSrc: string;
   imageAlt: string;
+  staffingBadge: string;
+  summary: string;
+  highlights: string[];
+  defaultTab: SpecialismId;
+  sectorOption: SectorOption;
+  verticalLabel: string;
+}
+
+export const SECTOR_SPECIALISMS: SectorSpecialismItem[] = [
+  {
+    id: 'modular',
+    code: 'SECTOR 01 // MODULAR & OFFSITE',
+    title: 'Modular & Offsite Construction',
+    imageSrc: '/images/modular-hero-pavilion.jpg',
+    imageAlt:
+      'Completed modular offsite building representing Talent Partners Modular & Offsite recruitment specialism',
+    staffingBadge: 'Permanent & Temporary Staff',
+    summary:
+      'Headhunting and recruiting permanent executive, factory, design, and commercial leaders alongside temporary/contract site, installation, and commissioning talent for volumetric, panelised, and MMC manufacturers.',
+    highlights: [
+      'Volumetric, Panelised, Pod & MMC Manufacturers',
+      'Permanent Executive, DfMA, Plant & Commercial Hires',
+      'Temporary & Contract Modular Site, Crane & Installation Staff',
+    ],
+    defaultTab: 'modular-ops',
+    sectorOption: 'Modular & Volumetric Offsite',
+    verticalLabel: 'Modular, Offsite & Manufacturing Ops',
+  },
+  {
+    id: 'construction',
+    code: 'SECTOR 02 // CONSTRUCTION',
+    title: 'Construction & Civil Engineering',
+    imageSrc: '/images/construction-site.webp',
+    imageAlt:
+      'Active multi-storey construction site with tower cranes representing Talent Partners Construction recruitment specialism',
+    staffingBadge: 'Permanent & Temporary Staff',
+    summary:
+      'Headhunting and recruiting permanent leadership, commercial, and pre-construction teams alongside rapid temporary/contract site management, civils, and MEP staff across main contracting, residential, commercial, and infrastructure.',
+    highlights: [
+      'Main Contracting, Commercial, Residential, Civils & MEP',
+      'Permanent Board, Commercial, QS, Estimating & Bid Leaders',
+      'Temporary & Contract Site, Project, Contracts & MEP Managers',
+    ],
+    defaultTab: 'site-civils-mep',
+    sectorOption: 'Main Contracting (Commercial / Residential)',
+    verticalLabel: 'Site Operations, Civils & MEP Delivery',
+  },
+];
+
+export interface MandateCaseItem {
+  id: string;
+  code: string;
+  title: string;
+  placementType: string;
   summary: string;
   placedRoles: string[];
   verticalLabel: string;
@@ -126,11 +185,9 @@ export const MANDATE_TRACK_RECORD: MandateCaseItem[] = [
     id: 'modular-offsite-leadership',
     code: 'MANDATE-01 // MODULAR & OFFSITE',
     title: 'Board & Factory Leadership Search',
-    imageSrc: '/images/modular-hero-pavilion.jpg',
-    imageAlt:
-      'Completed glazed volumetric modular pavilion supported by placed Board, DfMA, and Factory leaders',
+    placementType: 'Permanent Executive Search',
     summary:
-      'Placing Managing Directors, Heads of DfMA, Plant Directors, and Commercial Leads for volumetric and panelised manufacturers scaling production capacity.',
+      'Headhunting and placing permanent Managing Directors, Heads of DfMA, Plant Directors, and Commercial Leads for volumetric and panelised manufacturers scaling production capacity.',
     placedRoles: [
       'Managing Director',
       'Head of DfMA',
@@ -144,11 +201,9 @@ export const MANDATE_TRACK_RECORD: MandateCaseItem[] = [
     id: 'main-contracting-commercial',
     code: 'MANDATE-02 // MAIN CONTRACTING & BUILD',
     title: 'Commercial & Pre-Construction Teams',
-    imageSrc: '/images/modular-two-storey-hq.jpg',
-    imageAlt:
-      'Two-storey commercial headquarters project delivered with placed Commercial, QS, Estimating, and Bid leadership',
+    placementType: 'Permanent & Temporary Teams',
     summary:
-      'Headhunting Commercial Directors, Senior Quantity Surveyors, Estimators, and Bid Leads for regional and national main contractors.',
+      'Headhunting and recruiting permanent Commercial Directors alongside permanent and temporary Senior Quantity Surveyors, Estimators, and Bid Leads for regional and national main contractors.',
     placedRoles: [
       'Commercial Director',
       'Senior Quantity Surveyor',
@@ -162,11 +217,9 @@ export const MANDATE_TRACK_RECORD: MandateCaseItem[] = [
     id: 'project-site-delivery',
     code: 'MANDATE-03 // PROJECT & SITE DELIVERY',
     title: 'Operations, Civils & MEP Leadership',
-    imageSrc: '/images/modular-turnkey-site.jpg',
-    imageAlt:
-      'Completed turnkey modular and civil site facility delivered by placed Project, Contracts, Site, and MEP managers',
+    placementType: 'Permanent & Temporary Delivery',
     summary:
-      'Appointing Project Directors, Contracts Managers, Site Managers, and Building Services Leads delivering complex schemes on time and margin.',
+      'Appointing permanent and contract Project Directors, Contracts Managers, Site Managers, and Building Services Leads delivering complex schemes on time and margin.',
     placedRoles: [
       'Project Director',
       'Contracts Manager',
@@ -447,7 +500,8 @@ export interface EstimatorOutput {
 export function calculateEstimatorResult(
   seniority: SeniorityOption,
   sector: SectorOption,
-  urgency: UrgencyOption
+  urgency: UrgencyOption,
+  placementType: PlacementTypeOption = 'Permanent'
 ): EstimatorOutput {
   const focusBySector: Record<SectorOption, string> = {
     'Modular & Volumetric Offsite':
@@ -460,38 +514,55 @@ export function calculateEstimatorResult(
       'HVAC, plant room and vertical riser coordination, pre-fabricated pod integration, NICEIC/Gas Safe sign-off, and commissioning.',
   };
 
-  let searchModel = 'Retained executive search';
-  if (
+  let searchModel = 'Retained permanent executive search';
+  if (placementType === 'Temporary / Contract') {
+    searchModel =
+      urgency === 'Project Mobilisation'
+        ? 'Rapid temporary & contract mobilisation'
+        : 'Targeted temporary & interim desk';
+  } else if (placementType === 'Permanent & Temporary') {
+    searchModel =
+      urgency === 'Factory & Regional Scale-Up'
+        ? 'Blended perm & temp scale-up campaign'
+        : 'Blended permanent & temporary search';
+  } else if (
     (seniority === 'Project & Site Mgmt' ||
       seniority === 'Commercial, Design & Planning') &&
     urgency === 'Project Mobilisation'
   ) {
-    searchModel = 'Rapid mobilisation search (perm or interim)';
+    searchModel = 'Rapid permanent mobilisation search';
   } else if (
     seniority === 'Project & Site Mgmt' ||
     seniority === 'Commercial, Design & Planning'
   ) {
-    searchModel = 'Targeted direct headhunting sprint';
+    searchModel = 'Targeted permanent headhunting sprint';
   } else if (urgency === 'Factory & Regional Scale-Up' && seniority !== 'C-Suite') {
-    searchModel = 'Multi-hire scale-up campaign';
+    searchModel = 'Multi-hire permanent scale-up campaign';
   } else if (urgency === 'Confidential Replacement') {
     searchModel = 'NDA-first confidential replacement';
   }
 
   let shortlistTimeline = '14 calendar days';
-  if (seniority === 'C-Suite' && urgency === 'Confidential Replacement') {
+  if (placementType === 'Temporary / Contract') {
+    shortlistTimeline =
+      urgency === 'Project Mobilisation'
+        ? '3–7 calendar days'
+        : '5–10 calendar days';
+  } else if (placementType === 'Permanent & Temporary') {
+    shortlistTimeline = '5–14 calendar days (phased)';
+  } else if (seniority === 'C-Suite' && urgency === 'Confidential Replacement') {
     shortlistTimeline = '14–18 calendar days';
   } else if (
     urgency === 'Project Mobilisation' &&
     (seniority === 'Project & Site Mgmt' ||
       seniority === 'Commercial, Design & Planning')
   ) {
-    shortlistTimeline = '5–10 calendar days';
+    shortlistTimeline = '7–12 calendar days';
   } else if (
     seniority === 'Project & Site Mgmt' ||
     seniority === 'Commercial, Design & Planning'
   ) {
-    shortlistTimeline = '7–12 calendar days';
+    shortlistTimeline = '10–14 calendar days';
   } else if (urgency === 'Factory & Regional Scale-Up') {
     shortlistTimeline = '14 days first wave';
   }
@@ -512,7 +583,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: 'Do you recruit across traditional construction as well as modular and offsite?',
     answer:
-      'Yes. While we are deep specialists in Modular, Volumetric, and Offsite Manufacturing, we equally recruit senior leadership, commercial, pre-construction, civils, MEP, and site delivery teams across traditional Main Contracting, Commercial, Residential, and Infrastructure.',
+      'Yes. We operate two dedicated sector specialisms—Modular & Offsite Construction and Construction & Civil Engineering—placing permanent and temporary leadership, commercial, pre-construction, civils, MEP, and site delivery teams.',
   },
   {
     question: 'How does your "One Organisation Per Sector" exclusivity work?',
@@ -520,9 +591,9 @@ export const FAQ_ITEMS: FaqItem[] = [
       'At any given time, we partner exclusively with one organisation per sub-sector. Your off-limits list is strictly protected, competitor intelligence is never shared, and our partners never split focus between rival bids or recruitment programmes.',
   },
   {
-    question: 'Do you cover both permanent executive search and interim or contract placements?',
+    question: 'Do you headhunt and recruit both Permanent and Temporary staff?',
     answer:
-      'Yes. Retained mandates cover C-Suite, Directors, and Heads of Function, while our rapid delivery desk places both permanent and day-rate interim Senior QSs, Estimators, Design Managers, Contracts Managers, Site Managers (including BPSS/SC), and MEP leads.',
+      'Yes. We provide retained permanent executive headhunting for C-Suite, Directors, and Heads of Function alongside permanent and temporary/contract recruitment for Senior QSs, Estimators, Design Managers, Contracts Managers, Site Managers (including BPSS/SC), and MEP leads.',
   },
   {
     question: 'Why not advertise roles on public job boards?',
@@ -588,14 +659,14 @@ export const STRATEGIC_PILLARS: StrategicPillarItem[] = [
     code: 'PILLAR 02',
     title: 'STRATEGIC RECRUITMENT',
     description:
-      'Co-designed permanent and interim recruitment strategies across regional build divisions and offsite hubs—covering Site Managers, Senior QSs, Estimators, Design Managers, and Planners.',
+      'Co-designed permanent and temporary recruitment strategies across regional build divisions and offsite hubs—covering Site Managers, Senior QSs, Estimators, Design Managers, and Planners.',
     bullets: [
       'Regional competitor mapping',
-      'All-tier permanent & interim',
+      'Permanent & temporary staff',
       'Co-designed hiring brief',
       'Role-specific competency vetting',
     ],
-    searchModelLabel: 'Strategic Permanent & Interim Search',
+    searchModelLabel: 'Strategic Permanent & Temporary Search',
     deliverables: [
       {
         title: 'CO-DESIGNED SEARCH CALIBRATION',
@@ -603,9 +674,9 @@ export const STRATEGIC_PILLARS: StrategicPillarItem[] = [
           'Aligning hiring managers on realistic market packages, day rates, and essential tickets (SMSTS, CPCS, BPSS/SC) on day one.',
       },
       {
-        title: 'PERMANENT & INTERIM MOBILISATION',
+        title: 'PERMANENT & TEMPORARY MOBILISATION',
         description:
-          'Rapid access to pre-vetted Site Managers, Installation leads, Planners, and Quantity Surveyors within 5–10 calendar days.',
+          'Rapid access to pre-vetted Site Managers, Installation leads, Planners, and Quantity Surveyors for both permanent and contract assignments.',
       },
       {
         title: 'PRE-INTERVIEW TECHNICAL SCREENING',
@@ -774,9 +845,9 @@ export const OPERATIONAL_IMPACT_ITEMS: OperationalImpactItem[] = [
   },
   {
     title: 'SCALABILITY',
-    metric: 'PERMANENT & INTERIM',
+    metric: 'PERMANENT & TEMPORARY',
     description:
-      'Agile search delivery supporting single executive appointments, regional expansions, and rapid site mobilisations.',
+      'Agile headhunting and recruitment supporting permanent board hires, regional expansions, and rapid temporary site mobilisations.',
   },
   {
     title: 'SECTOR INTEL',

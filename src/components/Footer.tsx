@@ -23,8 +23,8 @@ export function Footer({
               Need an exclusive search partner across Modular or Construction?
             </h2>
             <p className="text-sm text-[#CBD5E1] mt-1">
-              Partner-led retained search and rapid interim mobilisation across
-              the UK and Europe.
+              Partner-led Permanent executive headhunting and Temporary /
+              Contract recruitment across the UK and Europe.
             </p>
           </div>
 
@@ -61,9 +61,9 @@ export function Footer({
             </div>
 
             <p className="text-sm text-[#CBD5E1] leading-relaxed max-w-sm">
-              Specialist executive search and technical headhunting across
-              Modular &amp; Offsite Construction, Main Contracting, Commercial,
-              Residential, Civils, and MEP.
+              Specialist headhunting and recruitment across our two core
+              specialisms—Modular &amp; Offsite Construction and Construction
+              &amp; Civil Engineering—for Permanent and Temporary staff.
             </p>
           </div>
 

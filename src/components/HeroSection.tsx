@@ -27,7 +27,7 @@ export function HeroSection({
           {/* Left Column: Modular & Construction Headhunting Authority */}
           <div className="lg:col-span-6 space-y-6">
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#007A80]">
-              MODULAR, OFFSITE &amp; CONSTRUCTION HEADHUNTING
+              MODULAR &amp; CONSTRUCTION HEADHUNTING · PERMANENT &amp; TEMPORARY
             </p>
 
             <h1 className="text-3xl sm:text-4xl lg:text-[2.85rem] font-bold text-[#062B49] leading-[1.1]">
@@ -38,10 +38,13 @@ export function HeroSection({
               <span className="font-semibold text-[#062B49]">
                 Get Ready: Get Set.
               </span>{' '}
-              From volumetric offsite manufacturing to main contracting,
-              residential, commercial, and infrastructure delivery—we headhunt
-              the executive, commercial, and technical talent that builds your
-              order book.
+              We headhunt and recruit{' '}
+              <span className="font-semibold text-[#062B49]">
+                Permanent and Temporary staff
+              </span>{' '}
+              across Modular &amp; Offsite Construction and the wider
+              Construction sector—from boardroom directors and commercial teams
+              to live site and factory delivery.
             </p>
 
             {/* Primary & Secondary Actions */}
@@ -80,21 +83,21 @@ export function HeroSection({
             </ul>
           </div>
 
-          {/* Right Column: Recruitment Mandate Command Card with Subtle Sector Header Strip */}
+          {/* Right Column: Recruitment Mandate Command Card with Hero Recruitment Visual */}
           <div className="lg:col-span-6">
             <div className="bg-[#062B49] text-white rounded-xl overflow-hidden border border-[#062B49] shadow-lg">
-              {/* Subtle Sector Photography Header Strip */}
-              <div className="relative h-32 w-full overflow-hidden">
+              {/* Prominent Recruitment Hero Image */}
+              <div className="relative h-52 sm:h-60 w-full overflow-hidden">
                 <img
-                  src="/images/modular-hero-pavilion.jpg"
-                  alt="Completed modular pavilion representing the offsite construction sector Talent Partners recruits into"
+                  src="/images/hero-recruitment.webp"
+                  alt="Construction and modular site leaders shaking hands in high-visibility gear"
                   width={1024}
-                  height={764}
-                  className="w-full h-full object-cover object-center"
+                  height={723}
+                  className="w-full h-full object-cover object-[50%_18%]"
                 />
                 <div
                   aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-b from-[#041D32]/25 via-[#041D32]/65 to-[#041D32]"
+                  className="absolute inset-0 bg-gradient-to-b from-transparent via-[#041D32]/20 to-[#041D32]"
                 />
               </div>
 
@@ -106,7 +109,7 @@ export function HeroSection({
                     aria-hidden="true"
                   />
                   <span className="text-xs font-mono font-semibold uppercase tracking-[0.12em] text-[#E2E8F0]">
-                    MANDATE TRACKER // EXECUTIVE &amp; TECHNICAL SEARCH
+                    MANDATE TRACKER // PERMANENT &amp; TEMPORARY SEARCH
                   </span>
                 </div>
               </div>

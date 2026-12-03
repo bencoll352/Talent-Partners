@@ -76,16 +76,17 @@ export function AboutSection({
                   delivery teams firsthand.
                 </p>
                 <p>
-                  Whether you are scaling a volumetric assembly facility or
-                  appointing Commercial Directors, Senior QSs, Contracts
-                  Managers, or Project Directors across residential, commercial,
-                  civils, and MEP, we know what separates paper credentials from
-                  proven delivery under pressure.
+                  Whether you require permanent executive leadership or temporary
+                  and contract delivery specialists, we recruit across both
+                  Modular &amp; Offsite Manufacturing and traditional
+                  Construction—separating paper credentials from proven delivery
+                  under pressure.
                 </p>
                 <p>
-                  Every mandate is partner-led, confidential, and measured by
-                  long-term retention—ensuring the leaders we place strengthen
-                  both factory throughput and project margins.
+                  Every permanent and temporary mandate is partner-led,
+                  confidential, and measured by long-term retention—ensuring the
+                  people we place strengthen both factory throughput and site
+                  margins.
                 </p>
               </div>
 
@@ -108,31 +109,50 @@ export function AboutSection({
               </div>
             </div>
 
-            {/* Right Card: Key Features & Deliverables (Screenshot 5 Pattern) */}
+            {/* Right Card: Selection Visual + Key Features & Deliverables */}
             <div className="lg:col-span-6">
-              <div className="bg-white border border-[#E2E8F0] border-t-4 border-t-[#009DA5] rounded-xl p-6 sm:p-8 shadow-xs space-y-6">
-                <h3 className="text-sm font-bold uppercase tracking-[0.1em] text-[#062B49] pb-4 border-b border-[#E2E8F0]">
-                  KEY FEATURES &amp; DELIVERABLES
-                </h3>
+              <div className="bg-white border border-[#E2E8F0] border-t-4 border-t-[#009DA5] rounded-xl overflow-hidden shadow-xs">
+                <div className="border-b border-[#E2E8F0]">
+                  <div className="h-48 sm:h-52 w-full overflow-hidden bg-[#F8F9FA]">
+                    <img
+                      src="/images/talent-hardhat-select.webp"
+                      alt="Precision selection placing a safety hard hat on a construction talent figure"
+                      width={1024}
+                      height={764}
+                      className="w-full h-full object-cover object-center"
+                    />
+                  </div>
+                  <div className="px-6 py-2.5 bg-[#F8F9FA] border-t border-[#E2E8F0] flex items-center justify-between gap-2">
+                    <span className="text-[11px] font-mono font-semibold uppercase tracking-[0.12em] text-[#007A80]">
+                      PRECISION SELECTION // PERMANENT &amp; TEMPORARY STAFF
+                    </span>
+                  </div>
+                </div>
 
-                <div className="space-y-5">
-                  {KEY_DELIVERABLES.map((item) => (
-                    <div key={item.title} className="flex items-start gap-3.5">
-                      <CheckCircle2
-                        className="w-5 h-5 text-[#009DA5] shrink-0 mt-0.5"
-                        strokeWidth={1.75}
-                        aria-hidden="true"
-                      />
-                      <div>
-                        <h4 className="font-heading text-sm font-bold uppercase tracking-wide text-[#062B49]">
-                          {item.title}
-                        </h4>
-                        <p className="text-sm text-[#475569] mt-1 leading-relaxed">
-                          {item.description}
-                        </p>
+                <div className="p-6 sm:p-8 space-y-6">
+                  <h3 className="text-sm font-bold uppercase tracking-[0.1em] text-[#062B49] pb-4 border-b border-[#E2E8F0]">
+                    KEY FEATURES &amp; DELIVERABLES
+                  </h3>
+
+                  <div className="space-y-5">
+                    {KEY_DELIVERABLES.map((item) => (
+                      <div key={item.title} className="flex items-start gap-3.5">
+                        <CheckCircle2
+                          className="w-5 h-5 text-[#009DA5] shrink-0 mt-0.5"
+                          strokeWidth={1.75}
+                          aria-hidden="true"
+                        />
+                        <div>
+                          <h4 className="font-heading text-sm font-bold uppercase tracking-wide text-[#062B49]">
+                            {item.title}
+                          </h4>
+                          <p className="text-sm text-[#475569] mt-1 leading-relaxed">
+                            {item.description}
+                          </p>
+                        </div>
                       </div>
-                    </div>
-                  ))}
+                    ))}
+                  </div>
                 </div>
               </div>
             </div>

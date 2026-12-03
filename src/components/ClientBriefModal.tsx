@@ -3,6 +3,7 @@ import type { FormEvent } from 'react';
 import { CheckCircle2, X } from 'lucide-react';
 import {
   SPECIALISM_TABS,
+  type PlacementTypeOption,
   type SectorOption,
   type UrgencyOption,
 } from '../data/siteData';
@@ -12,6 +13,7 @@ export interface ClientBriefPrefill {
   vertical?: string;
   roleTitle?: string;
   sector?: SectorOption;
+  placementType?: PlacementTypeOption;
   urgency?: UrgencyOption;
   seniority?: string;
   searchModel?: string;
@@ -28,6 +30,12 @@ const SECTOR_CHOICES: SectorOption[] = [
   'Main Contracting (Commercial / Residential)',
   'Civil Engineering & Infrastructure',
   'MEP & Building Services',
+];
+
+const PLACEMENT_CHOICES: PlacementTypeOption[] = [
+  'Permanent',
+  'Temporary / Contract',
+  'Permanent & Temporary',
 ];
 
 const URGENCY_CHOICES: UrgencyOption[] = [
@@ -51,6 +59,8 @@ export function ClientBriefModal({
   const [sector, setSector] = useState<SectorOption>(
     'Modular & Volumetric Offsite'
   );
+  const [placementType, setPlacementType] =
+    useState<PlacementTypeOption>('Permanent');
   const [urgency, setUrgency] = useState<UrgencyOption>('Project Mobilisation');
   const [ndaRequired, setNdaRequired] = useState(true);
   const [summary, setSummary] = useState('');
@@ -64,17 +74,20 @@ export function ClientBriefModal({
     setEnquiryLabel(prefill?.enquiryType ?? 'Confidential client brief');
     if (prefill?.vertical) setVertical(prefill.vertical);
     if (prefill?.sector) setSector(prefill.sector);
+    if (prefill?.placementType) setPlacementType(prefill.placementType);
     if (prefill?.urgency) setUrgency(prefill.urgency);
 
     if (
       prefill?.enquiryType ||
       prefill?.roleTitle ||
       prefill?.seniority ||
-      prefill?.searchModel
+      prefill?.searchModel ||
+      prefill?.placementType
     ) {
       const parts = [
         prefill.enquiryType ? `Enquiry Type: ${prefill.enquiryType}` : null,
         prefill.roleTitle ? `Target Role: ${prefill.roleTitle}` : null,
+        prefill.placementType ? `Placement Type: ${prefill.placementType}` : null,
         prefill.seniority ? `Role Tier: ${prefill.seniority}` : null,
         prefill.searchModel ? `Search Model: ${prefill.searchModel}` : null,
       ].filter(Boolean);
@@ -212,10 +225,10 @@ export function ClientBriefModal({
               </div>
               <div>
                 <span className="text-xs text-[#64748B] block">
-                  Sector &amp; Urgency
+                  Sector &amp; Placement
                 </span>
                 <span className="font-semibold text-[#062B49]">
-                  {sector} ({urgency})
+                  {sector} · {placementType} ({urgency})
                 </span>
               </div>
             </div>
@@ -320,7 +333,7 @@ export function ClientBriefModal({
               </div>
             </div>
 
-            <div className="grid sm:grid-cols-3 gap-4">
+            <div className="grid sm:grid-cols-2 gap-4">
               <div>
                 <label
                   htmlFor="brief-vertical"
@@ -358,6 +371,29 @@ export function ClientBriefModal({
                   {SECTOR_CHOICES.map((s) => (
                     <option key={s} value={s}>
                       {s}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
+                <label
+                  htmlFor="brief-placement"
+                  className="block text-xs font-medium text-[#062B49] mb-1.5"
+                >
+                  Placement type
+                </label>
+                <select
+                  id="brief-placement"
+                  value={placementType}
+                  onChange={(e) =>
+                    setPlacementType(e.target.value as PlacementTypeOption)
+                  }
+                  className="w-full px-3 py-2.5 text-sm border border-[#E2E8F0] bg-white focus:border-[#009DA5] focus:outline-none rounded-lg"
+                >
+                  {PLACEMENT_CHOICES.map((p) => (
+                    <option key={p} value={p}>
+                      {p}
                     </option>
                   ))}
                 </select>
@@ -414,7 +450,7 @@ export function ClientBriefModal({
                 rows={3}
                 value={summary}
                 onChange={(e) => setSummary(e.target.value)}
-                placeholder="Outline target role, permanent or interim, location, and any sector exclusivity or clearance requirements"
+                placeholder="Outline target role, permanent or temporary staffing, location, and any sector exclusivity or clearance requirements"
                 className="w-full px-3.5 py-2.5 text-sm border border-[#E2E8F0] focus:border-[#009DA5] focus:outline-none rounded-lg"
               />
               {errors.summary && (

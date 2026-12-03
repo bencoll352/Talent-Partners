@@ -17,8 +17,14 @@ const SECTOR_TAGS: SectorOption[] = [
 
 const POSTURES = [
   'Passively open (confidential mandates only)',
-  'Open to permanent or interim moves',
+  'Open to permanent or temporary / contract moves',
   'Actively looking for next leadership or technical role',
+];
+
+const ENGAGEMENT_PREFERENCES = [
+  'Permanent',
+  'Temporary / Contract',
+  'Open to Permanent & Temporary',
 ];
 
 export function CandidateDrawer({ isOpen, onClose }: CandidateDrawerProps) {
@@ -27,6 +33,9 @@ export function CandidateDrawer({ isOpen, onClose }: CandidateDrawerProps) {
   const [email, setEmail] = useState('');
   const [linkedinUrl, setLinkedinUrl] = useState('');
   const [specialism, setSpecialism] = useState(SPECIALISM_TABS[0].label);
+  const [engagementPreference, setEngagementPreference] = useState(
+    ENGAGEMENT_PREFERENCES[0]
+  );
   const [selectedSectors, setSelectedSectors] = useState<SectorOption[]>([
     'Modular & Volumetric Offsite',
   ]);
@@ -175,6 +184,12 @@ export function CandidateDrawer({ isOpen, onClose }: CandidateDrawerProps) {
                     {specialism}
                   </span>
                 </div>
+                <div className="flex justify-between gap-2 pb-2 border-b border-[#E2E8F0]">
+                  <span className="text-xs text-[#64748B]">Engagement</span>
+                  <span className="font-semibold text-[#062B49]">
+                    {engagementPreference}
+                  </span>
+                </div>
                 <div className="flex justify-between gap-2">
                   <span className="text-xs text-[#64748B]">Sectors</span>
                   <span className="font-semibold text-[#062B49] text-right">
@@ -283,25 +298,48 @@ export function CandidateDrawer({ isOpen, onClose }: CandidateDrawerProps) {
                 </div>
               </div>
 
-              <div>
-                <label
-                  htmlFor="cand-specialism"
-                  className="block text-xs font-medium text-[#062B49] mb-1.5"
-                >
-                  Primary specialism
-                </label>
-                <select
-                  id="cand-specialism"
-                  value={specialism}
-                  onChange={(e) => setSpecialism(e.target.value)}
-                  className="w-full px-3.5 py-2.5 text-sm border border-[#E2E8F0] bg-white focus:border-[#009DA5] focus:outline-none rounded-lg"
-                >
-                  {SPECIALISM_TABS.map((t) => (
-                    <option key={t.id} value={t.label}>
-                      {t.label}
-                    </option>
-                  ))}
-                </select>
+              <div className="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label
+                    htmlFor="cand-specialism"
+                    className="block text-xs font-medium text-[#062B49] mb-1.5"
+                  >
+                    Primary specialism
+                  </label>
+                  <select
+                    id="cand-specialism"
+                    value={specialism}
+                    onChange={(e) => setSpecialism(e.target.value)}
+                    className="w-full px-3.5 py-2.5 text-sm border border-[#E2E8F0] bg-white focus:border-[#009DA5] focus:outline-none rounded-lg"
+                  >
+                    {SPECIALISM_TABS.map((t) => (
+                      <option key={t.id} value={t.label}>
+                        {t.label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="cand-engagement"
+                    className="block text-xs font-medium text-[#062B49] mb-1.5"
+                  >
+                    Engagement preference
+                  </label>
+                  <select
+                    id="cand-engagement"
+                    value={engagementPreference}
+                    onChange={(e) => setEngagementPreference(e.target.value)}
+                    className="w-full px-3.5 py-2.5 text-sm border border-[#E2E8F0] bg-white focus:border-[#009DA5] focus:outline-none rounded-lg"
+                  >
+                    {ENGAGEMENT_PREFERENCES.map((pref) => (
+                      <option key={pref} value={pref}>
+                        {pref}
+                      </option>
+                    ))}
+                  </select>
+                </div>
               </div>
 
               <div>

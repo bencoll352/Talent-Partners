@@ -15,6 +15,7 @@ import {
   EXPERTISE_POINTS,
   METHODOLOGY_STAGES,
   calculateEstimatorResult,
+  type PlacementTypeOption,
   type SectorOption,
   type SeniorityOption,
   type UrgencyOption,
@@ -25,6 +26,7 @@ import { BrandIconBadge } from './BrandIconBadge';
 export interface EstimatorConsultationPayload {
   seniority: SeniorityOption;
   sector: SectorOption;
+  placementType: PlacementTypeOption;
   urgency: UrgencyOption;
   searchModel: string;
 }
@@ -47,6 +49,12 @@ const SECTOR_OPTIONS: SectorOption[] = [
   'MEP & Building Services',
 ];
 
+const PLACEMENT_OPTIONS: PlacementTypeOption[] = [
+  'Permanent',
+  'Temporary / Contract',
+  'Permanent & Temporary',
+];
+
 const URGENCY_OPTIONS: UrgencyOption[] = [
   'Project Mobilisation',
   'Factory & Regional Scale-Up',
@@ -63,14 +71,17 @@ export function ProcessAndExpertise({
   const [sector, setSector] = useState<SectorOption>(
     'Modular & Volumetric Offsite'
   );
+  const [placementType, setPlacementType] =
+    useState<PlacementTypeOption>('Permanent');
   const [urgency, setUrgency] = useState<UrgencyOption>('Project Mobilisation');
   const [activeStage, setActiveStage] = useState(0);
 
   const { ref, isVisible } = useScrollReveal<HTMLElement>();
 
   const result = useMemo(
-    () => calculateEstimatorResult(seniority, sector, urgency),
-    [seniority, sector, urgency]
+    () =>
+      calculateEstimatorResult(seniority, sector, urgency, placementType),
+    [seniority, sector, urgency, placementType]
   );
 
   return (
@@ -120,17 +131,39 @@ export function ProcessAndExpertise({
 
         {/* 2. Calm 4-Step "Get Ready: Get Set" Search Process */}
         <div>
-          <div className="max-w-2xl mb-8">
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#007A80] mb-2">
-              SEARCH PROCESS
-            </p>
-            <h2 className="text-2xl sm:text-3xl font-bold text-[#062B49]">
-              Get Ready: Get Set — How We Execute Every Mandate
-            </h2>
-            <p className="mt-2 text-base text-[#475569]">
-              A four-stage headhunting process built for technical vetting,
-              strict off-limits protection, and 96% 12-month retention.
-            </p>
+          <div className="grid lg:grid-cols-12 gap-8 items-center mb-8">
+            <div className="lg:col-span-7">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#007A80] mb-2">
+                SEARCH PROCESS
+              </p>
+              <h2 className="text-2xl sm:text-3xl font-bold text-[#062B49]">
+                Get Ready: Get Set — How We Execute Every Mandate
+              </h2>
+              <p className="mt-2.5 text-base text-[#475569] leading-relaxed">
+                A four-stage headhunting and recruitment workflow built for
+                permanent and temporary placements—combining technical vetting,
+                strict off-limits protection, and 96% 12-month retention.
+              </p>
+            </div>
+
+            <div className="lg:col-span-5">
+              <div className="bg-white border border-[#E2E8F0] border-t-4 border-t-[#009DA5] rounded-xl overflow-hidden shadow-xs">
+                <div className="aspect-[16/9] w-full overflow-hidden bg-[#062B49]">
+                  <img
+                    src="/images/talent-crane-blocks.webp"
+                    alt="Crane lifting wooden talent blocks representing building high-performing modular and construction teams"
+                    width={1024}
+                    height={571}
+                    className="w-full h-full object-cover object-center"
+                  />
+                </div>
+                <div className="px-4 py-2.5 bg-[#041D32] text-white flex items-center justify-between gap-2">
+                  <span className="text-[11px] font-mono font-semibold uppercase tracking-[0.12em] text-[#38C6CE]">
+                    BUILDING HIGH-PERFORMING TEAMS // PERMANENT &amp; TEMPORARY
+                  </span>
+                </div>
+              </div>
+            </div>
           </div>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -193,8 +226,8 @@ export function ProcessAndExpertise({
                   Hiring Scope &amp; Time-to-Hire Estimator
                 </h3>
                 <p className="text-sm text-[#475569] mt-1">
-                  Select your role tier, construction sector, and urgency for an
-                  immediate search model and shortlist timeline.
+                  Select your role tier, construction sector, placement type, and
+                  urgency for an immediate search model and shortlist timeline.
                 </p>
               </div>
             </div>
@@ -204,6 +237,7 @@ export function ProcessAndExpertise({
                 onLockConsultation({
                   seniority,
                   sector,
+                  placementType,
                   urgency,
                   searchModel: result.searchModel,
                 })
@@ -214,7 +248,7 @@ export function ProcessAndExpertise({
             </button>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-4 py-6 border-b border-[#E2E8F0]">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 py-6 border-b border-[#E2E8F0]">
             <div>
               <label
                 htmlFor="est-seniority"
@@ -252,6 +286,29 @@ export function ProcessAndExpertise({
                 className="w-full px-3.5 py-2.5 text-sm text-[#062B49] bg-white border border-[#E2E8F0] focus:border-[#009DA5] focus:outline-none rounded-lg"
               >
                 {SECTOR_OPTIONS.map((opt) => (
+                  <option key={opt} value={opt}>
+                    {opt}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div>
+              <label
+                htmlFor="est-placement"
+                className="block text-xs font-semibold text-[#062B49] mb-1.5"
+              >
+                Placement Type
+              </label>
+              <select
+                id="est-placement"
+                value={placementType}
+                onChange={(e) =>
+                  setPlacementType(e.target.value as PlacementTypeOption)
+                }
+                className="w-full px-3.5 py-2.5 text-sm text-[#062B49] bg-white border border-[#E2E8F0] focus:border-[#009DA5] focus:outline-none rounded-lg"
+              >
+                {PLACEMENT_OPTIONS.map((opt) => (
                   <option key={opt} value={opt}>
                     {opt}
                   </option>

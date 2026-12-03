@@ -68,6 +68,7 @@ export function App() {
   ) => {
     openClientBrief({
       sector: payload.sector,
+      placementType: payload.placementType,
       urgency: payload.urgency,
       seniority: payload.seniority,
       searchModel: payload.searchModel,
@@ -123,6 +124,9 @@ export function App() {
           onSelectTab={setActiveSpecialism}
           onBriefRole={(verticalLabel, roleTitle) =>
             openClientBrief({ vertical: verticalLabel, roleTitle })
+          }
+          onBriefSector={(verticalLabel, sector) =>
+            openClientBrief({ vertical: verticalLabel, sector })
           }
         />
 
