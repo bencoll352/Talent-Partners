@@ -1,7 +1,10 @@
 import { useEffect, useState } from 'react';
 import type { ChangeEvent, FormEvent } from 'react';
 import { CheckCircle2, FileText, Upload, X } from 'lucide-react';
-import { SPECIALISM_TABS, type SectorOption } from '../data/siteData';
+import {
+  PRACTICE_VERTICAL_OPTIONS,
+  type SectorOption,
+} from '../data/siteData';
 
 interface CandidateDrawerProps {
   isOpen: boolean;
@@ -32,7 +35,7 @@ export function CandidateDrawer({ isOpen, onClose }: CandidateDrawerProps) {
   const [currentRole, setCurrentRole] = useState('');
   const [email, setEmail] = useState('');
   const [linkedinUrl, setLinkedinUrl] = useState('');
-  const [specialism, setSpecialism] = useState(SPECIALISM_TABS[0].label);
+  const [specialism, setSpecialism] = useState(PRACTICE_VERTICAL_OPTIONS[0]);
   const [engagementPreference, setEngagementPreference] = useState(
     ENGAGEMENT_PREFERENCES[0]
   );
@@ -312,9 +315,9 @@ export function CandidateDrawer({ isOpen, onClose }: CandidateDrawerProps) {
                     onChange={(e) => setSpecialism(e.target.value)}
                     className="w-full px-3.5 py-2.5 text-sm border border-[#E2E8F0] bg-white focus:border-[#009DA5] focus:outline-none rounded-lg"
                   >
-                    {SPECIALISM_TABS.map((t) => (
-                      <option key={t.id} value={t.label}>
-                        {t.label}
+                    {PRACTICE_VERTICAL_OPTIONS.map((opt) => (
+                      <option key={opt} value={opt}>
+                        {opt}
                       </option>
                     ))}
                   </select>

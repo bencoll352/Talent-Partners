@@ -1,24 +1,19 @@
-# Talent Partners — Get Ready: Get Set
+# Talent Partners — Modular & Construction Recruitment
 
-Corporate website for **Talent Partners**, a specialist executive search and technical headhunting consultancy across **Modular & Offsite Construction** and the wider **Construction, Commercial, Residential, Civils, and MEP** sectors.
+Corporate web application for **Talent Partners** (*Get Ready: Get Set*), a specialist headhunting and recruitment consultancy placing **Permanent and Temporary** staff across two core practices: **Modular & Offsite Construction** and **Construction & Civil Engineering**.
 
-- **Live Site:** https://talent-partners-mmc.web.app
-- **Stack:** React 19, TypeScript, Tailwind CSS v4, Vite, Lucide React
-- **Hosting:** Firebase Hosting (`talent-partners-mmc`)
+## Site Architecture (5 Pages)
 
-## Core Architecture
-- **Header & Footer:** Prominent **Talent Partners** (*Get Ready: Get Set*) logo with navigation across `About Us`, `Sectors & Specialisms`, `Exclusivity`, `Search Process`, and `Scope Estimator`.
-- **Hero & Mandate Command Card:** Direct positioning as modular and construction headhunters with live audited retention, shortlist, and exclusivity metrics.
-- **About Us & Exclusivity Principles:** Partner-led narrative plus featured **Principle 01 — Exclusivity** (*One Organisation Per Sector. No Exceptions.*) with `CHECK SECTOR AVAILABILITY →`, alongside Principles 02 and 03.
-- **Recent Mandates & Track Record:** 3-column summary of representative board, factory, commercial, pre-construction, civils, and MEP mandates.
-- **4-Vertical Specialisms Matrix:** Executive & Board Leadership; Commercial, Pre-Construction & Design; Modular, Offsite & Manufacturing Ops; Site Operations, Civils & MEP Delivery.
-- **Why Generalist Recruiters Fail, Search Process & Scope Estimator:** 4-stage *Get Ready: Get Set* process and live search-model/timeline estimator across Modular Offsite, Main Contracting, Civil Engineering, and MEP.
+- **Home (`/`):** Executive & technical headhunting overview, brief overview cards for **Modular Recruitment** (`/modular-recruitment`) and **Construction Recruitment** (`/construction-recruitment`), **Strategic Pillars**, **Operational Impact**, **Exclusivity Guarantee**, **Recent Mandates Track Record**, and **FAQ**.
+- **Modular Recruitment (`/modular-recruitment`):** Dedicated practice page covering Volumetric (Cat 1), Panelised (Cat 2), Pods/MEP, and Turnkey Installation, featuring **The Specialist Advantage**, the 4-stage *Get Ready: Get Set* **Search Process**, and key Permanent & Temporary modular roles.
+- **Construction Recruitment (`/construction-recruitment`):** Dedicated practice page covering Main Contracting, Residential/BTR, Civil Engineering, and MEP, featuring **The Specialist Advantage**, the 4-stage *Get Ready: Get Set* **Search Process**, and key Permanent & Temporary construction roles.
+- **About Us (`/about`):** **About Talent Partners — Forged in Construction & Offsite**, *Key Features & Deliverables*, **The Strategic Difference**, **One Organisation Per Sector** exclusivity principles, and **Our Values**.
+- **Contact Us (`/contact`):** Direct Executive Search Desk contact details, interactive enquiry & search brief form, exclusivity checks, and candidate registration.
 
-## Development & Deployment
+## Development
 
 ```bash
 npm install
 npm run dev
 npm run build
-firebase deploy --only hosting
 ```

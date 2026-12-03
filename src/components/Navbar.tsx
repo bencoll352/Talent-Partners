@@ -1,27 +1,36 @@
 import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
-import { NAV_LINKS } from '../data/siteData';
+import { NAV_LINKS, type PageRoute } from '../data/siteData';
 
 interface NavbarProps {
-  activeSection: string;
+  currentRoute: PageRoute;
+  onNavigate: (route: PageRoute) => void;
   onOpenClientBrief: () => void;
   onOpenCandidateDrawer: () => void;
 }
 
 export function Navbar({
-  activeSection,
+  currentRoute,
+  onNavigate,
   onOpenClientBrief,
   onOpenCandidateDrawer,
 }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
+  const handleLinkClick = (e: React.MouseEvent, route: PageRoute) => {
+    e.preventDefault();
+    setMobileOpen(false);
+    onNavigate(route);
+  };
+
   return (
     <header className="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-sm border-b border-[#E2E8F0]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-18 lg:h-22 gap-4">
-          {/* Official Brand Logo — enlarged for crisp prominence */}
+          {/* Official Brand Logo */}
           <a
-            href="#top"
+            href="/"
+            onClick={(e) => handleLinkClick(e, '/')}
             className="flex items-center shrink-0 py-1"
             aria-label="Talent Partners — Get Ready: Get Set"
           >
@@ -34,17 +43,19 @@ export function Navbar({
             />
           </a>
 
-          {/* Center Navigation Links */}
+          {/* Center 5-Page Navigation Links */}
           <nav
             aria-label="Primary navigation"
             className="hidden xl:flex items-center gap-6"
           >
             {NAV_LINKS.map((link) => {
-              const isActive = activeSection === link.id;
+              const isActive = currentRoute === link.path;
               return (
                 <a
-                  key={link.id}
-                  href={link.href}
+                  key={link.path}
+                  href={link.path}
+                  onClick={(e) => handleLinkClick(e, link.path)}
+                  aria-current={isActive ? 'page' : undefined}
                   className={`relative py-2 text-sm font-medium whitespace-nowrap transition-colors ${
                     isActive
                       ? 'text-[#062B49] font-semibold'
@@ -107,16 +118,24 @@ export function Navbar({
           className="xl:hidden border-t border-[#E2E8F0] bg-white px-4 sm:px-6 py-4 space-y-4"
         >
           <nav aria-label="Mobile navigation" className="grid gap-1">
-            {NAV_LINKS.map((link) => (
-              <a
-                key={link.id}
-                href={link.href}
-                onClick={() => setMobileOpen(false)}
-                className="py-2 text-sm font-medium text-[#062B49] hover:text-[#007A80]"
-              >
-                {link.label}
-              </a>
-            ))}
+            {NAV_LINKS.map((link) => {
+              const isActive = currentRoute === link.path;
+              return (
+                <a
+                  key={link.path}
+                  href={link.path}
+                  onClick={(e) => handleLinkClick(e, link.path)}
+                  aria-current={isActive ? 'page' : undefined}
+                  className={`py-2 text-sm font-medium transition-colors ${
+                    isActive
+                      ? 'text-[#007A80] font-semibold'
+                      : 'text-[#062B49] hover:text-[#007A80]'
+                  }`}
+                >
+                  {link.label}
+                </a>
+              );
+            })}
           </nav>
 
           <div className="pt-3 border-t border-[#E2E8F0] flex flex-col sm:flex-row gap-2.5">

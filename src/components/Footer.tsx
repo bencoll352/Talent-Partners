@@ -1,13 +1,15 @@
 import { useState } from 'react';
 import { Mail, MapPin, Phone, X } from 'lucide-react';
-import { NAV_LINKS } from '../data/siteData';
+import { NAV_LINKS, type PageRoute } from '../data/siteData';
 
 interface FooterProps {
+  onNavigate: (route: PageRoute) => void;
   onOpenClientBrief: () => void;
   onOpenCandidateDrawer: () => void;
 }
 
 export function Footer({
+  onNavigate,
   onOpenClientBrief,
   onOpenCandidateDrawer,
 }: FooterProps) {
@@ -71,9 +73,13 @@ export function Footer({
             <h3 className="text-sm font-semibold text-white">Navigation</h3>
             <ul className="space-y-2 text-sm text-[#CBD5E1]">
               {NAV_LINKS.map((link) => (
-                <li key={link.id}>
+                <li key={link.path}>
                   <a
-                    href={link.href}
+                    href={link.path}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate(link.path);
+                    }}
                     className="hover:text-white transition-colors"
                   >
                     {link.label}

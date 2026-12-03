@@ -1,14 +1,9 @@
-export type SpecialismId =
-  | 'executive'
-  | 'commercial-design'
-  | 'modular-ops'
-  | 'site-civils-mep';
-
-export type SeniorityOption =
-  | 'C-Suite'
-  | 'Director'
-  | 'Project & Site Mgmt'
-  | 'Commercial, Design & Planning';
+export type PageRoute =
+  | '/'
+  | '/modular-recruitment'
+  | '/construction-recruitment'
+  | '/about'
+  | '/contact';
 
 export type SectorOption =
   | 'Modular & Volumetric Offsite'
@@ -28,21 +23,27 @@ export type UrgencyOption =
 
 export interface NavLinkItem {
   label: string;
-  href: string;
-  id: string;
+  path: PageRoute;
 }
 
 export const NAV_LINKS: NavLinkItem[] = [
-  { label: 'About Us', href: '#about', id: 'about' },
-  { label: 'Sectors & Specialisms', href: '#specialisms', id: 'specialisms' },
-  { label: 'Exclusivity', href: '#exclusivity', id: 'exclusivity' },
-  { label: 'Search Process', href: '#process', id: 'process' },
-  { label: 'Scope Estimator', href: '#estimator', id: 'estimator' },
+  { label: 'Home', path: '/' },
+  { label: 'Modular Recruitment', path: '/modular-recruitment' },
+  { label: 'Construction Recruitment', path: '/construction-recruitment' },
+  { label: 'About Us', path: '/about' },
+  { label: 'Contact Us', path: '/contact' },
+];
+
+export const PRACTICE_VERTICAL_OPTIONS: string[] = [
+  'Executive & Board Leadership',
+  'Commercial, Pre-Construction & Design',
+  'Modular, Offsite & Manufacturing Ops',
+  'Site Operations, Civils & MEP Delivery',
 ];
 
 export const HERO_BULLETS: string[] = [
   'Permanent & Temporary / Contract Headhunting & Recruitment',
-  'Two Dedicated Sector Specialisms: Modular & Offsite and Construction',
+  'Two Dedicated Sector Practices: Modular & Construction',
   'Exclusive One-Partner-Per-Sector Headhunting Guarantee',
 ];
 
@@ -67,6 +68,58 @@ export const HERO_BENCHMARKS: HeroBenchmark[] = [
     value: '1 Partner',
     title: 'Strict Sub-Sector Exclusivity',
     detail: 'We partner with only one organisation per sub-sector at any time',
+  },
+];
+
+export interface SectorOverviewItem {
+  id: 'modular' | 'construction';
+  code: string;
+  title: string;
+  route: '/modular-recruitment' | '/construction-recruitment';
+  ctaLabel: string;
+  imageSrc: string;
+  imageAlt: string;
+  staffingBadge: string;
+  summary: string;
+  highlights: string[];
+}
+
+export const SECTOR_SPECIALISMS: SectorOverviewItem[] = [
+  {
+    id: 'modular',
+    code: 'PRACTICE 01 // MODULAR RECRUITMENT',
+    title: 'Modular & Offsite Construction',
+    route: '/modular-recruitment',
+    ctaLabel: 'Explore Modular Recruitment',
+    imageSrc: '/images/modular-hero-pavilion.jpg',
+    imageAlt:
+      'Completed modular offsite building representing Talent Partners Modular Recruitment practice',
+    staffingBadge: 'Permanent & Temporary Staff',
+    summary:
+      'Dedicated headhunting and recruitment across volumetric, panelised, pod, and MMC manufacturing—connecting factories and installers with permanent leaders and rapid temporary site specialists.',
+    highlights: [
+      'Volumetric (Cat 1), Panelised (Cat 2) & MEP Pods',
+      'Permanent Board, DfMA, Plant & Commercial Leaders',
+      'Temporary & Contract Modular Site & Installation Staff',
+    ],
+  },
+  {
+    id: 'construction',
+    code: 'PRACTICE 02 // CONSTRUCTION RECRUITMENT',
+    title: 'Construction & Civil Engineering',
+    route: '/construction-recruitment',
+    ctaLabel: 'Explore Construction Recruitment',
+    imageSrc: '/images/construction-site.webp',
+    imageAlt:
+      'Active multi-storey construction site with tower cranes representing Talent Partners Construction Recruitment practice',
+    staffingBadge: 'Permanent & Temporary Staff',
+    summary:
+      'Specialist executive search and rapid delivery across Main Contracting, Commercial, Residential, Civils, and MEP—supplying permanent leadership teams and proven temporary site cover.',
+    highlights: [
+      'Main Contracting, Commercial, Residential, Civils & MEP',
+      'Permanent Directors, Senior QS, Estimating & Bid Leads',
+      'Temporary & Contract Site, Project & Contracts Managers',
+    ],
   },
 ];
 
@@ -110,62 +163,7 @@ export const SEARCH_PRINCIPLES: SearchPrinciple[] = [
     eyebrow: 'PRINCIPLE 03 — FULL-SPECTRUM REACH',
     title: 'Boardroom to Site Delivery',
     description:
-      'One dedicated search partner covering C-Suite, Commercial, Pre-Construction, Manufacturing, and Site Operations.',
-  },
-];
-
-export interface SectorSpecialismItem {
-  id: 'modular' | 'construction';
-  code: string;
-  title: string;
-  imageSrc: string;
-  imageAlt: string;
-  staffingBadge: string;
-  summary: string;
-  highlights: string[];
-  defaultTab: SpecialismId;
-  sectorOption: SectorOption;
-  verticalLabel: string;
-}
-
-export const SECTOR_SPECIALISMS: SectorSpecialismItem[] = [
-  {
-    id: 'modular',
-    code: 'SECTOR 01 // MODULAR & OFFSITE',
-    title: 'Modular & Offsite Construction',
-    imageSrc: '/images/modular-hero-pavilion.jpg',
-    imageAlt:
-      'Completed modular offsite building representing Talent Partners Modular & Offsite recruitment specialism',
-    staffingBadge: 'Permanent & Temporary Staff',
-    summary:
-      'Headhunting and recruiting permanent executive, factory, design, and commercial leaders alongside temporary/contract site, installation, and commissioning talent for volumetric, panelised, and MMC manufacturers.',
-    highlights: [
-      'Volumetric, Panelised, Pod & MMC Manufacturers',
-      'Permanent Executive, DfMA, Plant & Commercial Hires',
-      'Temporary & Contract Modular Site, Crane & Installation Staff',
-    ],
-    defaultTab: 'modular-ops',
-    sectorOption: 'Modular & Volumetric Offsite',
-    verticalLabel: 'Modular, Offsite & Manufacturing Ops',
-  },
-  {
-    id: 'construction',
-    code: 'SECTOR 02 // CONSTRUCTION',
-    title: 'Construction & Civil Engineering',
-    imageSrc: '/images/construction-site.webp',
-    imageAlt:
-      'Active multi-storey construction site with tower cranes representing Talent Partners Construction recruitment specialism',
-    staffingBadge: 'Permanent & Temporary Staff',
-    summary:
-      'Headhunting and recruiting permanent leadership, commercial, and pre-construction teams alongside rapid temporary/contract site management, civils, and MEP staff across main contracting, residential, commercial, and infrastructure.',
-    highlights: [
-      'Main Contracting, Commercial, Residential, Civils & MEP',
-      'Permanent Board, Commercial, QS, Estimating & Bid Leaders',
-      'Temporary & Contract Site, Project, Contracts & MEP Managers',
-    ],
-    defaultTab: 'site-civils-mep',
-    sectorOption: 'Main Contracting (Commercial / Residential)',
-    verticalLabel: 'Site Operations, Civils & MEP Delivery',
+      'One dedicated search partner covering C-Suite, Commercial, Pre-Construction, Manufacturing, and Site Operations—permanent and temporary.',
   },
 ];
 
@@ -231,225 +229,246 @@ export const MANDATE_TRACK_RECORD: MandateCaseItem[] = [
   },
 ];
 
-export interface RoleSpec {
-  title: string;
-  scope: string;
-  typicalPackage: string;
-}
-
-export interface SpecialismVertical {
-  id: SpecialismId;
-  code: string;
-  label: string;
-  summary: string;
-  roles: RoleSpec[];
-}
-
-export const SPECIALISM_TABS: SpecialismVertical[] = [
-  {
-    id: 'executive',
-    code: 'VERT-01',
-    label: 'Executive & Board Leadership',
-    summary:
-      'Retained boardroom and P&L appointments across PE-backed modular platforms, national and regional main contractors, residential developers, and specialist civils firms.',
-    roles: [
-      {
-        title: 'Managing Director',
-        scope:
-          'Full P&L accountability across multi-line manufacturing facilities or regional contracting divisions, order-book conversion, and board reporting.',
-        typicalPackage: '£175k–£260k + equity / LTIP',
-      },
-      {
-        title: 'Chief Operating Officer',
-        scope:
-          'Synchronising factory throughput, engineering design freeze, regional build divisions, supply chain resilience, and delivery margins.',
-        typicalPackage: '£160k–£235k + bonus',
-      },
-      {
-        title: 'Commercial Director',
-        scope:
-          'Governing JCT/NEC contract risk, margin protection, offsite vesting schedules, framework bids, and balance-sheet cash flow.',
-        typicalPackage: '£145k–£205k + package',
-      },
-      {
-        title: 'Construction Director',
-        scope:
-          'Leading multi-site build portfolios across commercial, residential, healthcare, and public frameworks with complete operational control.',
-        typicalPackage: '£135k–£185k + package',
-      },
-      {
-        title: 'M&A / Growth Director',
-        scope:
-          'Executing strategic acquisitions, joint ventures, and public-sector or BTR framework expansion across construction and offsite groups.',
-        typicalPackage: '£140k–£195k + carry',
-      },
-    ],
-  },
-  {
-    id: 'commercial-design',
-    code: 'VERT-02',
-    label: 'Commercial, Pre-Construction & Design',
-    summary:
-      'Winning viable work and locking technical risk early across main contracting bids, commercial cost control, BIM coordination, and DfMA design freeze.',
-    roles: [
-      {
-        title: 'Head of Commercial',
-        scope:
-          'Directing commercial teams across pre-contract pricing, procurement strategy, risk registers, valuations, and final account settlement.',
-        typicalPackage: '£115k–£150k + package',
-      },
-      {
-        title: 'Senior Quantity Surveyor',
-        scope:
-          'Managing subcontract procurement, CVRs, variations, offsite vesting certificates, and live project margin control—permanent or interim.',
-        typicalPackage: '£70k–£95k · £400–£525/day',
-      },
-      {
-        title: 'Estimator / Lead Estimator',
-        scope:
-          'First-principles tendering, supply-chain pricing, value engineering, and cost planning across new-build, refurbishment, and MMC schemes.',
-        typicalPackage: '£75k–£110k + bonus',
-      },
-      {
-        title: 'Bid Director',
-        scope:
-          'Leading win strategies, two-stage tender submissions, PQQ/framework responses, and client pitch leadership across Tier-1 and Tier-2 bids.',
-        typicalPackage: '£110k–£145k + bonus',
-      },
-      {
-        title: 'Head of DfMA',
-        scope:
-          'Owning standardised kit-of-parts architecture, reducing part counts, and enforcing RIBA Stage 3–4 design freeze before production.',
-        typicalPackage: '£110k–£150k + bonus',
-      },
-      {
-        title: 'BIM & Design Manager',
-        scope:
-          'Coordinating external consultants, Revit LOD 400 models, clash-free MEP routing, and manufacturing drawing release—permanent or interim.',
-        typicalPackage: '£72k–£102k · £425–£550/day',
-      },
-    ],
-  },
-  {
-    id: 'modular-ops',
-    code: 'VERT-03',
-    label: 'Modular, Offsite & Manufacturing Ops',
-    summary:
-      'Automotive-grade factory leadership, lean production, supply chain resilience, and accredited quality assurance for volumetric, panelised, and pod facilities.',
-    roles: [
-      {
-        title: 'Plant & Factory Director',
-        scope:
-          'Directing 100,000–350,000 sq ft offsite facilities, leading multi-shift production teams, and hitting weekly module dispatch targets.',
-        typicalPackage: '£115k–£165k + bonus',
-      },
-      {
-        title: 'Lean / Continuous Improvement Lead',
-        scope:
-          'Balancing station takt times, raising OEE, removing shop-floor bottlenecks, and embedding 5S visual standards across assembly lines.',
-        typicalPackage: '£70k–£100k + benefits',
-      },
-      {
-        title: 'Supply Chain & Procurement Head',
-        scope:
-          'Securing frame-steel coil, structural timber, MEP pod, and subcontractor agreements aligned to rolling factory and site programmes.',
-        typicalPackage: '£90k–£135k + package',
-      },
-      {
-        title: 'QA/QC & Compliance Manager (BOPAS / NHBC)',
-        scope:
-          'Managing full-scale fire, acoustic, and factory-gate golden-thread inspections to uphold BOPAS, NHBC Accepts, and Building Safety Act compliance.',
-        typicalPackage: '£70k–£100k + benefits',
-      },
-      {
-        title: 'Logistics & Abnormal-Load Manager',
-        scope:
-          'Orchestrating STGO permits, low-loader fleet scheduling, marshalling yards, and just-in-time hook-to-truck modular delivery.',
-        typicalPackage: '£60k–£85k + package',
-      },
-    ],
-  },
-  {
-    id: 'site-civils-mep',
-    code: 'VERT-04',
-    label: 'Site Operations, Civils & MEP Delivery',
-    summary:
-      'Boots-on-the-ground project, contracts, civils, and building services leaders delivering modular installations, traditional build, and infrastructure on time and margin.',
-    roles: [
-      {
-        title: 'Project Director',
-        scope:
-          'Leading flagship residential, commercial, healthcare, custodial, and infrastructure schemes from enabling works through practical completion.',
-        typicalPackage: '£115k–£160k + package',
-      },
-      {
-        title: 'Contracts Manager',
-        scope:
-          'Overseeing multiple live sites simultaneously—managing Project Managers, Site Managers, client progress meetings, commercial risk, and H&S.',
-        typicalPackage: '£85k–£118k + car / bonus',
-      },
-      {
-        title: 'Senior Site Manager (Perm / Interim / SC)',
-        scope:
-          'Running daily site operations, SMSTS compliance, podium/groundworks interfaces, cranage landing, or BPSS/SC-cleared secure estates.',
-        typicalPackage: '£65k–£92k · £375–£500/day',
-      },
-      {
-        title: 'Civils & Infrastructure Lead',
-        scope:
-          'Delivering groundworks, deep drainage, earthworks, utilities, bridges, and enabling packages across highways, rail, and energy schemes.',
-        typicalPackage: '£80k–£120k · £450–£575/day',
-      },
-      {
-        title: 'MEP / Building Services Project Manager',
-        scope:
-          'Managing mechanical, electrical, HVAC, plant rooms, vertical risers, prefabricated pods, and full commissioning to handover.',
-        typicalPackage: '£75k–£105k · £425–£550/day',
-      },
-      {
-        title: 'Installation & Crane Manager',
-        scope:
-          'Directing Appointed Person (CPCS) lift plans, slinging teams, and high-precision volumetric or precast structural installation.',
-        typicalPackage: '£68k–£95k · £400–£525/day',
-      },
-    ],
-  },
-];
-
-export interface AdditionalRoleChip {
-  title: string;
-  verticalLabel: string;
-}
-
-export const ADDITIONAL_ROLES: AdditionalRoleChip[] = [
-  { title: 'Modular Site Manager', verticalLabel: 'Site Operations, Civils & MEP Delivery' },
-  { title: 'Security-Cleared Site Manager (BPSS / SC)', verticalLabel: 'Site Operations, Civils & MEP Delivery' },
-  { title: 'Project Planner (Asta / P6)', verticalLabel: 'Commercial, Pre-Construction & Design' },
-  { title: 'Pre-Construction Director', verticalLabel: 'Commercial, Pre-Construction & Design' },
-  { title: 'Production & Shift Manager', verticalLabel: 'Modular, Offsite & Manufacturing Ops' },
-  { title: 'Commissioning Manager', verticalLabel: 'Site Operations, Civils & MEP Delivery' },
-];
-
 export interface ExpertisePoint {
   title: string;
   summary: string;
 }
 
-export const EXPERTISE_POINTS: ExpertisePoint[] = [
+export const MODULAR_ADVANTAGES: ExpertisePoint[] = [
   {
-    title: 'Factory-to-site offsite fluency',
+    title: 'Factory takt, OEE & line fluency',
     summary:
-      'Generalist agencies confuse site supervisors with manufacturing leaders. We vet Plant Directors, Heads of DfMA, and Installation leads on takt time, OEE, and RIBA freeze gates.',
+      'Generalist agencies confuse traditional site supervisors with factory operations leaders. We vet Plant Directors, Production Managers, and Lean Leads on takt time, multi-shift throughput, and line bottlenecks.',
   },
+  {
+    title: 'DfMA design freeze & BOPAS / NHBC rigour',
+    summary:
+      'Late design changes kill offsite margin. We source Heads of DfMA, BIM Managers, and QA/QC specialists fluent in RIBA Stage 3–4 freeze gates, Revit LOD 400, BOPAS, and NHBC Accepts.',
+  },
+  {
+    title: 'Permanent factory scale + temporary crane installation',
+    summary:
+      'From retained permanent Plant and Commercial Directors to rapid temporary STGO Logistics Leads, AP Crane Supervisors, and Modular Site Managers—we connect factory dispatch to safe site handover.',
+  },
+];
+
+export const CONSTRUCTION_ADVANTAGES: ExpertisePoint[] = [
   {
     title: 'Margin-critical commercial, QS & estimating',
     summary:
-      'A mis-hired Commercial Director, Senior QS, or Estimator erodes margin long before handover. We benchmark candidates on live CVR accuracy, NEC/JCT risk, and cash-flow protection.',
+      'One poor commercial hire erodes project margin long before final account. We benchmark Commercial Directors, Senior QSs, and Estimators on live CVR grip, two-stage tender conversion, and JCT/NEC risk.',
   },
   {
-    title: 'Complex site, civils & MEP operations',
+    title: 'Complex live site, civils & MEP delivery',
     summary:
-      'From SMSTS Senior Site Managers and BPSS/SC-cleared leads to Civils and MEP Project Managers, we place operational leaders who hold programme and margin under pressure.',
+      'Whether managing high-rise residential cores, commercial fit-outs, heavy civil enabling works, or plant room commissioning, we headhunt leaders who hold programme and safety standards under pressure.',
+  },
+  {
+    title: 'Permanent leadership + rapid temporary cover',
+    summary:
+      'Retained direct headhunting for permanent Board, Contracts, and Project Directors alongside 3–7 day mobilisation for vetted temporary Site Managers (SMSTS / BPSS / SC), Planners, and QSs.',
+  },
+];
+
+export interface SectorDetailCard {
+  code: string;
+  title: string;
+  description: string;
+}
+
+export const MODULAR_SUBSECTORS: SectorDetailCard[] = [
+  {
+    code: 'CAT 01',
+    title: 'Volumetric Offsite Manufacturing',
+    description:
+      'Factory-finished steel and timber modular units for healthcare, education, BTR, hotel, defence, and custodial estates.',
+  },
+  {
+    code: 'CAT 02',
+    title: 'Panelised, LGSF & Timber Frame',
+    description:
+      '2D open and closed-panel wall cassettes, light-gauge steel frame, and CLT systems engineered for rapid weather-tight erection.',
+  },
+  {
+    code: 'PODS & MEP',
+    title: 'Prefabricated Pods & Plant Skids',
+    description:
+      'High-volume bathroom pods, utility cupboards, energy centres, and modular MEP corridor distribution assemblies.',
+  },
+  {
+    code: 'TURNKEY',
+    title: 'Podium, Enabling & Site Installation',
+    description:
+      'Seamless site interfaces linking groundworks, heavy crane lift plans (CPCS AP), structural stitching, and commissioning.',
+  },
+];
+
+export const CONSTRUCTION_MARKETS: SectorDetailCard[] = [
+  {
+    code: 'BUILD',
+    title: 'Tier-1 & Regional Main Contracting',
+    description:
+      'Design & Build and two-stage tender schemes across commercial offices, schools, hospitals, logistics sheds, and public frameworks.',
+  },
+  {
+    code: 'RESIDENTIAL',
+    title: 'Residential, BTR & Mixed-Use',
+    description:
+      'Volume housebuilding, high-rise Build-to-Rent schemes, student accommodation, and regeneration developments.',
+  },
+  {
+    code: 'CIVILS',
+    title: 'Civil Engineering & Infrastructure',
+    description:
+      'Groundworks, deep drainage, highways, rail, water/utilities, energy substations, and heavy enabling packages under NEC4.',
+  },
+  {
+    code: 'MEP',
+    title: 'MEP & Building Services',
+    description:
+      'Design, installation, and commissioning of HVAC, chillers, HV/LV electrical infrastructure, fire life-safety, and BMS.',
+  },
+];
+
+export interface SectorRoleCard {
+  title: string;
+  placementBadge: string;
+  scope: string;
+  typicalPackage: string;
+  verticalLabel: string;
+}
+
+export const MODULAR_ROLES: SectorRoleCard[] = [
+  {
+    title: 'Managing Director / COO (Offsite)',
+    placementBadge: 'Permanent',
+    scope:
+      'Full P&L across automated manufacturing lines, order-book conversion, capex planning, and investor/board reporting.',
+    typicalPackage: '£165k–£250k + equity / LTIP',
+    verticalLabel: 'Executive & Board Leadership',
+  },
+  {
+    title: 'Plant & Factory Operations Director',
+    placementBadge: 'Permanent',
+    scope:
+      'Directing 100,000–350,000 sq ft assembly plants, shift structures, lean/5S culture, and weekly bay output.',
+    typicalPackage: '£115k–£165k + bonus',
+    verticalLabel: 'Modular, Offsite & Manufacturing Ops',
+  },
+  {
+    title: 'Head of DfMA & Technical Engineering',
+    placementBadge: 'Permanent',
+    scope:
+      'Owning standardised kit-of-parts product platforms, Revit LOD 400 release, and strict RIBA Stage 3–4 freeze gates.',
+    typicalPackage: '£110k–£150k + package',
+    verticalLabel: 'Commercial, Pre-Construction & Design',
+  },
+  {
+    title: 'Commercial Director / Offsite Lead QS',
+    placementBadge: 'Permanent & Temporary',
+    scope:
+      'Structuring JCT/NEC offsite vesting schedules, stage payments, factory-to-site cost recovery, and commercial margin.',
+    typicalPackage: '£95k–£185k · £425–£575/day',
+    verticalLabel: 'Commercial, Pre-Construction & Design',
+  },
+  {
+    title: 'QA/QC & Accreditation Manager (BOPAS / NHBC)',
+    placementBadge: 'Permanent & Temporary',
+    scope:
+      'Governing fire, acoustic, structural Sign-off, factory-gate golden-thread records, and Building Safety Act compliance.',
+    typicalPackage: '£70k–£100k · £375–£475/day',
+    verticalLabel: 'Modular, Offsite & Manufacturing Ops',
+  },
+  {
+    title: 'Lean / Continuous Improvement Manager',
+    placementBadge: 'Permanent',
+    scope:
+      'Balancing assembly station takt times, raising OEE, reducing rework hours, and standardising factory workflows.',
+    typicalPackage: '£68k–£95k + benefits',
+    verticalLabel: 'Modular, Offsite & Manufacturing Ops',
+  },
+  {
+    title: 'Modular Site & Installation Manager',
+    placementBadge: 'Permanent & Temporary',
+    scope:
+      'Running podium readiness, CPCS AP crane lifts, module landing tolerances, weatherproofing, and M&E hook-up to handover.',
+    typicalPackage: '£65k–£92k · £375–£500/day',
+    verticalLabel: 'Site Operations, Civils & MEP Delivery',
+  },
+  {
+    title: 'Logistics & STGO Transport Manager',
+    placementBadge: 'Permanent & Temporary',
+    scope:
+      'Orchestrating abnormal-load police notifications, low-loader sequencing, marshalling yards, and JIT hook-to-truck flow.',
+    typicalPackage: '£60k–£85k · £350–£450/day',
+    verticalLabel: 'Modular, Offsite & Manufacturing Ops',
+  },
+];
+
+export const CONSTRUCTION_ROLES: SectorRoleCard[] = [
+  {
+    title: 'Construction Director / Operations Director',
+    placementBadge: 'Permanent',
+    scope:
+      'Multi-site operational accountability across commercial, residential, education, healthcare, or framework programmes.',
+    typicalPackage: '£135k–£195k + car & LTIP',
+    verticalLabel: 'Executive & Board Leadership',
+  },
+  {
+    title: 'Commercial Director / Head of Commercial',
+    placementBadge: 'Permanent',
+    scope:
+      'Governing regional P&L, procurement strategies, risk registers, subcontract disputes, and cash-flow protection.',
+    typicalPackage: '£120k–£190k + package',
+    verticalLabel: 'Commercial, Pre-Construction & Design',
+  },
+  {
+    title: 'Senior Quantity Surveyor',
+    placementBadge: 'Permanent & Temporary',
+    scope:
+      'Managing subcontract packages, monthly CVRs, variations, interim valuations, and final accounts on live projects.',
+    typicalPackage: '£70k–£95k · £400–£525/day',
+    verticalLabel: 'Commercial, Pre-Construction & Design',
+  },
+  {
+    title: 'Pre-Construction Director & Lead Estimators',
+    placementBadge: 'Permanent & Temporary',
+    scope:
+      'First-principles cost planning, value engineering, supply-chain pricing, and two-stage tender conversion.',
+    typicalPackage: '£80k–£145k · £450–£600/day',
+    verticalLabel: 'Commercial, Pre-Construction & Design',
+  },
+  {
+    title: 'Project Director / Senior Project Manager',
+    placementBadge: 'Permanent & Temporary',
+    scope:
+      'End-to-end delivery of complex schemes (£15m–£150m+) from enabling works and piling through practical completion.',
+    typicalPackage: '£90k–£155k · £450–£575/day',
+    verticalLabel: 'Site Operations, Civils & MEP Delivery',
+  },
+  {
+    title: 'Contracts Manager',
+    placementBadge: 'Permanent & Temporary',
+    scope:
+      'Managing multi-site portfolios, mentoring Site Managers, leading client progress reviews, and protecting programme margin.',
+    typicalPackage: '£85k–£118k · £425–£525/day',
+    verticalLabel: 'Site Operations, Civils & MEP Delivery',
+  },
+  {
+    title: 'Senior Site Manager (SMSTS / BPSS / SC)',
+    placementBadge: 'Permanent & Temporary',
+    scope:
+      'Day-to-day site supervision, trade coordination, quality snagging, and security-cleared public/defence estates.',
+    typicalPackage: '£65k–£90k · £350–£475/day',
+    verticalLabel: 'Site Operations, Civils & MEP Delivery',
+  },
+  {
+    title: 'MEP & Civils Delivery Managers',
+    placementBadge: 'Permanent & Temporary',
+    scope:
+      'Directing groundworks, earthworks, utilities, or mechanical & electrical building services commissioning.',
+    typicalPackage: '£75k–£115k · £425–£560/day',
+    verticalLabel: 'Site Operations, Civils & MEP Delivery',
   },
 ];
 
@@ -466,21 +485,21 @@ export const METHODOLOGY_STAGES: MethodologyStage[] = [
     title: 'Get Ready — Brief & off-limits calibration',
     timeline: 'Days 1–3',
     summary:
-      'Agree target exclusions, site/factory requirements, commercial KPIs, and technical scorecards before approaching a single candidate.',
+      'Agree target exclusions, permanent or temporary scope, site/factory requirements, and technical scorecards before approaching a single candidate.',
   },
   {
     step: '02',
     title: 'Get Set — Proactive market mapping',
     timeline: 'Days 4–9',
     summary:
-      'Partner-led direct headhunting across Tier-1 and Tier-2 offsite, contracting, civils, and MEP competitors—reaching passive leaders.',
+      'Partner-led direct headhunting across Tier-1 and Tier-2 offsite, contracting, civils, and MEP competitors—reaching passive leaders and vetted contractors.',
   },
   {
     step: '03',
     title: 'Technical vetting & shortlist',
     timeline: 'Days 10–14',
     summary:
-      'Competency-scored dossiers delivered with verified margin, throughput, accreditation (BOPAS/NHBC), and site delivery track records.',
+      'Competency-scored dossiers delivered with verified margin, throughput, accreditation (BOPAS/NHBC/SMSTS), and site delivery track records.',
   },
   {
     step: '04',
@@ -491,89 +510,6 @@ export const METHODOLOGY_STAGES: MethodologyStage[] = [
   },
 ];
 
-export interface EstimatorOutput {
-  searchModel: string;
-  shortlistTimeline: string;
-  vettingFocus: string;
-}
-
-export function calculateEstimatorResult(
-  seniority: SeniorityOption,
-  sector: SectorOption,
-  urgency: UrgencyOption,
-  placementType: PlacementTypeOption = 'Permanent'
-): EstimatorOutput {
-  const focusBySector: Record<SectorOption, string> = {
-    'Modular & Volumetric Offsite':
-      'Factory takt/OEE fluency, RIBA Stage 3–4 design freeze, BOPAS / NHBC Accepts compliance, and abnormal-load crane sequencing.',
-    'Main Contracting (Commercial / Residential)':
-      'JCT/NEC margin protection, two-stage tender conversion, live CVR cost control, and multi-trade programme recovery.',
-    'Civil Engineering & Infrastructure':
-      'NEC4 commercial discipline, earthworks/enabling interface management, utility diversions, and tier-one framework compliance.',
-    'MEP & Building Services':
-      'HVAC, plant room and vertical riser coordination, pre-fabricated pod integration, NICEIC/Gas Safe sign-off, and commissioning.',
-  };
-
-  let searchModel = 'Retained permanent executive search';
-  if (placementType === 'Temporary / Contract') {
-    searchModel =
-      urgency === 'Project Mobilisation'
-        ? 'Rapid temporary & contract mobilisation'
-        : 'Targeted temporary & interim desk';
-  } else if (placementType === 'Permanent & Temporary') {
-    searchModel =
-      urgency === 'Factory & Regional Scale-Up'
-        ? 'Blended perm & temp scale-up campaign'
-        : 'Blended permanent & temporary search';
-  } else if (
-    (seniority === 'Project & Site Mgmt' ||
-      seniority === 'Commercial, Design & Planning') &&
-    urgency === 'Project Mobilisation'
-  ) {
-    searchModel = 'Rapid permanent mobilisation search';
-  } else if (
-    seniority === 'Project & Site Mgmt' ||
-    seniority === 'Commercial, Design & Planning'
-  ) {
-    searchModel = 'Targeted permanent headhunting sprint';
-  } else if (urgency === 'Factory & Regional Scale-Up' && seniority !== 'C-Suite') {
-    searchModel = 'Multi-hire permanent scale-up campaign';
-  } else if (urgency === 'Confidential Replacement') {
-    searchModel = 'NDA-first confidential replacement';
-  }
-
-  let shortlistTimeline = '14 calendar days';
-  if (placementType === 'Temporary / Contract') {
-    shortlistTimeline =
-      urgency === 'Project Mobilisation'
-        ? '3–7 calendar days'
-        : '5–10 calendar days';
-  } else if (placementType === 'Permanent & Temporary') {
-    shortlistTimeline = '5–14 calendar days (phased)';
-  } else if (seniority === 'C-Suite' && urgency === 'Confidential Replacement') {
-    shortlistTimeline = '14–18 calendar days';
-  } else if (
-    urgency === 'Project Mobilisation' &&
-    (seniority === 'Project & Site Mgmt' ||
-      seniority === 'Commercial, Design & Planning')
-  ) {
-    shortlistTimeline = '7–12 calendar days';
-  } else if (
-    seniority === 'Project & Site Mgmt' ||
-    seniority === 'Commercial, Design & Planning'
-  ) {
-    shortlistTimeline = '10–14 calendar days';
-  } else if (urgency === 'Factory & Regional Scale-Up') {
-    shortlistTimeline = '14 days first wave';
-  }
-
-  return {
-    searchModel,
-    shortlistTimeline,
-    vettingFocus: focusBySector[sector],
-  };
-}
-
 export interface FaqItem {
   question: string;
   answer: string;
@@ -583,7 +519,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: 'Do you recruit across traditional construction as well as modular and offsite?',
     answer:
-      'Yes. We operate two dedicated sector specialisms—Modular & Offsite Construction and Construction & Civil Engineering—placing permanent and temporary leadership, commercial, pre-construction, civils, MEP, and site delivery teams.',
+      'Yes. We operate two dedicated sector practices—Modular & Offsite Construction and Construction & Civil Engineering—placing permanent and temporary leadership, commercial, pre-construction, civils, MEP, and site delivery teams.',
   },
   {
     question: 'How does your "One Organisation Per Sector" exclusivity work?',
@@ -856,4 +792,3 @@ export const OPERATIONAL_IMPACT_ITEMS: OperationalImpactItem[] = [
       'Live intelligence on competitor leadership moves, regional day rates, and scarce DfMA/commercial talent pools.',
   },
 ];
-

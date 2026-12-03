@@ -1,79 +1,84 @@
-import { useEffect, useState } from 'react';
-import { Navbar } from './components/Navbar';
-import { HeroSection } from './components/HeroSection';
-import { AboutSection } from './components/AboutSection';
-import { StrategicPillarsSection } from './components/StrategicPillarsSection';
-import { OperationalImpactSection } from './components/OperationalImpactSection';
-import { TrackRecordSection } from './components/TrackRecordSection';
-import { RolesSection } from './components/RolesSection';
-import {
-  ProcessAndExpertise,
-  type EstimatorConsultationPayload,
-} from './components/ProcessAndExpertise';
-import { FaqSection } from './components/FaqSection';
-import { Footer } from './components/Footer';
+import { useCallback, useEffect, useState } from 'react';
+import { CandidateDrawer } from './components/CandidateDrawer';
 import {
   ClientBriefModal,
   type ClientBriefPrefill,
 } from './components/ClientBriefModal';
-import { CandidateDrawer } from './components/CandidateDrawer';
-import { NAV_LINKS, type SpecialismId } from './data/siteData';
+import { Footer } from './components/Footer';
+import { Navbar } from './components/Navbar';
+import type { PageRoute } from './data/siteData';
+import { AboutPage } from './pages/AboutPage';
+import { ConstructionPage } from './pages/ConstructionPage';
+import { ContactPage } from './pages/ContactPage';
+import { HomePage } from './pages/HomePage';
+import { ModularPage } from './pages/ModularPage';
+
+const ROUTE_TITLES: Record<PageRoute, string> = {
+  '/': 'Talent Partners | Get Ready: Get Set — Permanent & Temporary Modular & Construction Recruitment',
+  '/modular-recruitment':
+    'Modular Recruitment | Talent Partners — Get Ready: Get Set',
+  '/construction-recruitment':
+    'Construction Recruitment | Talent Partners — Get Ready: Get Set',
+  '/about': 'About Us | Talent Partners — Forged in Construction & Offsite',
+  '/contact': 'Contact Us | Talent Partners — Executive & Technical Search Desk',
+};
+
+function normalizeRoute(pathname: string): PageRoute {
+  const cleaned = pathname.replace(/\/+$/, '') || '/';
+  if (
+    cleaned === '/modular-recruitment' ||
+    cleaned === '/construction-recruitment' ||
+    cleaned === '/about' ||
+    cleaned === '/contact'
+  ) {
+    return cleaned;
+  }
+  return '/';
+}
 
 export function App() {
-  const [activeSection, setActiveSection] = useState<string>('about');
-  const [activeSpecialism, setActiveSpecialism] =
-    useState<SpecialismId>('executive');
+  const [currentRoute, setCurrentRoute] = useState<PageRoute>(() =>
+    normalizeRoute(window.location.pathname)
+  );
   const [clientModalOpen, setClientModalOpen] = useState(false);
   const [clientPrefill, setClientPrefill] =
     useState<ClientBriefPrefill | null>(null);
   const [candidateDrawerOpen, setCandidateDrawerOpen] = useState(false);
 
-  // Scroll-spy across core sections
   useEffect(() => {
-    const sections = NAV_LINKS.map((l) => document.getElementById(l.id)).filter(
-      (el): el is HTMLElement => el !== null
-    );
-    if (sections.length === 0 || typeof IntersectionObserver === 'undefined') {
-      return;
-    }
+    document.title = ROUTE_TITLES[currentRoute];
+  }, [currentRoute]);
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            setActiveSection(entry.target.id);
-          }
-        }
-      },
-      { rootMargin: '-30% 0px -55% 0px', threshold: 0.01 }
-    );
-
-    sections.forEach((sec) => observer.observe(sec));
-    return () => observer.disconnect();
+  useEffect(() => {
+    const handlePopState = () => {
+      setCurrentRoute(normalizeRoute(window.location.pathname));
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
-  const openClientBrief = (prefill: ClientBriefPrefill | null = null) => {
-    setClientPrefill(prefill);
-    setCandidateDrawerOpen(false);
-    setClientModalOpen(true);
-  };
+  const navigate = useCallback((route: PageRoute) => {
+    const normalized = normalizeRoute(route);
+    if (window.location.pathname !== normalized) {
+      window.history.pushState({}, '', normalized);
+    }
+    setCurrentRoute(normalized);
+    window.scrollTo({ top: 0, left: 0 });
+  }, []);
 
-  const openCandidateDrawer = () => {
+  const openClientBrief = useCallback(
+    (prefill: ClientBriefPrefill | null = null) => {
+      setClientPrefill(prefill);
+      setCandidateDrawerOpen(false);
+      setClientModalOpen(true);
+    },
+    []
+  );
+
+  const openCandidateDrawer = useCallback(() => {
     setClientModalOpen(false);
     setCandidateDrawerOpen(true);
-  };
-
-  const handleEstimatorConsultation = (
-    payload: EstimatorConsultationPayload
-  ) => {
-    openClientBrief({
-      sector: payload.sector,
-      placementType: payload.placementType,
-      urgency: payload.urgency,
-      seniority: payload.seniority,
-      searchModel: payload.searchModel,
-    });
-  };
+  }, []);
 
   return (
     <div className="min-h-screen flex flex-col bg-white text-[#062B49]">
@@ -85,57 +90,48 @@ export function App() {
       </a>
 
       <Navbar
-        activeSection={activeSection}
+        currentRoute={currentRoute}
+        onNavigate={navigate}
         onOpenClientBrief={() => openClientBrief(null)}
         onOpenCandidateDrawer={openCandidateDrawer}
       />
 
       <main id="main-content" className="flex-1">
-        <HeroSection
-          onOpenClientBrief={() => openClientBrief(null)}
-          onOpenCandidateDrawer={openCandidateDrawer}
-        />
-
-        <AboutSection
-          onCheckAvailability={() =>
-            openClientBrief({
-              enquiryType: 'Sector Exclusivity & Availability Enquiry',
-            })
-          }
-          onOpenClientBrief={() => openClientBrief(null)}
-        />
-
-        <StrategicPillarsSection
-          onCommissionPillar={(searchModelLabel) =>
-            openClientBrief({ searchModel: searchModelLabel })
-          }
-        />
-
-        <OperationalImpactSection />
-
-        <TrackRecordSection
-          onBriefSimilarSearch={(verticalLabel, sector) =>
-            openClientBrief({ vertical: verticalLabel, sector })
-          }
-        />
-
-        <RolesSection
-          activeTab={activeSpecialism}
-          onSelectTab={setActiveSpecialism}
-          onBriefRole={(verticalLabel, roleTitle) =>
-            openClientBrief({ vertical: verticalLabel, roleTitle })
-          }
-          onBriefSector={(verticalLabel, sector) =>
-            openClientBrief({ vertical: verticalLabel, sector })
-          }
-        />
-
-        <ProcessAndExpertise onLockConsultation={handleEstimatorConsultation} />
-
-        <FaqSection />
+        {currentRoute === '/' && (
+          <HomePage
+            onNavigate={navigate}
+            onOpenClientBrief={openClientBrief}
+            onOpenCandidateDrawer={openCandidateDrawer}
+          />
+        )}
+        {currentRoute === '/modular-recruitment' && (
+          <ModularPage
+            onNavigate={navigate}
+            onOpenClientBrief={openClientBrief}
+          />
+        )}
+        {currentRoute === '/construction-recruitment' && (
+          <ConstructionPage
+            onNavigate={navigate}
+            onOpenClientBrief={openClientBrief}
+          />
+        )}
+        {currentRoute === '/about' && (
+          <AboutPage
+            onNavigate={navigate}
+            onOpenClientBrief={openClientBrief}
+          />
+        )}
+        {currentRoute === '/contact' && (
+          <ContactPage
+            onOpenClientBrief={openClientBrief}
+            onOpenCandidateDrawer={openCandidateDrawer}
+          />
+        )}
       </main>
 
       <Footer
+        onNavigate={navigate}
         onOpenClientBrief={() => openClientBrief(null)}
         onOpenCandidateDrawer={openCandidateDrawer}
       />

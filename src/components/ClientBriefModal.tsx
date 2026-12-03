@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import type { FormEvent } from 'react';
 import { CheckCircle2, X } from 'lucide-react';
 import {
-  SPECIALISM_TABS,
+  PRACTICE_VERTICAL_OPTIONS,
   type PlacementTypeOption,
   type SectorOption,
   type UrgencyOption,
@@ -55,7 +55,7 @@ export function ClientBriefModal({
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
   const [enquiryLabel, setEnquiryLabel] = useState('Confidential client brief');
-  const [vertical, setVertical] = useState(SPECIALISM_TABS[0].label);
+  const [vertical, setVertical] = useState(PRACTICE_VERTICAL_OPTIONS[0]);
   const [sector, setSector] = useState<SectorOption>(
     'Modular & Volumetric Offsite'
   );
@@ -347,9 +347,9 @@ export function ClientBriefModal({
                   onChange={(e) => setVertical(e.target.value)}
                   className="w-full px-3 py-2.5 text-sm border border-[#E2E8F0] bg-white focus:border-[#009DA5] focus:outline-none rounded-lg"
                 >
-                  {SPECIALISM_TABS.map((t) => (
-                    <option key={t.id} value={t.label}>
-                      {t.label}
+                  {PRACTICE_VERTICAL_OPTIONS.map((opt) => (
+                    <option key={opt} value={opt}>
+                      {opt}
                     </option>
                   ))}
                 </select>

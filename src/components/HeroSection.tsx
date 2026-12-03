@@ -6,10 +6,15 @@ import {
   Layers,
   ShieldCheck,
 } from 'lucide-react';
-import { HERO_BENCHMARKS, HERO_BULLETS } from '../data/siteData';
+import {
+  HERO_BENCHMARKS,
+  HERO_BULLETS,
+  type PageRoute,
+} from '../data/siteData';
 import { BrandIconBadge } from './BrandIconBadge';
 
 interface HeroSectionProps {
+  onNavigate: (route: PageRoute) => void;
   onOpenClientBrief: () => void;
   onOpenCandidateDrawer: () => void;
 }
@@ -17,6 +22,7 @@ interface HeroSectionProps {
 const BENCHMARK_ICONS = [Award, Clock, ShieldCheck];
 
 export function HeroSection({
+  onNavigate,
   onOpenClientBrief,
   onOpenCandidateDrawer,
 }: HeroSectionProps) {
@@ -145,10 +151,14 @@ export function HeroSection({
               {/* Command Card Footer */}
               <div className="px-6 py-4 bg-[#041D32] border-t border-white/10 flex flex-wrap items-center justify-between gap-2">
                 <a
-                  href="#estimator"
+                  href="/contact"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('/contact');
+                  }}
                   className="text-xs font-semibold text-[#38C6CE] hover:text-white transition-colors"
                 >
-                  Calibrate your search scope &amp; timeline →
+                  Speak with a search partner →
                 </a>
                 <span className="text-xs font-mono text-[#94A3B8]">
                   GET READY : GET SET
