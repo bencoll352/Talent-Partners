@@ -1,7 +1,7 @@
 import { findInsightBySlug } from '../data/insightsData';
 import { FAQ_ITEMS, type PageRoute } from '../data/siteData';
 
-const BASE_URL = 'https://talent-partners-mmc.web.app';
+const BASE_URL = 'https://www.talentpartnersuk.com';
 const CONTACT_EMAIL = 'sim@talentpartnersuk.com';
 
 interface RouteSeoConfig {
@@ -13,47 +13,43 @@ interface RouteSeoConfig {
 
 const ROUTE_SEO: Record<PageRoute, RouteSeoConfig> = {
   '/': {
-    title:
-      'Talent Partners | Get Ready: Get Set — Permanent & Temporary Modular & Construction Recruitment',
+    title: 'Talent Partners | Modular & Construction Recruitment UK',
     description:
-      'Talent Partners is a specialist UK & European headhunting consultancy placing Permanent leaders and Temporary staff across Modular & Offsite Construction and Main Contracting, Civils & MEP under a strict One Partner Per Sub-Sector Exclusivity Guarantee.',
+      'Specialist UK headhunting for Modular & Offsite Construction and Main Contracting, Civils & MEP. Permanent leaders & temporary cover—1 partner per sector.',
     image: `${BASE_URL}/images/hero-recruitment.webp`,
   },
   '/modular-recruitment': {
-    title:
-      'Modular & Offsite Construction Recruitment | Permanent & Temporary | Talent Partners',
+    title: 'Modular & Offsite Construction Recruitment | Talent Partners',
     description:
-      'Specialist executive search and temporary site recruitment for Volumetric (Cat 1), Panelised (Cat 2), Pods/MEP and MMC manufacturers. Placing Plant Directors, Heads of DfMA, BOPAS/NHBC QA Managers, CPCS Appointed Persons, and Modular Site Managers.',
+      'UK & European headhunting for Volumetric, Panelised, Pods & MMC firms. Permanent DfMA, Factory & Board leaders plus 3–7 day temporary modular site cover.',
     image: `${BASE_URL}/images/modular-hero-pavilion.jpg`,
     breadcrumbName: 'Modular Recruitment',
   },
   '/construction-recruitment': {
-    title:
-      'Construction, Civils & MEP Recruitment | Permanent & Temporary | Talent Partners',
+    title: 'Construction, Civils & MEP Recruitment | Talent Partners',
     description:
-      'Direct headhunting and 3–7 day temporary site cover across Tier-1 & Regional Main Contracting, Residential/BTR, Civil Engineering, and MEP. Placing Construction Directors, Senior QSs (JCT/NEC4), Estimators, and SMSTS/MCIOB Site Leaders.',
+      'Direct headhunting & 3–7 day temporary site cover across Main Contracting, Residential, Civils & MEP. Placing Directors, Senior QSs, Estimators & SMSTS leads.',
     image: `${BASE_URL}/images/construction-site.webp`,
     breadcrumbName: 'Construction Recruitment',
   },
   '/insights': {
-    title:
-      'Industry Intelligence & Insights | UK Construction & Modular Recruitment | Talent Partners',
+    title: 'UK Construction & Modular Market Insights | Talent Partners',
     description:
-      'UK Construction & Modular/Offsite market reports, Building Safety Act Gateway 2 analysis, salary benchmarks, and leadership talent intelligence from Talent Partners.',
+      'UK Construction & Modular market intelligence, Building Safety Act Gateway 2 briefings, salary benchmarks, and executive hiring strategy from Talent Partners.',
     image: `${BASE_URL}/images/insights-infrastructure.jpg`,
     breadcrumbName: 'Insights',
   },
   '/about': {
-    title: 'About Us | Forged in Construction & Offsite | Talent Partners',
+    title: 'About Talent Partners | Modular & Construction Search',
     description:
-      'Built by construction and recruitment specialists—learn about our partner-led search model, strict One Organisation Per Sector exclusivity guarantee, strategic difference, and core values.',
+      'Forged in Construction & Offsite. Discover our partner-led headhunting model, strict One Partner Per Sector exclusivity guarantee, and core search values.',
     image: `${BASE_URL}/images/talent-hardhat-select.webp`,
     breadcrumbName: 'About Us',
   },
   '/contact': {
-    title: 'Contact Us | sim@talentpartnersuk.com | Talent Partners',
+    title: 'Contact Talent Partners | UK Modular & Construction Hub',
     description:
-      'Contact Talent Partners directly via sim@talentpartnersuk.com to check sub-sector exclusivity availability, submit a Permanent or Temporary search brief, or join our confidential talent network.',
+      'Speak directly with Talent Partners via sim@talentpartnersuk.com to check sub-sector exclusivity, brief a Permanent or Temporary role, or register your CV.',
     image: `${BASE_URL}/images/hero-recruitment.webp`,
     breadcrumbName: 'Contact Us',
   },

@@ -1,39 +1,117 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://talent-partners-mmc.web.app/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <loc>https://www.talentpartnersuk.com/</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://talent-partners-mmc.web.app/modular-recruitment</loc>
-    <lastmod>2026-12-03</lastmod>
+    <loc>https://www.talentpartnersuk.com/modular-recruitment</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://talent-partners-mmc.web.app/construction-recruitment</loc>
-    <lastmod>2026-12-03</lastmod>
+    <loc>https://www.talentpartnersuk.com/construction-recruitment</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://talent-partners-mmc.web.app/insights</loc>
-    <lastmod>2026-12-03</lastmod>
+    <loc>https://www.talentpartnersuk.com/insights</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://talent-partners-mmc.web.app/about</loc>
-    <lastmod>2026-12-03</lastmod>
+    <loc>https://www.talentpartnersuk.com/about</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://talent-partners-mmc.web.app/contact</loc>
-    <lastmod>2026-12-03</lastmod>
+    <loc>https://www.talentpartnersuk.com/contact</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.talentpartnersuk.com/insights/uk-modular-offsite-salary-benchmark-2026</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.talentpartnersuk.com/insights/building-safety-act-gateway-2-golden-thread-report</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.talentpartnersuk.com/insights/bridging-uk-construction-skills-gap-perm-vs-temp</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.talentpartnersuk.com/insights/uk-major-infrastructure-pipeline-2026-civils-hiring</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.talentpartnersuk.com/insights/bsa-gateway-2-bottlenecks-offsite-lender-approval</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.talentpartnersuk.com/insights/scaling-volumetric-plants-single-line-to-multi-shift</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.talentpartnersuk.com/insights/two-stage-pcsa-margin-protection-chief-estimators</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.talentpartnersuk.com/insights/passive-construction-directors-direct-headhunting</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.talentpartnersuk.com/insights/building-safety-levy-bopas-nhbc-qa-competence</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.talentpartnersuk.com/insights/turnkey-modular-installation-cpcs-stgo-site-leads</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.talentpartnersuk.com/insights/permanent-core-vs-rapid-temporary-site-cover</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.talentpartnersuk.com/insights/public-sector-frameworks-schools-healthcare-mmc</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.talentpartnersuk.com/insights/security-cleared-estates-bpss-sc-construction-staffing</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
 </urlset>

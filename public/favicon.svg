@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="12" fill="#062B49" />
+  <!-- Geometric white T matching official TP emblem -->
+  <path
+    d="M11 13H32V21H26V51H17V21H11V13Z"
+    fill="#FFFFFF"
+  />
+  <!-- Geometric precision teal P interlocked right of T -->
+  <path
+    d="M28 13H41C48.7 13 54 17.8 54 25C54 32.2 48.7 37 41 37H35V51H26V21H35V29H40.5C43.5 29 45.4 27.4 45.4 25C45.4 22.6 43.5 21 40.5 21H28V13Z"
+    fill="#009DA5"
+  />
+</svg>

@@ -20,4 +20,4 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
-Sitemap: https://talent-partners-mmc.web.app/sitemap.xml
+Sitemap: https://www.talentpartnersuk.com/sitemap.xml
